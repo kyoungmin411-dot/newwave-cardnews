@@ -1,0 +1,4 @@
+cards/example/
+__pycache__/
+*.pyc
+drafts/_tmp/
