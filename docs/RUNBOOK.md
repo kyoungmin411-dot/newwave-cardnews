@@ -4,7 +4,8 @@
 
 ## 0. 운영 원칙 (2026-12-10 사용자 결정)
 - 매일 **오전 10시(Asia/Seoul)** 에 실행. 알리미 메일은 오전 9시대(사용자가 변경)에 도착.
-- **사용자 승인 없이** 카드뉴스가 만들어지면 곧바로 업로드한다. 단, 아래 4단계 자체 검수를 통과해야만 올린다. 검수에 실패하면 올리지 말고 사유를 사용자에게 알린다.
+- **게시 전에 사용자 검토를 받는다(2026-12-10 변경).** 카드 7장과 캡션 초안을 사용자에게 보내고, 사용자가 "게시해"라고 하면 그때 인스타에 올린다. (이전의 "승인 없이 바로 업로드" 방침은 폐기. 나중에 사용자가 다시 자동 게시로 바꾸겠다고 하면 그때 되돌린다.)
+- 초안은 아래 4단계 자체 검수를 통과한 것만 사용자에게 보낸다. 검수에 실패하면 사유를 알린다.
 - 매일 **카드 7장 캐러셀만** 올린다(영상 없음). 영상은 사용자가 가끔 9:16 릴스로 직접 올린다.
 - 크레딧이 드는 도구(이미지·영상 생성, Creative Claw 렌더링)는 쓰지 않는다. 카드는 로컬 렌더링(0크레딧).
 - 인스타 AI 정보 라벨은 끈다(`is_ai_generated: false`).
@@ -54,10 +55,15 @@ git -c push.negotiate=true push origin main
 공개 주소: `https://raw.githubusercontent.com/kyoungmin411-dot/newwave-cardnews/main/cards/<날짜>/newwave_<MMDD>_NN.jpg`
 (푸시 후 주소가 열리는지 확인. 인스타는 공개 URL만 받는다. JPEG 8MB 이하.)
 
-## 6. 인스타 게시 (Windsor.ai)
+## 5-1. 검토 요청 (게시 전)
+- 카드 7장(`SendUserFile`)과 캡션 전문, 기사 제목·매체를 사용자에게 보내고 "올려도 되면 '게시해'라고 답해줘"라고 묻는다.
+- `drafts/<날짜>/content.json`, `drafts/<날짜>/caption.txt` 를 저장소에 푸시하고 `state/used.json` 의 `pending` 에 기록한다(날짜, 주제, 출처, caption 경로). 사용자가 나중에 다른 대화에서 "대기 중인 초안 게시해"라고 해도 이 기록으로 게시할 수 있다.
+- 수정 요청이 오면 반영·재렌더링 후 다시 승인을 받는다. 승인 전에는 Windsor 게시를 호출하지 않는다.
+
+## 6. 인스타 게시 (Windsor.ai) — 사용자가 "게시해"라고 한 뒤에만
 - Windsor `execute_action` — connector `instagram`, action `create_carousel_post`, account `17841467879579930` (getthebagworld)
 - params: `image_urls`(7개, 순서대로), `caption`, `is_ai_generated: false`
-- 게시 결과의 Media id 를 `state/used.json` 의 `posted` 에 기록하고 커밋·푸시.
+- 게시 결과의 Media id 를 `state/used.json` 의 `posted` 로 옮기고(`pending` 에서 제거) 커밋·푸시.
 - Windsor 체험 플랜 종료일·무료 플랜의 게시 가능 여부는 **미확인**. 게시가 거부되면 사유를 사용자에게 알린다.
 
 ## 7. 캡션 형식
