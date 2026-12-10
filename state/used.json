@@ -25,16 +25,19 @@
       "account": "getthebagworld",
       "instagram_media_id": null,
       "note": "카드 7장 캐러셀. 경민이 아이폰에서 직접 게시(2026-12-10 본인 확인), 게시 ID 미기록"
-    }
-  ],
-  "carryover": [
+    },
     {
-      "title": "소상공인 경영안정 바우처 25만 원, 12월 18일 신청 마감",
-      "url": "https://www.koreaiin.com/news/995646",
-      "added": "2026-12-10",
-      "note": "지원 제도 후보. 본문 미확인. 마감일(12/18)이 지나면 제외"
+      "date": "2026-12-10",
+      "format": "reels",
+      "topic": "소상공인 경영안정 바우처 25만 원, 12월 18일 신청 마감",
+      "source": "한국IT산업뉴스 2026.12.09, 뉴스1 2026.12.01",
+      "source_url": "https://www.koreaiin.com/news/995646",
+      "account": "getthebagworld",
+      "instagram_media_id": null,
+      "note": "모션그래픽 릴스(39초). 경민이 직접 게시(2026-12-10 본인 확인)"
     }
   ],
+  "carryover": [],
   "skipped": [],
   "pending": []
 }

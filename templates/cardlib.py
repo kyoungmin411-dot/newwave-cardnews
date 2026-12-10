@@ -18,7 +18,7 @@ SUB_BLUE = "#d5dcf2"
 
 PAGE = """<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
 <div style="width:1080px;height:1350px;box-sizing:border-box;background:__BG__;color:__FG__;font-family:'Noto Sans KR','Noto Sans CJK KR',sans-serif;position:relative;overflow:hidden">
-<img src="__IMG__" alt="뉴웨이브 AI 튜터" style="position:absolute;right:-16px;bottom:0;width:__W__px;height:538px">
+__TUTOR__
 <div style="position:absolute;left:80px;right:80px;top:80px;display:flex;justify-content:space-between;align-items:center">
 <div style="display:flex;align-items:center;gap:14px">
 <div style="width:16px;height:16px;background:__DOT__"></div>
@@ -27,7 +27,7 @@ PAGE = """<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>body
 <div style="font-size:24px;font-weight:500;letter-spacing:3px;color:__SUB__">FRANCHISE ISSUE</div>
 </div>
 __BODY__
-<div style="position:absolute;left:80px;bottom:80px;width:420px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.25);padding-top:24px">
+<div style="position:absolute;left:80px;bottom:__FB__px;width:__FW__px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.25);padding-top:24px">
 <div style="font-size:24px;color:__SUB__">출처 | __SOURCE__</div>
 <div style="font-size:26px;font-weight:700;letter-spacing:2px">__NUM__ / __TOTAL__</div>
 </div>
@@ -149,7 +149,72 @@ def checklist(c):
             % fmt(c.get("footnote", "※ 체크포인트는 기사 내용이\n아닌 뉴웨이브컨설팅 제안입니다.")))
 
 
-LAYOUTS = dict(cover=cover, facts=facts, flow=flow, steps=steps, structure=structure, unclear=unclear, checklist=checklist)
+# ---------------------------------------------------------------- 튜터 없는 전면 레이아웃 (모바일 가독성 우선)
+def _head(c, default_label):
+    return top(label(c.get("label", default_label)) + h1(c["title"], c.get("title_size", 88)))
+
+
+def _note(c, top_px=1060):
+    """하단 한 줄 요약 박스 + 작은 주석 (둘 다 선택)"""
+    out = ""
+    if c.get("note"):
+        out += ('<div style="position:absolute;left:80px;top:%dpx;width:920px;box-sizing:border-box;background:#ffffff;color:#1a1f2b;'
+                'border-radius:24px;padding:22px 34px;font-size:40px;font-weight:700;line-height:1.4">%s</div>') % (top_px, fmt(c["note"]).replace("#ffc93c", BLUE))
+    if c.get("footnote"):
+        out += '<div style="position:absolute;left:80px;top:1186px;width:920px;font-size:30px;color:#b8bfd0">%s</div>' % fmt(c["footnote"])
+    return out
+
+
+def bignum(c):
+    """큰 숫자 1개: number, unit(선택), caption"""
+    return (_head(c, "KEY NUMBER")
+            + '<div style="position:absolute;left:80px;top:540px;width:920px;text-align:center;font-size:%dpx;font-weight:900;color:#ffc93c;line-height:1.1;letter-spacing:-6px;white-space:nowrap">%s<span style="font-size:90px;letter-spacing:0">%s</span></div>'
+            % (c.get("number_size", 230), c["number"], c.get("unit", ""))
+            + '<div style="position:absolute;left:80px;top:850px;width:920px;text-align:center;font-size:48px;font-weight:700;line-height:1.45">%s</div>' % fmt(c.get("caption", ""))
+            + _note(c))
+
+
+def bars(c):
+    """가로 막대 비교: items=[[이름, 값(숫자), 표시문구], ...] 2~4개. 막대 길이는 0부터 값에 비례"""
+    peak = max(float(v) for _, v, _t in c["items"])
+    rows = "".join(
+        '<div style="margin-bottom:34px"><div style="display:flex;justify-content:space-between;align-items:flex-end;font-size:40px;font-weight:700;margin-bottom:12px">'
+        '<span>%s</span><span style="font-size:52px;font-weight:900;color:#ffc93c">%s</span></div>'
+        '<div style="height:48px;background:rgba(255,255,255,0.12)"><div style="height:48px;width:%.2f%%;background:#ffc93c"></div></div></div>'
+        % (fmt(n), t, 100 * float(v) / peak) for n, v, t in c["items"])
+    return (_head(c, "BY THE NUMBERS")
+            + '<div style="position:absolute;left:80px;top:500px;width:920px">%s</div>' % rows
+            + _note(c))
+
+
+def donut(c):
+    """비율 1개: percent(0~100), center(선택), caption"""
+    r, pct = 210, float(c["percent"])
+    circ = 2 * 3.14159265 * r
+    svg = ('<svg width="520" height="520" viewBox="0 0 520 520"><circle cx="260" cy="260" r="%d" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="76"/>'
+           '<circle cx="260" cy="260" r="%d" fill="none" stroke="#ffc93c" stroke-width="76" stroke-dasharray="%.1f %.1f" transform="rotate(-90 260 260)"/></svg>'
+           % (r, r, circ * pct / 100, circ))
+    return (_head(c, "RATIO")
+            + '<div style="position:absolute;left:280px;top:480px;width:520px;height:520px">%s'
+              '<div style="position:absolute;left:0;top:205px;width:520px;text-align:center;font-size:90px;font-weight:900">%s</div></div>' % (svg, c.get("center", "%g%%" % pct))
+            + '<div style="position:absolute;left:80px;top:1015px;width:920px;text-align:center;font-size:44px;font-weight:700;line-height:1.4">%s</div>' % fmt(c.get("caption", ""))
+            + ('<div style="position:absolute;left:80px;top:1186px;width:920px;font-size:30px;color:#b8bfd0">%s</div>' % fmt(c["footnote"]) if c.get("footnote") else ""))
+
+
+def points(c):
+    """큰 글씨 목록: items=[[소제목, 설명], ...] 2~4개"""
+    rows = "".join(
+        '<div style="box-sizing:border-box;border-left:10px solid #ffc93c;background:rgba(255,255,255,0.12);padding:22px 34px;margin-bottom:22px">'
+        '<div style="font-size:38px;font-weight:700;color:#ffc93c">%s</div><div style="font-size:48px;font-weight:700;line-height:1.35;margin-top:4px">%s</div></div>'
+        % (fmt(a), fmt(b)) for a, b in c["items"])
+    return (_head(c, "KEY POINTS")
+            + '<div style="position:absolute;left:80px;top:490px;width:920px">%s</div>' % rows
+            + _note(c))
+
+
+LAYOUTS = dict(cover=cover, facts=facts, flow=flow, steps=steps, structure=structure, unclear=unclear, checklist=checklist,
+               bignum=bignum, bars=bars, donut=donut, points=points)
+TUTOR_ONLY = ("cover", "facts", "flow", "steps", "structure", "unclear", "checklist")  # 말풍선/CTA가 튜터 자리를 전제한 레이아웃
 
 
 def pose_info(n):
@@ -173,8 +238,13 @@ def render_card_html(card, num, total, source, default_audience="hq"):
                      ("background:#243c83;color:#1a1f2b;padding:28px", "background:#243c83;color:#ffffff;padding:28px")]:
             body = body.replace(a, b)
         fg, sub, dot = "#1a1f2b", "#3a4260", BLUE
-    url, w = pose_info(card.get("pose", 1))
+    pose = card.get("pose")  # pose 를 빼면 튜터 없는 카드
+    tutor, fw, fb = "", 920, 50
+    if pose:
+        url, w = pose_info(pose)
+        tutor = '<img src="%s" alt="뉴웨이브 AI 튜터" style="position:absolute;right:-16px;bottom:0;width:%dpx;height:538px">' % (url, w)
+        fw, fb = 420, 80
     html = (PAGE.replace("__BG__", bg).replace("__FG__", fg).replace("__SUB__", sub).replace("__DOT__", dot)
-            .replace("__IMG__", url).replace("__W__", str(w)).replace("__BODY__", body)
+            .replace("__TUTOR__", tutor).replace("__FW__", str(fw)).replace("__FB__", str(fb)).replace("__BODY__", body)
             .replace("__SOURCE__", source).replace("__NUM__", "%02d" % num).replace("__TOTAL__", "%02d" % total))
     return html
