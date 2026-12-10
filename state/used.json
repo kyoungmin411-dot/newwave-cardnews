@@ -18,7 +18,25 @@
       "note": "카드 7장 캐러셀"
     }
   ],
-  "carryover": [],
+  "carryover": [
+    {
+      "title": "소상공인 경영안정 바우처 25만 원, 12월 18일 신청 마감",
+      "url": "https://www.koreaiin.com/news/995646",
+      "added": "2026-12-10",
+      "note": "지원 제도 후보. 본문 미확인. 마감일(12/18)이 지나면 제외"
+    }
+  ],
   "skipped": [],
-  "pending": []
+  "pending": [
+    {
+      "date": "2026-12-10",
+      "topic": "식약처 프랜차이즈 배달앱 영양성분·알레르기 표시 점검 (174곳 미흡)",
+      "source": "한국경제 2026.12.09",
+      "source_url": "https://www.hankyung.com/article/202612098620g",
+      "account": "getthebagworld",
+      "image_url_pattern": "https://raw.githubusercontent.com/kyoungmin411-dot/newwave-cardnews/main/cards/2026-12-10/newwave_1210_NN.jpg (NN=01~07)",
+      "caption_path": "drafts/2026-12-10/caption.txt",
+      "status": "경민 승인 대기. '게시해' 전에는 게시 금지"
+    }
+  ]
 }
