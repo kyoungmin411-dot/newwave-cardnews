@@ -16,6 +16,15 @@
       "account": "getthebagworld",
       "instagram_media_id": "18153964504558148",
       "note": "카드 7장 캐러셀"
+    },
+    {
+      "date": "2026-12-10",
+      "topic": "식약처 프랜차이즈 배달앱 영양성분·알레르기 표시 점검 (174곳 미흡)",
+      "source": "한국경제 2026.12.09",
+      "source_url": "https://www.hankyung.com/article/202612098620g",
+      "account": "getthebagworld",
+      "instagram_media_id": null,
+      "note": "카드 7장 캐러셀. 경민이 아이폰에서 직접 게시(2026-12-10 본인 확인), 게시 ID 미기록"
     }
   ],
   "carryover": [
@@ -27,16 +36,5 @@
     }
   ],
   "skipped": [],
-  "pending": [
-    {
-      "date": "2026-12-10",
-      "topic": "식약처 프랜차이즈 배달앱 영양성분·알레르기 표시 점검 (174곳 미흡)",
-      "source": "한국경제 2026.12.09",
-      "source_url": "https://www.hankyung.com/article/202612098620g",
-      "account": "getthebagworld",
-      "image_url_pattern": "https://raw.githubusercontent.com/kyoungmin411-dot/newwave-cardnews/main/cards/2026-12-10/newwave_1210_NN.jpg (NN=01~07)",
-      "caption_path": "drafts/2026-12-10/caption.txt",
-      "status": "경민이 아이폰에서 직접 게시 예정. 자동/Windsor 게시 금지"
-    }
-  ]
+  "pending": []
 }
