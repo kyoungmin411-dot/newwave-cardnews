@@ -6,7 +6,7 @@
 장면 HTML 규약 (example_voucher.html 참고)
   window.render(t)  : t초 시점의 화면을 그린다 (CSS 애니메이션 쓰지 말고 t 로만 계산)
   window.DURATION   : 전체 길이(초)
-  window.CUES       : 효과음 [[초, 종류, 음량, 옵션], ...]  종류: whoosh(길이) pop(Hz) tick(Hz) ding(Hz) thud riser(길이)
+  window.CUES       : 효과음 [[초, 종류, 음량, 옵션], ...]  종류: whoosh(길이) pop(Hz) tick(Hz) thud riser(길이)  (ding 은 써도 소리가 나지 않는다)
   이미지 경로       : assets/... (저장소 assets 폴더가 연결된다)
 t=0 프레임이 그대로 썸네일이 되므로 첫 장면은 처음부터 글자가 다 보여야 한다.
 """
@@ -59,6 +59,8 @@ SOUNDS = dict(whoosh=whoosh, pop=pop, tick=tick, ding=ding, thud=thud, riser=ris
 def write_audio(cues, dur, path):
     mix = np.zeros(int(SR * dur))
     for t, kind, gain, opt in cues:
+        if kind == "ding":  # 경민 요청(2026-12): "띵~" 벨소리는 어느 장면에도 넣지 않는다
+            continue
         x = SOUNDS[kind]() if opt is None else SOUNDS[kind](opt)
         i = int(t * SR); n = min(len(x), len(mix) - i)
         if n > 0:
