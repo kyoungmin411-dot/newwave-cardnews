@@ -46,18 +46,20 @@
       "account": "getthebagworld",
       "instagram_media_id": null,
       "note": "모션그래픽 릴스(38.6초). 경민이 직접 게시(2026-12-11 본인 확인)"
-    }
-  ],
-  "carryover": [],
-  "skipped": [],
-  "pending": [
+    },
     {
       "date": "2026-12-11",
       "format": "cardnews",
       "topic": "가맹점주단체 등록제·협의의무 12월 31일 시행 (시행령 확정 전)",
       "source": "데일리안 2026.12.09, 헤럴드경제 2026.11.19",
       "source_url": "https://www.dailian.co.kr/news/view/1724532/",
-      "caption": "drafts/2026-12-11/caption.txt"
+      "caption": "drafts/2026-12-11/caption.txt",
+      "account": "getthebagworld",
+      "instagram_media_id": null,
+      "note": "카드 8장 캐러셀. 경민이 직접 게시(2026-12-11 본인 확인)"
     }
-  ]
+  ],
+  "carryover": [],
+  "skipped": [],
+  "pending": []
 }
