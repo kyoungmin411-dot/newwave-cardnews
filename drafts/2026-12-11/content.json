@@ -1,0 +1,123 @@
+{
+ "date": "2026-12-11",
+ "code": "1211",
+ "source": "데일리안 12.09 외",
+ "audience": "hq",
+ "cards": [
+  {
+   "layout": "cover",
+   "pose": 11,
+   "audience": "hq",
+   "title": "점주단체가\n{{협의하자}}면\n본부는?",
+   "title_size": 108,
+   "bubble": "연말에 바뀌는\n제도를 알려드려요!",
+   "sub": "12월 31일부터\n{{협의 의무}} 시행"
+  },
+  {
+   "layout": "bignum",
+   "label": "START DATE",
+   "title": "개정 가맹사업법\n{{시행일}}",
+   "number": "12.31",
+   "number_size": 250,
+   "caption": "등록 점주단체가 협의를 요청하면\n{{본부는 응해야}} 합니다",
+   "note": "단, ‘협의’ 의무일 뿐 {{합의 강제}}는 아니에요"
+  },
+  {
+   "layout": "points",
+   "audience": "owner",
+   "label": "WHO CAN REGISTER",
+   "title": "어떤 단체가\n{{등록할 수 있나}}",
+   "items": [
+    [
+     "가입 비율",
+     "같은 브랜드 점주의\n{{10% 이상}} (최소 30명)"
+    ],
+    [
+     "또는 인원",
+     "가입 점주 {{1,000명 이상}}"
+    ]
+   ],
+   "note": "30명 하한은 낮추는 방향으로 {{수정 중}}",
+   "footnote": "※ 8월 입법예고안 기준 · 최종안 확정 전"
+  },
+  {
+   "layout": "bignum",
+   "label": "RESPONSE TIME",
+   "title": "협의 요청을 받으면\n{{언제까지?}}",
+   "number": "14",
+   "unit": "일 이내",
+   "number_size": 250,
+   "caption": "가맹본부는 {{협의를 시작}}해야 해요",
+   "note": "같은 주제는 {{180일}} 동안 다시 요청 불가",
+   "footnote": "※ 시행령안 내용 · 확정 과정에서 바뀔 수 있음"
+  },
+  {
+   "layout": "points",
+   "audience": "owner",
+   "label": "WHAT TO DISCUSS",
+   "title": "무엇을\n{{협의하나}}",
+   "items": [
+    [
+     "계약",
+     "가맹계약서에\n적힌 사항"
+    ],
+    [
+     "마케팅",
+     "광고·판촉행사 등"
+    ],
+    [
+     "거부하면",
+     "정당한 사유 없을 때\n{{시정명령}} 가능"
+    ]
+   ]
+  },
+  {
+   "layout": "points",
+   "label": "ISSUE POINT",
+   "title": "현장의\n{{엇갈린 우려}}",
+   "items": [
+    [
+     "가맹본부 측",
+     "단체가 여러 개면\n대표성·부담 문제"
+    ],
+    [
+     "점주 측",
+     "등록 문턱이 높으면\n협의 기회 제한"
+    ]
+   ],
+   "note": "시행은 코앞, {{세부 기준은 미정}}"
+  },
+  {
+   "layout": "points",
+   "label": "STILL UNCLEAR",
+   "title": "아직\n{{확인 안 된 것}}",
+   "items": [
+    [
+     "등록 최소 인원",
+     "30명에서 몇 명까지?"
+    ],
+    [
+     "최종 시행령",
+     "12월 중순께 공개 전망"
+    ],
+    [
+     "함께 논의 중",
+     "점주의 금지청구제\n(법사위·본회의 남음)"
+    ]
+   ]
+  },
+  {
+   "layout": "checklist",
+   "pose": 9,
+   "audience": "owner",
+   "label": "NEWWAVE CHECK POINT",
+   "title": "본부·점주\n{{미리 점검할 것}}",
+   "title_size": 88,
+   "items": [
+    "협의 요청을 받을 창구와 담당자",
+    "계약서·판촉 기준 문서 정리",
+    "확정 시행령 발표 다시 확인"
+   ]
+  }
+ ]
+}

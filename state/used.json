@@ -39,5 +39,22 @@
   ],
   "carryover": [],
   "skipped": [],
-  "pending": []
+  "pending": [
+    {
+      "date": "2026-12-11",
+      "format": "cardnews",
+      "topic": "가맹점주단체 등록제·협의의무 12월 31일 시행 (시행령 확정 전)",
+      "source": "데일리안 2026.12.09, 헤럴드경제 2026.11.19",
+      "source_url": "https://www.dailian.co.kr/news/view/1724532/",
+      "caption": "drafts/2026-12-11/caption.txt"
+    },
+    {
+      "date": "2026-12-11",
+      "format": "reels",
+      "topic": "식약처 배달음식점·무인카페 위생점검 5,697곳 중 91곳 적발",
+      "source": "메디팜헬스뉴스·오마이뉴스 2026.12.08",
+      "source_url": "https://www.medipharmhealth.co.kr/news/article.html?no=122044",
+      "caption": "drafts/2026-12-11/reels/caption.txt"
+    }
+  ]
 }
