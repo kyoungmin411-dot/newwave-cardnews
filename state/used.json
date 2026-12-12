@@ -57,6 +57,17 @@
       "account": "getthebagworld",
       "instagram_media_id": null,
       "note": "카드 8장 캐러셀. 경민이 직접 게시(2026-12-11 본인 확인)"
+    },
+    {
+      "date": "2026-12-12",
+      "format": "reels",
+      "topic": "대형마트 폐업 입점 소상공인 재창업 지원 12월 23일 17시 마감 (희망리턴패키지)",
+      "source": "한국공공정책신문 2026.12.11",
+      "source_url": "https://knpp.co.kr/news/618604",
+      "caption": "drafts/2026-12-12/reels/caption.txt",
+      "account": "getthebagworld",
+      "note": "경민이 본문을 직접 붙여 제공. 모션그래픽 릴스 39초. 카드뉴스는 기사 1건만 받아 이번엔 미제작 / 경민이 직접 게시(2026-12-12 본인 확인)",
+      "instagram_media_id": null
     }
   ],
   "carryover": [
@@ -67,16 +78,5 @@
     }
   ],
   "skipped": [],
-  "pending": [
-    {
-      "date": "2026-12-12",
-      "format": "reels",
-      "topic": "대형마트 폐업 입점 소상공인 재창업 지원 12월 23일 17시 마감 (희망리턴패키지)",
-      "source": "한국공공정책신문 2026.12.11",
-      "source_url": "https://knpp.co.kr/news/618604",
-      "caption": "drafts/2026-12-12/reels/caption.txt",
-      "account": "getthebagworld",
-      "note": "경민이 본문을 직접 붙여 제공. 모션그래픽 릴스 39초. 카드뉴스는 기사 1건만 받아 이번엔 미제작"
-    }
-  ]
+  "pending": []
 }
