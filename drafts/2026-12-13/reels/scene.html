@@ -1,0 +1,136 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:'Noto Sans CJK KR','Noto Sans KR',sans-serif;color:#fff;background:#1a1f2b}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.a{position:absolute;white-space:nowrap;line-height:1.25}
+.c{left:80px;width:860px;text-align:center}
+.scene{position:absolute;inset:0;display:none}
+.y{color:#ffc93c}.b{font-weight:900;letter-spacing:-2px}.m{font-weight:700}
+svg{overflow:visible}
+</style></head><body><div id="stage">
+<svg id="bg" width="1080" height="1920" style="position:absolute"></svg>
+<div id="s0" class="scene"></div><div id="s1" class="scene"></div><div id="s2" class="scene"></div>
+<div id="s3" class="scene"></div><div id="s4" class="scene"></div><div id="s5" class="scene"></div><div id="s6" class="scene"></div>
+<div id="brand" class="a m" style="left:80px;top:270px;font-size:28px;letter-spacing:4px"><span style="display:inline-block;width:16px;height:16px;background:#ffc93c;margin-right:14px"></span>NEWWAVE CONSULTING</div>
+<div id="wipe" style="position:absolute;top:-100px;width:1500px;height:2120px;background:#ffc93c;transform:skewX(-12deg)"></div>
+</div><script>
+const CUTS=[0,4,10.6,18.4,25.2,32,38.6,45];
+const BG=['#ffc93c','#243c83','#1a1f2b','#243c83','#1a1f2b','#243c83','#1a1f2b'];
+const N=7;
+const cl=x=>Math.max(0,Math.min(1,x)),P=(t,a,d)=>cl((t-a)/d);
+const out=x=>1-Math.pow(1-x,3),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+function set(id,{o=1,x=0,y=0,s=1,r=0}={}){const e=$(id);e.style.opacity=o;e.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;}
+function rise(id,t,a,d=.5){const p=P(t,a,d);set(id,{o:cl(p*2),y:(1-back(p))*70});}
+function pop(id,t,a,d=.5,r=0){const p=P(t,a,d);set(id,{o:cl(p*3),s:Math.max(0,back(p)),r});}
+const el=(cls,id,style,html='')=>`<div class="${cls}" id="${id}" style="${style}">${html}</div>`;
+const box='left:90px;width:840px;border-radius:28px;background:rgba(255,255,255,.11)';
+
+/* 0: hook */
+$('s0').innerHTML=el('a b','h0','left:110px;top:340px;width:820px;height:116px;border-radius:58px;background:#1a1f2b;text-align:center;font-size:56px;line-height:110px;letter-spacing:0','카드 · <span class="y">리스</span> · 할부 약관')
++el('a b c','h1','top:490px;font-size:380px;color:#1a1f2b;letter-spacing:-14px;line-height:1.1','30개')
++el('a b c','h2','top:920px;font-size:120px;color:#1a1f2b;letter-spacing:-4px','불공정 조항')
++el('a b','h3','left:100px;top:1100px;width:840px;height:220px;border-radius:34px;background:#e5391f;text-align:center;box-shadow:0 22px 0 #1a1f2b','<div style="font-size:62px;line-height:110px;padding-top:6px">“어떠한 사유로든</div><div style="font-size:62px;line-height:90px">회사는 책임 없다?”</div>')
++el('a b c','h4','top:1375px;font-size:42px;color:#1a1f2b;letter-spacing:0','공정위가 시정을 요청했어요');
+
+/* 1: scale */
+let dots='';for(let k=0;k<230;k++)dots+=`<div id="d${k}" style="position:absolute;left:${(k%23)*37}px;top:${Math.floor(k/23)*37}px;width:26px;height:26px;border-radius:6px;background:rgba(255,255,255,.22)"></div>`;
+$('s1').innerHTML=el('a b c','e0','top:345px;font-size:92px','약관을 <span class="y">싹 살펴보니</span>')
++el('a b c','n1','top:470px;font-size:220px;letter-spacing:-8px;font-variant-numeric:tabular-nums','0')
++el('a m c','e1','top:745px;font-size:46px','카드 · 리스 · 할부 약관 심사')
++el('a','grid','left:90px;top:840px;width:840px;height:370px',dots)
++el('a b','r1','left:90px;top:1250px;width:400px;height:170px;border-radius:28px;background:#ffc93c;color:#1a1f2b;text-align:center','<div style="font-size:92px;line-height:118px">30개</div><div style="font-size:38px">불공정 조항</div>')
++el('a b','r2','left:530px;top:1250px;width:400px;height:170px;border-radius:28px;background:#fff;color:#243c83;text-align:center','<div style="font-size:92px;line-height:118px">11개</div><div style="font-size:38px">유형</div>');
+
+/* 2: bars */
+const BR=[['책임 면제 · 떠넘기기',10],['수수료·지연이율 마음대로',4],['답 없으면 동의한 걸로',4],['권리 제한 (상계 등)',4],['개별 사전 통지 없음',4],['그 밖 (연회비·법원 등)',4]];
+let h=el('a b c','u0','top:345px;font-size:92px','어떤 <span class="y">유형</span>이 많을까?');
+BR.forEach((b,i)=>{h+=el('a','b'+i,`left:90px;top:${505+i*148}px;width:840px;height:130px`,
+`<div class="a m" style="left:0;top:0;font-size:42px">${b[0]}</div><div class="a" style="left:0;top:68px;width:660px;height:48px;border-radius:24px;background:rgba(255,255,255,.12)"></div><div id="bf${i}" class="a" style="left:0;top:68px;width:0;height:48px;border-radius:24px;background:${i?'#8fa4e8':'#ffc93c'}"></div><div id="bv${i}" class="a b" style="right:0;top:40px;font-size:${i?64:80}px;color:${i?'#fff':'#ffc93c'}">0</div>`)});
+h+=el('a c','u2','top:1400px;font-size:30px;color:#b8bfd0','※ 단위: 개 조항 · 총 30개');
+$('s2').innerHTML=h;
+
+/* 3: lease examples */
+$('s3').innerHTML=el('a b c','d0','top:345px;font-size:88px','설비 <span class="y">리스</span> 쓰세요?')
++el('a','x0',`${box};top:500px;height:420px`,'<div class="a b y" style="left:40px;top:28px;font-size:50px">물건이 늦게 와도</div><div class="a b" style="left:40px;top:100px;font-size:62px">“회사 책임 없음”</div><svg class="a" style="left:0;top:0" width="840" height="420"><line x1="60" y1="350" x2="780" y2="350" stroke="rgba(255,255,255,.3)" stroke-width="8" stroke-dasharray="26 20"/><g id="truck"><rect x="60" y="240" width="130" height="82" rx="10" fill="#ffc93c"/><path d="M190 265h46l34 34v23h-80z" fill="#fff"/><circle cx="100" cy="332" r="22" fill="#1a1f2b" stroke="#fff" stroke-width="7"/><circle cx="232" cy="332" r="22" fill="#1a1f2b" stroke="#fff" stroke-width="7"/></g></svg><div id="late" class="a b" style="left:560px;top:225px;font-size:44px;color:#1a1f2b;background:#ff8a6a;padding:6px 26px;border-radius:40px">지연</div>')
++el('a','x1',`${box};top:950px;height:420px`,'<div class="a b y" style="left:40px;top:28px;font-size:50px">지연손해금 이율</div><div class="a b" style="left:40px;top:100px;font-size:54px">서면 통보 없이 올릴 수 있음</div><svg class="a" style="left:0;top:0" width="840" height="420"><polyline id="ln" points="60,370 240,355 420,325 600,270 770,200" fill="none" stroke="#ff8a6a" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="800" stroke-dashoffset="800"/><path id="ar" d="M0 -32L32 22H-32Z" fill="#ff8a6a"/></svg>')
++el('a c','x2','top:1400px;font-size:30px;color:#d5dcf2','※ 문제로 지적된 약관 문구 예시');
+
+/* 4: deemed consent */
+let cal='';for(let i=0;i<10;i++)cal+=`<div id="c${i}" class="a b" style="left:${46+(i%5)*154}px;top:${40+Math.floor(i/5)*154}px;width:132px;height:132px;border-radius:26px;background:#e6e9f4;color:#1a1f2b;text-align:center;font-size:64px;line-height:128px">${i+1}</div>`;
+$('s4').innerHTML=el('a b c','g0','top:345px;font-size:88px','답을 <span class="y">안 했을 뿐인데</span>')
++el('a m c','g1','top:480px;font-size:46px','리스 계약 변경을 통지받고')
++el('a','cal','left:90px;top:580px;width:840px;height:360px;border-radius:36px;background:#fff',cal)
++el('a b c','g2','top:985px;font-size:76px','<span class="y">10일</span> 안에 서면 이의 없으면')
++el('a b','stamp','left:150px;top:1140px;width:720px;height:190px;border:12px solid #ff8a6a;border-radius:30px;color:#ff8a6a;text-align:center;font-size:104px;line-height:176px','동의로 간주')
++el('a c','g3','top:1400px;font-size:30px;color:#b8bfd0','※ 문제로 지적된 약관 내용');
+
+/* 5: timeline */
+const TL=[['1','공정위','금융위에 시정 요청'],['2','금융당국','회사에 변경 권고·명령'],['3','약관 개정','통상 3개월가량']];
+h=el('a b c','w0','top:345px;font-size:92px','<span class="y">바로</span> 바뀔까?')
++'<svg id="rail" class="a" style="left:0;top:0" width="1080" height="1920"></svg>';
+TL.forEach((s,i)=>{h+=el('a','w'+(i+1),`left:90px;top:${520+i*230}px;width:840px;height:190px;border-radius:28px;background:rgba(255,255,255,.11)`,
+`<div class="a b" id="wn${i}" style="left:30px;top:55px;width:80px;height:80px;border-radius:40px;background:#fff;color:#243c83;text-align:center;line-height:80px;font-size:46px">${s[0]}</div><div class="a b y" style="left:150px;top:22px;font-size:46px">${s[1]}</div><div class="a b" style="left:150px;top:96px;font-size:52px">${s[2]}</div>`)});
+h+=el('a b','w4','left:90px;top:1240px;width:840px;height:130px;border-radius:26px;background:#ffc93c;color:#1a1f2b;text-align:center;font-size:52px;line-height:122px','아직 다 바뀐 게 아니에요');
+$('s5').innerHTML=h;
+
+/* 6: CTA */
+h=el('a b c','f0','top:345px;font-size:88px','내 계약서 <span class="y">확인</span>');
+['“사유 불문 면책” 문구','통보 없이 바꾸는 이율·수수료','답 없으면 동의 조항'].forEach((x,i)=>{h+=el('a m','q'+i,`left:90px;top:${490+i*140}px;width:840px;height:118px;border-radius:24px;background:rgba(255,255,255,.11);font-size:42px`,`<div class="a b y" style="left:34px;top:22px;font-size:58px">${i+1}</div><div class="a" style="left:122px;top:33px">${x}</div>`)});
+h+=el('a','tutor','left:540px;top:925px;width:420px','<img src="assets/tutor/pose7.png" style="width:420px;display:block;-webkit-mask-image:linear-gradient(#000 72%,transparent)">')
++el('a','cta','left:80px;top:945px;width:460px;height:260px;border-radius:28px;background:#ffc93c;color:#1a1f2b','<div style="padding:36px 36px;line-height:1.5;font-size:40px;font-weight:900">창업·계약 상담은<br>뉴웨이브컨설팅<br><span style="font-size:32px">www.newwav.co.kr</span></div>')
++el('a','src','left:80px;top:1250px;width:470px;font-size:30px;line-height:1.55;color:#b8bfd0','출처: 아시아경제 ·<br>포인트경제 12.10<br>※ 업체명은 생략했어요');
+$('s6').innerHTML=h;
+
+window.render=function(t){
+ let i=0;while(i<N-1&&t>=CUTS[i+1])i++;
+ const l=t-CUTS[i];
+ for(let k=0;k<N;k++)$('s'+k).style.display=k===i?'block':'none';
+ document.body.style.background=BG[i];
+ let g='';for(let k=0;k<22;k++){const x=(k*233)%1080,y=((k*397-t*(30+k%5*14))%2100+2100)%2100-90,s=14+(k%6)*12;g+=`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${k%2?s/2:3}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3" transform="rotate(${t*24+k*40} ${x+s/2} ${y+s/2})"/>`;}
+ $('bg').innerHTML=g;
+ let wx=-2000;for(let k=1;k<N;k++){const p=P(t,CUTS[k]-.28,.56);if(p>0&&p<1)wx=1400-io(p)*3200;}
+ $('wipe').style.left=wx+'px';$('wipe').style.background=t<CUTS[1]+.4?'#243c83':'#ffc93c';
+ $('brand').style.color=i?'#fff':'#1a1f2b';$('brand').firstElementChild.style.background=i?'#ffc93c':'#1a1f2b';
+ $('s'+i).style.transform=`scale(${i?1+l*.002:1})`;$('s'+i).style.transformOrigin='510px 900px';
+ if(i===0){const beat=k=>Math.sin(P(l,k,.35)*Math.PI);
+  set('h0',{r:Math.sin(l*18)*3*(beat(.5)+beat(2.4))});
+  set('h1',{s:1+.08*(beat(.35)+beat(1.35)+beat(2.35)+beat(3.35))});
+  set('h3',{s:1+.05*(beat(.85)+beat(1.85)+beat(2.85)),r:-2});}
+ if(i===1){rise('e0',l,.15);const p=out(P(l,.4,1.8));$('n1').textContent=Math.round(1150*p).toLocaleString('en-US')+'개';
+  rise('e1',l,.5);const lit=Math.round(230*p),bad=P(l,2.5,.5);
+  for(let k=0;k<230;k++){const d=$('d'+k);const hot=(k%39)===7;/* 6 of 230 ≈ 30 of 1150 */
+   d.style.background=hot&&bad>0?'#ff8a6a':(k<lit?'rgba(255,255,255,.75)':'rgba(255,255,255,.18)');
+   d.style.transform=hot?`scale(${1+bad*.35+Math.sin(bad*3.14)*.6})`:'none';}
+  pop('r1',l,2.6);pop('r2',l,3.6);}
+ if(i===2){rise('u0',l,.15);BR.forEach((b,k)=>{const a=.5+k*.45;rise('b'+k,l,a,.4);const q=out(P(l,a+.2,.9));$('bf'+k).style.width=(660*b[1]/10*q)+'px';$('bv'+k).textContent=Math.round(b[1]*q);});
+  if(l>4.2){$('bv0').style.transform=`scale(${1+.2*Math.abs(Math.sin((l-4.2)*4))*(l<6?1:0)})`;}else $('bv0').style.transform='none';rise('u2',l,3.4);}
+ if(i===3){rise('d0',l,.15);rise('x0',l,.5);const p=P(l,.9,2.0);
+  const tx=out(p)*330+(l>2.9?Math.sin(l*14)*4:0);$('truck').setAttribute('transform',`translate(${tx},0)`);pop('late',l,2.9);
+  rise('x1',l,3.2);const q=io(P(l,3.7,1.8));$('ln').style.strokeDashoffset=800*(1-q);
+  const pts=[[60,370],[240,355],[420,325],[600,270],[770,200]],f=q*4,j=Math.min(3,Math.floor(f)),u=f-j;
+  $('ar').setAttribute('transform',`translate(${pts[j][0]+(pts[j+1][0]-pts[j][0])*u},${pts[j][1]+(pts[j+1][1]-pts[j][1])*u-6}) rotate(${40+10*q})`);$('ar').style.opacity=q>0?1:0;
+  rise('x2',l,5);}
+ if(i===4){rise('g0',l,.15);rise('g1',l,.4);rise('cal',l,.55);
+  for(let k=0;k<10;k++){const on=l>1.0+k*.24,c=$('c'+k);c.style.background=on?(k===9?'#e5391f':'#ffc93c'):'#e6e9f4';c.style.color=on&&k===9?'#fff':'#1a1f2b';c.style.transform=`scale(${1+Math.sin(P(l,1.0+k*.24,.3)*3.14)*.18})`;}
+  rise('g2',l,3.3);const q=P(l,4.2,.3);set('stamp',{o:cl(q*2),s:3-2*out(q),r:-4});if(l>4.5&&l<4.8)$('s4').style.transform=`translate(${Math.sin(l*90)*9}px,0)`;rise('g3',l,4.8);}
+ if(i===5){rise('w0',l,.15);const prog=io(P(l,.6,3));
+  $('rail').innerHTML=`<line x1="160" y1="615" x2="160" y2="${615+460*prog}" stroke="#ffc93c" stroke-width="10" stroke-linecap="round"/>`;
+  [0,1,2].forEach(k=>{const a=.6+k*1.1,q=P(l,a,.5);set('w'+(k+1),{o:cl(q*2),x:(1-back(q))*-500});const on=l>a+.3;$('wn'+k).style.background=on?'#ffc93c':'#fff';$('wn'+k).style.color=on?'#1a1f2b':'#243c83';});
+  pop('w4',l,4.1);}
+ if(i===6){rise('f0',l,.15);[0,1,2].forEach(k=>{const q=P(l,.5+k*.45,.5);set('q'+k,{o:cl(q*2),x:(1-back(q))*-600});});
+  const p=P(l,1.9,.7);set('tutor',{o:cl(p*2),x:(1-back(p))*520,y:Math.sin(t*3)*6});pop('cta',l,2.3);rise('src',l,2.7);}
+}
+window.DURATION=CUTS[CUTS.length-1];
+window.CUES=(()=>{const q=[],add=(t,k,g=1,o)=>q.push([+t.toFixed(3),k,g,o??null]);
+ CUTS.slice(1,-1).forEach(c=>add(c-.3,'whoosh',.55,.55));
+ add(0,'thud',.9);[.85,1.35,1.85,2.35,2.85,3.35].forEach((t,k)=>{add(t,'tick',.5,k%2?1200:900);add(t,'pop',.35,k%2?330:260);});
+ let c=CUTS[1];add(c+.15,'pop',.45,440);add(c+.4,'riser',.18,1.8);for(let k=0;k<20;k++)add(c+.4+1.8*k/19,'tick',.22,1500+900*k/19);add(c+2.6,'pop',.55,300);add(c+3.6,'pop',.5,520);
+ c=CUTS[2];add(c+.15,'pop',.45,440);for(let k=0;k<6;k++){add(c+.5+k*.45,'whoosh',.25,.25);add(c+.75+k*.45,'pop',.4,440+k*60);}
+ c=CUTS[3];add(c+.15,'pop',.45,440);add(c+.9,'whoosh',.4,1.2);add(c+2.9,'thud',.6);add(c+3.7,'riser',.2,1.8);
+ c=CUTS[4];add(c+.15,'pop',.45,440);for(let k=0;k<10;k++)add(c+1.0+k*.24,'tick',.45,1100+k*70);add(c+4.2,'thud',.9);
+ c=CUTS[5];add(c+.15,'pop',.45,440);[0,1,2].forEach(k=>{add(c+.6+k*1.1,'whoosh',.3,.25);add(c+.85+k*1.1,'pop',.5,440+k*120);});add(c+4.1,'thud',.7);
+ c=CUTS[6];add(c+.15,'pop',.45,440);for(let k=0;k<3;k++){add(c+.5+k*.45,'whoosh',.3,.25);add(c+.72+k*.45,'pop',.4,660+k*110);}
+ add(c+1.9,'whoosh',.35,.45);add(c+2.3,'pop',.5,880);
+ return q;})();
+</script></body></html>
