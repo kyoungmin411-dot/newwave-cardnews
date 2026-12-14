@@ -75,13 +75,13 @@ git commit -m "Add <날짜> drafts"   # 끝에 시스템이 지정한 Co-Authore
 git -c push.negotiate=true push origin main
 ```
 - 캡션은 `drafts/<날짜>/caption.txt`(카드), `drafts/<날짜>/reels/caption.txt`(릴스).
-- 공개 주소: `https://raw.githubusercontent.com/kyoungmin411-dot/newwave-cardnews/main/<경로>` (푸시 후 열리는지 확인)
 - `state/used.json` 의 `pending` 에 콘텐츠별로 기록(date, format: cardnews|reels, topic, source, source_url, caption 경로).
 - 경민이 "올렸어"라고 하면 해당 항목을 `pending` 에서 `posted` 로 옮기고 푸시한다.
 
 ## 6. 경민에게 전달
 - 카드 JPG 전부, 릴스 MP4, 릴스 썸네일을 SendUserFile 로 보낸다.
-- 아이폰 저장용 공개 주소(Safari로 열어 저장), 기사 제목·매체, 캡션 두 개(복사용 코드 블록), 올리기 전 확인할 점을 알린다.
+- 파일은 대화창에 바로 보이게 보낸다. **다운로드 링크(공개 주소)는 보내지 않는다**(2026-12-14 경민 요청).
+- 기사 제목·매체, 캡션 두 개(복사용 코드 블록), 올리기 전 확인할 점을 알린다.
 - 고쳐 달라고 하면 반영해 다시 보낸다.
 
 ## 7. 캡션 형식
