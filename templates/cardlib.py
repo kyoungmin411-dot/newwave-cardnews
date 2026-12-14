@@ -201,12 +201,28 @@ def donut(c):
             + ('<div style="position:absolute;left:80px;top:1186px;width:920px;font-size:30px;color:#b8bfd0">%s</div>' % fmt(c["footnote"]) if c.get("footnote") else ""))
 
 
+# points 에 "icons": ["store", "basket", "phone"] 를 주면 일반 아이콘 + 큰 이름으로 그린다 (브랜드 로고 아님)
+ICONS = {
+    "store": '<path d="M14 42L22 16h76l8 26a15 13 0 0 1-31 0a15 13 0 0 1-30 0a15 13 0 0 1-31 0z"/><path d="M22 58v46h76V58M48 104V76h24v28"/>',
+    "basket": '<path d="M12 48h96l-12 54H24zM36 48l18-32M84 48L66 16M44 66v18M60 66v18M76 66v18"/>',
+    "phone": '<rect x="32" y="10" width="56" height="100" rx="12"/><path d="M50 94h20"/>',
+}
+
+
 def points(c):
-    """큰 글씨 목록: items=[[소제목, 설명], ...] 2~4개"""
-    rows = "".join(
-        '<div style="box-sizing:border-box;border-left:10px solid #ffc93c;background:rgba(255,255,255,0.12);padding:22px 34px;margin-bottom:22px">'
-        '<div style="font-size:38px;font-weight:700;color:#ffc93c">%s</div><div style="font-size:48px;font-weight:700;line-height:1.35;margin-top:4px">%s</div></div>'
-        % (fmt(a), fmt(b)) for a, b in c["items"])
+    """큰 글씨 목록: items=[[소제목, 설명], ...] 2~4개. icons(선택)는 items 와 같은 개수"""
+    if c.get("icons"):
+        rows = "".join(
+            '<div style="display:flex;align-items:center;gap:36px;box-sizing:border-box;height:200px;background:rgba(255,255,255,0.12);padding:0 36px;margin-bottom:24px">'
+            '<svg width="120" height="120" viewBox="0 0 120 120" style="flex:none" fill="none" stroke="#ffc93c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">%s</svg>'
+            '<div><div style="font-size:64px;font-weight:900;color:#ffc93c;line-height:1.2">%s</div>'
+            '<div style="font-size:40px;font-weight:700;line-height:1.3;margin-top:8px">%s</div></div></div>'
+            % (ICONS[k], fmt(a), fmt(b)) for k, (a, b) in zip(c["icons"], c["items"]))
+    else:
+        rows = "".join(
+            '<div style="box-sizing:border-box;border-left:10px solid #ffc93c;background:rgba(255,255,255,0.12);padding:22px 34px;margin-bottom:22px">'
+            '<div style="font-size:38px;font-weight:700;color:#ffc93c">%s</div><div style="font-size:48px;font-weight:700;line-height:1.35;margin-top:4px">%s</div></div>'
+            % (fmt(a), fmt(b)) for a, b in c["items"])
     return (_head(c, "KEY POINTS")
             + '<div style="position:absolute;left:80px;top:490px;width:920px">%s</div>' % rows
             + _note(c))
