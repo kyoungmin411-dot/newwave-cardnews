@@ -111,28 +111,40 @@
     }
   ],
   "carryover": [],
-  "skipped": [],
-  "pending": [
+  "skipped": [
     {
       "date": "2026-12-14",
       "format": "reels",
       "topic": "상위 10개 커피 프랜차이즈 식품위생법 위반 751건 (2021~2025), 위생교육 미이수 48.5%",
-      "source": "머니투데이 2026.09.20, 아시아경제 2026.09.21",
-      "source_url": "https://www.mt.co.kr/article/2026092010553319420",
-      "caption": "drafts/2026-12-14/reels/caption.txt",
-      "category": "caution",
-      "target": "owner"
+      "reason": "경민이 게시하지 않고 새로 제작 요청"
     },
     {
       "date": "2026-12-14",
       "format": "cardnews",
       "topic": "화장품 가맹점 2년 새 32% 감소, 편의점은 3년 연속 증가 (서울시 가맹사업 등록현황)",
-      "source": "약업신문, 서울시 2026.06.22",
-      "source_url": "https://news.seoul.go.kr/economy/archives/573138",
-      "caption": "drafts/2026-12-14/caption.txt",
-      "note": "경민이 본문을 직접 붙여 제공",
-      "category": "caution",
+      "reason": "경민이 게시하지 않고 새로 제작 요청"
+    }
+  ],
+  "pending": [
+    {
+      "date": "2026-12-14",
+      "format": "cardnews",
+      "topic": "가맹계약 전 정보공개서 14일 (인근 가맹점 현황문서)",
+      "source": "법제처 생활법령정보 (2026.12.14 확인)",
+      "source_url": "https://easylaw.go.kr/CSP/CnpClsMainBtr.laf?csmSeq=647&ccfNo=2&cciNo=1&cnpClsNo=3",
+      "caption": "drafts/2026-12-14-v2/caption.txt",
+      "category": "practical",
       "target": "founder"
+    },
+    {
+      "date": "2026-12-14",
+      "format": "reels",
+      "topic": "노란우산 소득공제 한도·납입·해지 주의",
+      "source": "노란우산 공식 홈페이지 (2026.12.14 확인)",
+      "source_url": "https://www.8899.or.kr/cmnsCnts/view?menuId=C080301000",
+      "caption": "drafts/2026-12-14-v2/reels/caption.txt",
+      "category": "benefit",
+      "target": "owner"
     }
   ]
 }
