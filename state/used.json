@@ -7,7 +7,9 @@
       "source": "뉴스1 2026.12.06",
       "account": "getthebagworld",
       "instagram_media_id": "17917077372475440",
-      "note": "카드 7장 + 영상 1개 캐러셀. 영상은 9:16 릴스로 따로 게시 예정(직접 업로드)"
+      "note": "카드 7장 + 영상 1개 캐러셀. 영상은 9:16 릴스로 따로 게시 예정(직접 업로드)",
+      "category": "caution",
+      "target": "owner"
     },
     {
       "date": "2026-12-08",
@@ -15,7 +17,9 @@
       "source": "CEO저널 2026.12.08",
       "account": "getthebagworld",
       "instagram_media_id": "18153964504558148",
-      "note": "카드 7장 캐러셀"
+      "note": "카드 7장 캐러셀",
+      "category": "caution",
+      "target": "owner"
     },
     {
       "date": "2026-12-10",
@@ -24,7 +28,9 @@
       "source_url": "https://www.hankyung.com/article/202612098620g",
       "account": "getthebagworld",
       "instagram_media_id": null,
-      "note": "카드 7장 캐러셀. 경민이 아이폰에서 직접 게시(2026-12-10 본인 확인), 게시 ID 미기록"
+      "note": "카드 7장 캐러셀. 경민이 아이폰에서 직접 게시(2026-12-10 본인 확인), 게시 ID 미기록",
+      "category": "caution",
+      "target": "hq"
     },
     {
       "date": "2026-12-10",
@@ -34,7 +40,9 @@
       "source_url": "https://www.koreaiin.com/news/995646",
       "account": "getthebagworld",
       "instagram_media_id": null,
-      "note": "모션그래픽 릴스(39초). 경민이 직접 게시(2026-12-10 본인 확인)"
+      "note": "모션그래픽 릴스(39초). 경민이 직접 게시(2026-12-10 본인 확인)",
+      "category": "benefit",
+      "target": "owner"
     },
     {
       "date": "2026-12-11",
@@ -45,7 +53,9 @@
       "caption": "drafts/2026-12-11/reels/caption.txt",
       "account": "getthebagworld",
       "instagram_media_id": null,
-      "note": "모션그래픽 릴스(38.6초). 경민이 직접 게시(2026-12-11 본인 확인)"
+      "note": "모션그래픽 릴스(38.6초). 경민이 직접 게시(2026-12-11 본인 확인)",
+      "category": "caution",
+      "target": "owner"
     },
     {
       "date": "2026-12-11",
@@ -56,7 +66,9 @@
       "caption": "drafts/2026-12-11/caption.txt",
       "account": "getthebagworld",
       "instagram_media_id": null,
-      "note": "카드 8장 캐러셀. 경민이 직접 게시(2026-12-11 본인 확인)"
+      "note": "카드 8장 캐러셀. 경민이 직접 게시(2026-12-11 본인 확인)",
+      "category": "caution",
+      "target": "hq"
     },
     {
       "date": "2026-12-12",
@@ -67,7 +79,9 @@
       "caption": "drafts/2026-12-12/reels/caption.txt",
       "account": "getthebagworld",
       "note": "경민이 본문을 직접 붙여 제공. 모션그래픽 릴스 39초. 카드뉴스는 기사 1건만 받아 이번엔 미제작 / 경민이 직접 게시(2026-12-12 본인 확인)",
-      "instagram_media_id": null
+      "instagram_media_id": null,
+      "category": "benefit",
+      "target": "owner"
     },
     {
       "date": "2026-12-13",
@@ -78,7 +92,9 @@
       "caption": "drafts/2026-12-13/caption.txt",
       "account": "getthebagworld",
       "instagram_media_id": null,
-      "note": "카드 7장 캐러셀. 경민이 직접 게시(2026-12-13 본인 확인)"
+      "note": "카드 7장 캐러셀. 경민이 직접 게시(2026-12-13 본인 확인)",
+      "category": "caution",
+      "target": "owner"
     },
     {
       "date": "2026-12-13",
@@ -89,7 +105,9 @@
       "caption": "drafts/2026-12-13/reels/caption.txt",
       "account": "getthebagworld",
       "instagram_media_id": null,
-      "note": "모션그래픽 릴스(45초). 경민이 직접 게시(2026-12-13 본인 확인)"
+      "note": "모션그래픽 릴스(45초). 경민이 직접 게시(2026-12-13 본인 확인)",
+      "category": "caution",
+      "target": "owner"
     }
   ],
   "carryover": [],
@@ -101,7 +119,9 @@
       "topic": "상위 10개 커피 프랜차이즈 식품위생법 위반 751건 (2021~2025), 위생교육 미이수 48.5%",
       "source": "머니투데이 2026.09.20, 아시아경제 2026.09.21",
       "source_url": "https://www.mt.co.kr/article/2026092010553319420",
-      "caption": "drafts/2026-12-14/reels/caption.txt"
+      "caption": "drafts/2026-12-14/reels/caption.txt",
+      "category": "caution",
+      "target": "owner"
     },
     {
       "date": "2026-12-14",
@@ -110,7 +130,9 @@
       "source": "약업신문, 서울시 2026.06.22",
       "source_url": "https://news.seoul.go.kr/economy/archives/573138",
       "caption": "drafts/2026-12-14/caption.txt",
-      "note": "경민이 본문을 직접 붙여 제공"
+      "note": "경민이 본문을 직접 붙여 제공",
+      "category": "caution",
+      "target": "founder"
     }
   ]
 }
