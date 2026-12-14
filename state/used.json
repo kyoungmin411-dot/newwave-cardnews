@@ -93,13 +93,7 @@
     }
   ],
   "carryover": [],
-  "skipped": [
-    {
-      "date": "2026-12-14",
-      "format": "cardnews",
-      "reason": "구글 알리미 3일치에서 본문 확인되는 새 적합 기사가 없음 (화장품 가맹점 감소·온플법 기사는 본문 읽기 실패). 이월 기사 1건으로 릴스만 제작"
-    }
-  ],
+  "skipped": [],
   "pending": [
     {
       "date": "2026-12-14",
@@ -108,6 +102,15 @@
       "source": "머니투데이 2026.09.20, 아시아경제 2026.09.21",
       "source_url": "https://www.mt.co.kr/article/2026092010553319420",
       "caption": "drafts/2026-12-14/reels/caption.txt"
+    },
+    {
+      "date": "2026-12-14",
+      "format": "cardnews",
+      "topic": "화장품 가맹점 2년 새 32% 감소, 편의점은 3년 연속 증가 (서울시 가맹사업 등록현황)",
+      "source": "약업신문, 서울시 2026.06.22",
+      "source_url": "https://news.seoul.go.kr/economy/archives/573138",
+      "caption": "drafts/2026-12-14/caption.txt",
+      "note": "경민이 본문을 직접 붙여 제공"
     }
   ]
 }
