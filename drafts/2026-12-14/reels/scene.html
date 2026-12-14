@@ -1,0 +1,124 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:'Noto Sans CJK KR','Noto Sans KR',sans-serif;color:#fff;background:#1a1f2b}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.a{position:absolute;white-space:nowrap;line-height:1.25}
+.c{left:80px;width:860px;text-align:center}
+.scene{position:absolute;inset:0;display:none}
+.y{color:#ffc93c}.b{font-weight:900;letter-spacing:-2px}.m{font-weight:700}
+svg{overflow:visible}
+</style></head><body><div id="stage">
+<svg id="bg" width="1080" height="1920" style="position:absolute"></svg>
+<div id="s0" class="scene"></div><div id="s1" class="scene"></div><div id="s2" class="scene"></div>
+<div id="s3" class="scene"></div><div id="s4" class="scene"></div><div id="s5" class="scene"></div>
+<div id="brand" class="a m" style="left:80px;top:270px;font-size:28px;letter-spacing:4px"><span style="display:inline-block;width:16px;height:16px;background:#ffc93c;margin-right:14px"></span>NEWWAVE CONSULTING</div>
+<div id="wipe" style="position:absolute;top:-100px;width:1500px;height:2120px;background:#ffc93c;transform:skewX(-12deg)"></div>
+</div><script>
+const CUTS=[0,4,11,18,25,32,39];
+const BG=['#ffc93c','#1a1f2b','#243c83','#1a1f2b','#243c83','#1a1f2b'];
+const cl=x=>Math.max(0,Math.min(1,x)),P=(t,a,d)=>cl((t-a)/d);
+const out=x=>1-Math.pow(1-x,3),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+const comma=n=>Math.round(n).toLocaleString('en-US');
+function set(id,{o=1,x=0,y=0,s=1,r=0,ry=0}={}){const e=$(id);e.style.opacity=o;e.style.transform=`translate(${x}px,${y}px) perspective(1400px) rotateY(${ry}deg) rotate(${r}deg) scale(${s})`;}
+function rise(id,t,a,d=.5){const p=P(t,a,d);set(id,{o:cl(p*2),y:(1-back(p))*70});}
+function pop(id,t,a,d=.5,r=0){const p=P(t,a,d);set(id,{o:cl(p*3),s:Math.max(0,back(p)),r});}
+function chars(id,html){const e=$(id);let i=0,h='';for(const seg of html){for(const ch of seg[0]){h+=`<span data-i="${i++}" style="display:inline-block;white-space:pre;color:${seg[1]||'inherit'}">${ch}</span>`;}}e.innerHTML=h;}
+function kin(id,t,a,step=.04){for(const s of $(id).children){const p=P(t,a+s.dataset.i*step,.4);s.style.opacity=cl(p*2.5);s.style.transform=`translateY(${(1-back(p))*90}px) rotate(${(1-out(p))*14}deg)`;}}
+const el=(cls,id,style,html='')=>`<div class="${cls}" id="${id}" style="${style}">${html}</div>`;
+
+/* ---------- scene 0: hook (t=0 프레임이 그대로 썸네일) */
+let h=el('a b','h0','left:170px;top:350px;width:680px;height:120px;border-radius:60px;background:#1a1f2b;color:#fff;text-align:center;font-size:58px;line-height:114px;letter-spacing:0','커피 사장님 <span class="y">잠깐!</span>')
++el('a b c','h1','top:500px;font-size:310px;color:#1a1f2b;letter-spacing:-14px','751<span style="font-size:150px">건</span>')
++el('a b c','h2','top:890px;font-size:92px;color:#1a1f2b;letter-spacing:-4px','5년간 위생법 위반')
++el('a b','h3','left:80px;top:1050px;width:860px;height:260px;border-radius:34px;background:#e5391f;color:#fff;text-align:center;box-shadow:0 22px 0 #1a1f2b','<div style="font-size:52px;line-height:64px;padding-top:24px">거의 절반이</div><div style="font-size:92px;line-height:128px">\'교육 안 받음\'</div>')
++el('a m c','h4','top:1360px;font-size:38px;color:#1a1f2b','상위 10개 커피 프랜차이즈 · 2021~2025');
+$('s0').innerHTML=h;
+
+/* ---------- scene 1: 연도별 */
+const YR=[['2021',87],['2022',136],['2023',198],['2024',169],['2025',161]];
+h=el('a b c','e0','top:350px;font-size:96px','해마다 <span class="y">몇 건?</span>')
++el('a m c','e1','top:485px;font-size:38px;color:#d5dcf2','식품위생법 위반 적발 건수');
+YR.forEach((d,i)=>{const x=100+i*168;
+ h+=el('a','bar'+i,`left:${x}px;width:138px;top:1260px;height:0;border-radius:18px 18px 0 0;background:${i===2?'#ffc93c':'#5a73c4'}`)
+ +el('a b','bv'+i,`left:${x-16}px;width:170px;text-align:center;font-size:68px;color:${i===2?'#ffc93c':'#fff'};font-variant-numeric:tabular-nums`)
+ +el('a m','by'+i,`left:${x}px;width:138px;top:1275px;text-align:center;font-size:40px`,d[0])});
+h+=el('a b c','e2','top:1360px;font-size:56px','2022년부터 <span class="y">100건 이상</span>');
+$('s1').innerHTML=h;
+
+/* ---------- scene 2: 위반 유형 */
+h=el('a b c','u0','top:350px;font-size:96px','1위는 <span class="y">교육 미이수</span>')
++el('a b c','upct','top:480px;font-size:250px;letter-spacing:-8px;font-variant-numeric:tabular-nums')
++el('a m c','u1','top:780px;font-size:38px;color:#d5dcf2','751건 중 364건이 위생교육 미이수');
+const TY=[['위생교육 미이수',364],['기준·규격 위반',169],['위생적 취급기준 위반',76],['건강진단 미실시',43]];
+TY.forEach((d,i)=>{h+=el('a m','tr'+i,`left:100px;top:${880+i*135}px;width:820px;height:120px`,
+ `<div class="a" style="left:0;top:0;font-size:44px">${d[0]}</div><div class="a b" style="right:0;top:0;font-size:48px;color:${i?'#fff':'#ffc93c'}">${d[1]}건</div><div class="a" style="left:0;top:72px;width:820px;height:28px;border-radius:14px;background:rgba(255,255,255,.14)"></div><div id="tf${i}" class="a" style="left:0;top:72px;width:0;height:28px;border-radius:14px;background:${i?'#8b97b8':'#ffc93c'}"></div>`)});
+$('s2').innerHTML=h;
+
+/* ---------- scene 3: 처분 */
+h=el('a b c','g0','top:350px;font-size:96px','처분은 <span class="y">무엇?</span>')
++'<svg id="donut" class="a" style="left:0;top:0" width="1080" height="1920"><circle cx="510" cy="760" r="240" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="72"/><circle id="arc" cx="510" cy="760" r="240" fill="none" stroke="#ffc93c" stroke-width="72" transform="rotate(-90 510 760)"/></svg>'
++el('a m c','g2','top:640px;font-size:44px','과태료')
++el('a b c','cnt','top:695px;font-size:150px;letter-spacing:-6px;font-variant-numeric:tabular-nums');
+[['시정명령','198건'],['과징금','37건'],['시설개수명령','18건'],['영업정지','14건']].forEach((d,i)=>{h+=el('a m','p'+i,`left:${i%2?520:90}px;top:${1070+Math.floor(i/2)*175}px;width:420px;height:155px;border-radius:28px;background:${i===3?'#e5391f':'rgba(255,255,255,.12)'};text-align:center`,`<div style="font-size:40px;line-height:50px;padding-top:12px">${d[0]}</div><div class="b" style="font-size:72px;line-height:86px">${d[1]}</div>`)});
+h+=el('a m c','g3','top:1415px;font-size:28px;color:#d5dcf2','2021~2025년 적발 751건 기준');
+$('s3').innerHTML=h;
+
+/* ---------- scene 4: 체크 */
+h=el('a b c','d0','top:350px;font-size:96px','오늘 <span class="y">3가지</span> 확인');
+[['위생교육','올해 이수했는지'],['건강진단','직원 기간 지났는지'],['식품 보관·취급','기준대로 하는지']].forEach((x,i)=>{h+=el('a','k'+i,`left:80px;top:${540+i*260}px;width:860px;height:225px;border-radius:32px;background:#fff;color:#1a1f2b`,
+`<svg class="a" style="left:36px;top:54px" width="116" height="116"><circle cx="58" cy="58" r="56" fill="#243c83"/><path id="ck${i}" d="M28 60l21 21 39-42" fill="none" stroke="#ffc93c" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="90"/></svg><div class="a b" style="left:188px;top:28px;font-size:72px">${x[0]}</div><div class="a m" style="left:190px;top:135px;font-size:46px;color:#3d4663">${x[1]}</div>`)});
+h+=el('a m c','d3','top:1345px;font-size:32px;color:#d5dcf2','※ 뉴웨이브컨설팅의 점검 제안입니다');
+$('s4').innerHTML=h;
+
+/* ---------- scene 5: CTA */
+h=el('a b c','f0','top:350px;font-size:96px','저장하고')
++el('a b c','f1','top:475px;font-size:96px','<span class="y">매장에 공유!</span>')
++el('a','tutor','left:310px;top:620px;width:400px','<img src="assets/tutor/pose9.png" style="width:400px;display:block;-webkit-mask-image:linear-gradient(#000 78%,transparent)">')
++el('a b','cta','left:90px;top:1070px;width:840px;height:180px;border-radius:30px;background:#ffc93c;color:#1a1f2b;text-align:center','<div style="font-size:48px;line-height:62px;padding-top:24px">창업·가맹 상담은 뉴웨이브컨설팅</div><div style="font-size:44px;line-height:60px">www.newwav.co.kr</div>')
++el('a m c','src','top:1280px;font-size:28px;line-height:1.6;color:#d5dcf2','출처: 머니투데이 2026.09.20 · 아시아경제 09.21<br>국회 의원실이 받은 식약처·공정위 자료<br>상위 10개 브랜드만 집계 (전 매장 직영 브랜드 제외)');
+$('s5').innerHTML=h;
+
+window.render=function(t){
+ let i=0;while(i<5&&t>=CUTS[i+1])i++;
+ const l=t-CUTS[i];
+ for(let k=0;k<6;k++)$('s'+k).style.display=k===i?'block':'none';
+ document.body.style.background=BG[i];
+ let g='';for(let k=0;k<22;k++){const x=(k*233)%1080,y=((k*397-t*(30+k%5*14))%2100+2100)%2100-90,s=14+(k%6)*12;g+=`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${k%2?s/2:3}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3" transform="rotate(${t*24+k*40} ${x+s/2} ${y+s/2})"/>`;}
+ $('bg').innerHTML=g;
+ let wx=-2000;for(let k=1;k<6;k++){const p=P(t,CUTS[k]-.28,.56);if(p>0&&p<1)wx=1400-io(p)*3200;}
+ $('wipe').style.left=wx+'px';$('wipe').style.background=t<CUTS[1]+.4?'#243c83':'#ffc93c';
+ $('brand').style.color=i?'#fff':'#1a1f2b';$('brand').firstElementChild.style.background=i?'#ffc93c':'#1a1f2b';
+ $('s'+i).style.transform=`scale(${i?1+l*.002:1})`;$('s'+i).style.transformOrigin='510px 900px';
+ if(i===0){const beat=k=>Math.sin(P(l,k,.35)*Math.PI);
+  set('h0',{r:Math.sin(l*18)*3*(beat(.5)+beat(2.4))});
+  set('h1',{s:1+.08*(beat(.35)+beat(1.35)+beat(2.35)+beat(3.35))});
+  set('h3',{s:1+.05*(beat(.85)+beat(1.85)+beat(2.85)),r:-2});}
+ if(i===1){rise('e0',l,.15);rise('e1',l,.4);
+  YR.forEach((d,k)=>{const p=out(P(l,.7+k*.45,.9)),hh=d[1]*2.9*p;const b=$('bar'+k);b.style.height=hh+'px';b.style.top=(1260-hh)+'px';
+   const v=$('bv'+k);v.style.top=(1260-hh-95)+'px';v.textContent=Math.round(d[1]*p);v.style.opacity=cl(p*3);});
+  pop('e2',l,3.8);}
+ if(i===2){rise('u0',l,.15);const p=out(P(l,.6,1.6));$('upct').innerHTML=`<span class="y">${(48.5*p).toFixed(1)}%</span>`;
+  set('upct',{s:1+Math.sin(P(l,2.2,.35)*3.14)*.1});rise('u1',l,.9);
+  TY.forEach((d,k)=>{const a=2.2+k*.4;rise('tr'+k,l,a);$('tf'+k).style.width=820*(d[1]/364)*out(P(l,a+.2,.8))+'px';});}
+ if(i===3){rise('g0',l,.15);const p=out(P(l,.6,1.7)),C=2*Math.PI*240;
+  $('arc').setAttribute('stroke-dasharray',`${C*(484/751)*p} ${C}`);rise('g2',l,.5);
+  $('cnt').innerHTML=`<span class="y">${Math.round(484*p)}</span><span style="font-size:70px">건</span>`;set('cnt',{s:1+Math.sin(P(l,2.3,.35)*3.14)*.12});
+  [0,1,2,3].forEach(k=>pop('p'+k,l,2.5+k*.4));rise('g3',l,4.1);
+  if(l>3.75&&l<4.05)$('p3').style.transform=`translate(${Math.sin(l*90)*10}px,0)`;}
+ if(i===4){rise('d0',l,.15);[0,1,2].forEach(k=>{const q=P(l,.5+k*.6,.55);set('k'+k,{o:cl(q*2),x:(1-back(q))*700,s:1+Math.sin(P(l,3.2+k*.7,.4)*3.14)*.04});
+   $('ck'+k).style.strokeDashoffset=90-90*P(l,3.2+k*.7,.35);});rise('d3',l,2.6);}
+ if(i===5){rise('f0',l,.15);rise('f1',l,.4);const p=P(l,.8,.7);set('tutor',{o:cl(p*2),x:(1-back(p))*520,y:Math.sin(t*3)*6});pop('cta',l,1.4);rise('src',l,2);}
+}
+window.DURATION=CUTS[CUTS.length-1];
+window.CUES=(()=>{const q=[],add=(t,k,g=1,o)=>q.push([+t.toFixed(3),k,g,o??null]);
+ const count=(t0,d,n)=>{for(let k=0;k<n;k++){const p=k/(n-1);add(t0+d*p,'tick',.22,1500+900*p);}};
+ CUTS.slice(1,-1).forEach(c=>add(c-.3,'whoosh',.55,.55));
+ add(0,'thud',.9);[.85,1.35,1.85,2.35,2.85,3.35].forEach((t,k)=>{add(t,'tick',.5,k%2?1200:900);add(t,'pop',.35,k%2?330:260);});
+ let c=CUTS[1];add(c+.15,'pop',.45,440);[0,1,2,3,4].forEach(k=>add(c+.7+k*.45,'pop',.55,[440,523,784,659,622][k]));add(c+3.8,'thud',.7);
+ c=CUTS[2];add(c+.15,'pop',.45,440);add(c+.6,'riser',.2,1.6);count(c+.6,1.6,20);add(c+2.2,'thud',.7);[0,1,2,3].forEach(k=>add(c+2.2+k*.4,'whoosh',.3,.25));
+ c=CUTS[3];add(c+.15,'pop',.45,440);count(c+.6,1.7,22);add(c+2.3,'pop',.6,300);[0,1,2,3].forEach(k=>add(c+2.5+k*.4,'pop',.5,520+k*90));add(c+3.75,'thud',.9);
+ c=CUTS[4];add(c+.15,'pop',.45,440);for(let k=0;k<3;k++){add(c+.5+k*.6,'whoosh',.3,.25);add(c+3.2+k*.7,'pop',.55,660+k*140);}
+ c=CUTS[5];add(c+.15,'pop',.45,440);add(c+.8,'whoosh',.35,.45);add(c+1.4,'pop',.6,520);
+ return q;})();
+</script></body></html>
