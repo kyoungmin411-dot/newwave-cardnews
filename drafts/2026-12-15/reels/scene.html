@@ -1,0 +1,112 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:'Noto Sans CJK KR','Noto Sans KR',sans-serif;color:#fff;background:#1a1f2b}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.a{position:absolute;white-space:nowrap;line-height:1.25}
+.c{left:80px;width:860px;text-align:center}
+.scene{position:absolute;inset:0;display:none}
+.y{color:#ffc93c}.b{font-weight:900;letter-spacing:-2px}.m{font-weight:700}
+svg{overflow:visible}
+</style></head><body><div id="stage">
+<svg id="bg" width="1080" height="1920" style="position:absolute"></svg>
+<div id="s0" class="scene"></div><div id="s1" class="scene"></div><div id="s2" class="scene"></div>
+<div id="s3" class="scene"></div><div id="s4" class="scene"></div><div id="s5" class="scene"></div>
+<div id="brand" class="a m" style="left:80px;top:270px;font-size:28px;letter-spacing:4px"><span style="display:inline-block;width:16px;height:16px;background:#ffc93c;margin-right:14px"></span>NEWWAVE CONSULTING</div>
+<div id="wipe" style="position:absolute;top:-100px;width:1500px;height:2120px;background:#ffc93c;transform:skewX(-12deg)"></div>
+</div><script>
+const CUTS=[0,4,11,18.5,26,33,40];
+const BG=['#ffc93c','#1a1f2b','#243c83','#1a1f2b','#243c83','#1a1f2b'];
+const cl=x=>Math.max(0,Math.min(1,x)),P=(t,a,d)=>cl((t-a)/d);
+const out=x=>1-Math.pow(1-x,3),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+const comma=n=>Math.round(n).toLocaleString('en-US');
+function set(id,{o=1,x=0,y=0,s=1,r=0,ry=0}={}){const e=$(id);e.style.opacity=o;e.style.transform=`translate(${x}px,${y}px) perspective(1400px) rotateY(${ry}deg) rotate(${r}deg) scale(${s})`;}
+function rise(id,t,a,d=.5){const p=P(t,a,d);set(id,{o:cl(p*2),y:(1-back(p))*70});}
+function pop(id,t,a,d=.5,r=0){const p=P(t,a,d);set(id,{o:cl(p*3),s:Math.max(0,back(p)),r});}
+function chars(id,html){const e=$(id);let i=0,h='';for(const seg of html){for(const ch of seg[0]){h+=`<span data-i="${i++}" style="display:inline-block;white-space:pre;color:${seg[1]||'inherit'}">${ch}</span>`;}}e.innerHTML=h;}
+function kin(id,t,a,step=.04){for(const s of $(id).children){const p=P(t,a+s.dataset.i*step,.4);s.style.opacity=cl(p*2.5);s.style.transform=`translateY(${(1-back(p))*90}px) rotate(${(1-out(p))*14}deg)`;}}
+const el=(cls,id,style,html='')=>`<div class="${cls}" id="${id}" style="${style}">${html}</div>`;
+
+
+/* ---------- scene 0: hook (t=0 = 썸네일) */
+let h=el('a b','h0','left:170px;top:350px;width:680px;height:120px;border-radius:60px;background:#1a1f2b;color:#fff;text-align:center;font-size:56px;line-height:114px;letter-spacing:0','예비 <span class="y">사장님!</span>')
++el('a b c','h1','top:520px;font-size:100px;color:#1a1f2b;letter-spacing:-4px','2027년 직원 1명')
++el('a b c','h2','top:660px;font-size:150px;color:#1a1f2b;letter-spacing:-6px','최소 월급')
++el('a b','h3','left:80px;top:890px;width:860px;height:370px;border-radius:34px;background:#243c83;color:#fff;text-align:center;box-shadow:0 22px 0 #1a1f2b','<div style="font-size:200px;line-height:240px;padding-top:10px;letter-spacing:-8px"><span class="y">223만</span><span style="font-size:110px"> 원</span></div><div style="font-size:46px;line-height:56px">주 40시간 근무 기준</div>')
++el('a b c','h4','top:1340px;font-size:56px;color:#1a1f2b','창업 전에 계산해 봤어?');
+$('s0').innerHTML=h;
+
+/* ---------- scene 1: 시급 */
+h=el('a b c','e0','top:350px;font-size:96px','최저<span class="y">시급</span>')+el('a m c','e1','top:485px;font-size:44px;color:#d5dcf2','2027년 1월 1일부터');
+[['2026년',150,'#8b97b8'],['2027년',570,'#ffc93c']].forEach((d,i)=>{const x=d[1];h+=el('a','b'+i,`left:${x-20}px;width:320px;top:1210px;height:0;border-radius:26px 26px 0 0;background:${d[2]}`)+el('a b','bv'+i,`left:${x-60}px;width:400px;text-align:center;font-size:${i?150:96}px;letter-spacing:-5px;color:${i?'#ffc93c':'#fff'}`)+el('a b','bl'+i,`left:${x-20}px;width:320px;top:1225px;text-align:center;font-size:52px`,d[0])});
+h+=el('a b','up','left:170px;top:1330px;width:680px;height:110px;border-radius:55px;background:#e5391f;text-align:center;font-size:56px;line-height:106px','+380원 · 3.7% 인상');
+$('s1').innerHTML=h;
+
+/* ---------- scene 2: 월급 */
+h=el('a b c','u0','top:350px;font-size:96px','<span class="y">월급</span>으로 보면')
++el('a m c','u1','top:490px;font-size:46px','10,700원 × 월 209시간')
++el('a b c','um','top:580px;font-size:180px;letter-spacing:-9px;font-variant-numeric:tabular-nums')
++el('a b c','uw','top:790px;font-size:72px','원');
+for(let k=0;k<6;k++){h+=el('a b','d'+k,`left:${88+k*142}px;top:940px;width:128px;height:150px;border-radius:22px;text-align:center;font-size:52px;line-height:146px;letter-spacing:0;background:${k<5?'#fff':'#ffc93c'};color:#1a1f2b`,k<5?'8h':'+8h')}
+h+=el('a m c','u2','top:1120px;font-size:44px','<span class="y">주 40시간</span> + 주휴 8시간')
++el('a b c','u3','top:1220px;font-size:64px','1년이면 <span class="y">2,683만 5,600원</span>')
++el('a m c','u4','top:1360px;font-size:30px;color:#d5dcf2','※ 4대보험·퇴직금 등은 별도');
+$('s2').innerHTML=h;
+
+/* ---------- scene 3: 주휴 */
+h=el('a b c','g0','top:350px;font-size:96px','<span class="y">1시간</span> 차이')+el('a m c','g1','top:485px;font-size:44px;color:#d5dcf2','일주일 인건비 (개근 시 계산 예시)');
+[['주 14시간',150,'#8b97b8'],['주 15시간',570,'#ffc93c']].forEach((d,i)=>{const x=d[1];h+=el('a','c'+i,`left:${x}px;width:300px;top:1130px;height:0;border-radius:26px 26px 0 0;background:${d[2]}`)+el('a b','cv'+i,`left:${x-50}px;width:400px;text-align:center;font-size:84px;font-variant-numeric:tabular-nums;color:${i?'#ffc93c':'#fff'}`)+el('a b','cl'+i,`left:${x}px;width:300px;top:1145px;text-align:center;font-size:52px`,d[0])});
+h+=el('a b','g3','left:80px;top:1245px;width:860px;height:190px;border-radius:30px;background:#1a1f2b;text-align:center','<div style="font-size:54px;line-height:70px;padding-top:22px">15시간부터 <span class="y">주휴 3시간</span> 추가</div><div style="font-size:38px;line-height:62px">4주 평균 주 15시간 이상 + 개근</div>');
+$('s3').innerHTML=h;
+
+/* ---------- scene 4: 12/31 */
+h=el('a b c','d0','top:350px;font-size:96px','<span class="y">이것도</span> 챙겨!')+el('a m c','d1','top:485px;font-size:46px;color:#d5dcf2','직원에게 새 최저임금 알리기')
++el('a','cal','left:220px;top:580px;width:580px;height:470px;border-radius:40px;background:#fff;color:#1a1f2b;text-align:center','<div style="height:120px;border-radius:40px 40px 0 0;background:#e5391f;color:#fff;font-size:60px;font-weight:900;line-height:116px">2026년 12월</div><div style="font-size:230px;font-weight:900;line-height:290px;letter-spacing:-8px">31</div><div style="font-size:46px;font-weight:900">까지</div>')
++el('a b','stamp','left:650px;top:930px;width:240px;height:240px;border-radius:120px;border:14px solid #ffc93c;box-sizing:border-box;background:#243c83;color:#ffc93c;text-align:center;font-size:72px;line-height:210px;letter-spacing:0','알림')
++el('a m c','d2','top:1190px;font-size:46px;line-height:1.55','게시하거나 알기 쉬운 방법으로<br>금액·시행일 등을 안내')
++el('a b c','d3','top:1360px;font-size:48px','안 알리면 <span class="y">100만 원 이하 과태료</span>');
+$('s4').innerHTML=h;
+
+/* ---------- scene 5: CTA */
+h=el('a b c','f0','top:350px;font-size:92px','창업 전 <span class="y">체크</span>');
+['직원 수·근무시간 정하기','주휴수당까지 넣어 계산','4대보험·퇴직금 따로 잡기'].forEach((s,k)=>{h+=el('a b','k'+k,`left:90px;top:${500+k*120}px;width:840px;height:100px;border-radius:24px;background:rgba(255,255,255,.12);font-size:50px;line-height:96px;letter-spacing:-1px`,`<span class="y" style="padding:0 26px">✔</span>${s}`)});
+h+=el('a','tutor','left:360px;top:870px;width:300px','<img src="assets/tutor/pose9.png" style="width:300px;display:block;-webkit-mask-image:linear-gradient(#000 78%,transparent)">')
++el('a b','cta','left:90px;top:1180px;width:840px;height:160px;border-radius:30px;background:#ffc93c;color:#1a1f2b;text-align:center','<div style="font-size:48px;line-height:62px;padding-top:16px">창업 상담은 뉴웨이브컨설팅</div><div style="font-size:44px;line-height:60px">www.newwav.co.kr</div>')
++el('a m c','src','top:1365px;font-size:28px;line-height:1.5;color:#d5dcf2','출처: 고용노동부·법제처 생활법령<br>2026.12.15 확인');
+$('s5').innerHTML=h;
+
+window.render=function(t){
+ let i=0;while(i<5&&t>=CUTS[i+1])i++;
+ const l=t-CUTS[i];
+ for(let k=0;k<6;k++)$('s'+k).style.display=k===i?'block':'none';
+ document.body.style.background=BG[i];
+ let g='';for(let k=0;k<22;k++){const x=(k*233)%1080,y=((k*397-t*(30+k%5*14))%2100+2100)%2100-90,s=14+(k%6)*12;g+=`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${k%2?s/2:3}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3" transform="rotate(${t*24+k*40} ${x+s/2} ${y+s/2})"/>`;}
+ $('bg').innerHTML=g;
+ let wx=-2000;for(let k=1;k<6;k++){const p=P(t,CUTS[k]-.28,.56);if(p>0&&p<1)wx=1400-io(p)*3200;}
+ $('wipe').style.left=wx+'px';$('wipe').style.background=t<CUTS[1]+.4?'#243c83':'#ffc93c';
+ $('brand').style.color=i?'#fff':'#1a1f2b';$('brand').firstElementChild.style.background=i?'#ffc93c':'#1a1f2b';
+ $('s'+i).style.transform=`scale(${i?1+l*.0015:1})`;$('s'+i).style.transformOrigin='510px 900px';
+ const bar=(id,vid,base,hh,p,txt,gap)=>{const b=$(id);b.style.height=hh*p+'px';b.style.top=(base-hh*p)+'px';const v=$(vid);v.style.top=(base-hh*p-gap)+'px';v.textContent=txt;v.style.opacity=cl(p*3);};
+ if(i===0){const beat=k=>Math.sin(P(l,k,.35)*Math.PI);
+  set('h3',{s:1+.05*(beat(.4)+beat(1.4)+beat(2.4)+beat(3.3))});set('h4',{s:1+.07*(beat(.9)+beat(1.9)+beat(2.9))});}
+ if(i===1){rise('e0',l,.15);rise('e1',l,.4);const a=out(P(l,.7,1)),b=out(P(l,1.7,1.4));
+  bar('b0','bv0',1210,300,a,comma(10320*a),130);bar('b1','bv1',1210,420,b,comma(10320+380*b),200);rise('bl0',l,.7);rise('bl1',l,1.7);pop('up',l,3.5);}
+ if(i===2){rise('u0',l,.15);rise('u1',l,.4);const p=out(P(l,.8,1.8));$('um').innerHTML=`<span class="y">${comma(2236300*p)}</span>`;rise('uw',l,1);
+  for(let k=0;k<6;k++)pop('d'+k,l,2.6+k*.22);rise('u2',l,3.9);pop('u3',l,4.6);rise('u4',l,5);}
+ if(i===3){rise('g0',l,.15);rise('g1',l,.4);const a=out(P(l,.8,1)),b=out(P(l,2,1.4));
+  bar('c0','cv0',1130,340,a,comma(149800*a)+'원',115);bar('c1','cv1',1130,437,b,comma(192600*b)+'원',115);rise('cl0',l,.8);rise('cl1',l,2);pop('g3',l,3.6);}
+ if(i===4){rise('d0',l,.15);rise('d1',l,.4);pop('cal',l,.7,.6);const p=P(l,2,.4);set('stamp',{o:cl(p*3),s:2.2-1.2*out(p),r:-14});rise('d2',l,2.8);pop('d3',l,3.8);}
+ if(i===5){rise('f0',l,.15);[0,1,2].forEach(k=>rise('k'+k,l,.6+k*.5));const p=P(l,1.8,.7);set('tutor',{o:cl(p*2),x:(1-back(p))*520,y:Math.sin(t*3)*6});pop('cta',l,2.4);rise('src',l,2.9);}
+}
+window.DURATION=CUTS[CUTS.length-1];
+window.CUES=(()=>{const q=[],add=(t,k,g=1,o)=>q.push([+t.toFixed(3),k,g,o??null]);
+ const count=(t0,d,n)=>{for(let k=0;k<n;k++){const p=k/(n-1);add(t0+d*p,'tick',.22,1500+900*p);}};
+ CUTS.slice(1,-1).forEach(c=>add(c-.3,'whoosh',.55,.55));
+ add(0,'thud',.9);[.4,.9,1.4,1.9,2.4,2.9].forEach((t,k)=>{add(t,'tick',.5,k%2?1200:900);add(t,'pop',.35,k%2?330:260);});
+ let c=CUTS[1];add(c+.15,'pop',.45,440);count(c+.7,.9,10);count(c+1.7,1.3,16);add(c+3.55,'thud',.8);
+ c=CUTS[2];add(c+.15,'pop',.45,440);count(c+.8,1.7,22);for(let k=0;k<6;k++)add(c+2.65+k*.22,'pop',.5,480+k*80);add(c+4.65,'thud',.8);
+ c=CUTS[3];add(c+.15,'pop',.45,440);count(c+.8,.9,10);count(c+2,1.3,16);add(c+3.65,'thud',.9);
+ c=CUTS[4];add(c+.15,'pop',.45,440);add(c+.8,'whoosh',.35,.3);add(c+2.3,'thud',1);add(c+3.85,'pop',.6,660);
+ c=CUTS[5];add(c+.15,'pop',.45,440);[0,1,2].forEach(k=>add(c+.7+k*.5,'pop',.55,520+k*120));add(c+1.9,'whoosh',.35,.45);add(c+2.6,'pop',.6,520);
+ return q;})();
+</script></body></html>
