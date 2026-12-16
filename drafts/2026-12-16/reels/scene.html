@@ -1,0 +1,109 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:'Noto Sans CJK KR','Noto Sans KR',sans-serif;color:#fff;background:#1a1f2b}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.a{position:absolute;white-space:nowrap;line-height:1.25}
+.c{left:80px;width:860px;text-align:center}
+.scene{position:absolute;inset:0;display:none}
+.y{color:#ffc93c}.b{font-weight:900;letter-spacing:-2px}.m{font-weight:700}
+svg{overflow:visible}
+</style></head><body><div id="stage">
+<svg id="bg" width="1080" height="1920" style="position:absolute"></svg>
+<div id="s0" class="scene"></div><div id="s1" class="scene"></div><div id="s2" class="scene"></div>
+<div id="s3" class="scene"></div><div id="s4" class="scene"></div><div id="s5" class="scene"></div>
+<div id="brand" class="a m" style="left:80px;top:270px;font-size:28px;letter-spacing:4px"><span style="display:inline-block;width:16px;height:16px;background:#ffc93c;margin-right:14px"></span>NEWWAVE CONSULTING</div>
+<div id="wipe" style="position:absolute;top:-100px;width:1500px;height:2120px;background:#ffc93c;transform:skewX(-12deg)"></div>
+</div><script>
+const CUTS=[0,4,11,18.5,26,33,40];
+const BG=['#ffc93c','#1a1f2b','#243c83','#1a1f2b','#243c83','#1a1f2b'];
+const cl=x=>Math.max(0,Math.min(1,x)),P=(t,a,d)=>cl((t-a)/d);
+const out=x=>1-Math.pow(1-x,3),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+function set(id,{o=1,x=0,y=0,s=1,r=0}={}){const e=$(id);e.style.opacity=o;e.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;}
+function rise(id,t,a,d=.5){const p=P(t,a,d);set(id,{o:cl(p*2),y:(1-back(p))*70});}
+function pop(id,t,a,d=.5,r=0){const p=P(t,a,d);set(id,{o:cl(p*3),s:Math.max(0,back(p)),r});}
+const el=(cls,id,style,html='')=>`<div class="${cls}" id="${id}" style="${style}">${html}</div>`;
+
+/* ---------- scene 0: hook (t=0 = 썸네일) */
+let h=el('a b','h0','left:170px;top:350px;width:680px;height:120px;border-radius:60px;background:#1a1f2b;color:#fff;text-align:center;font-size:56px;line-height:114px;letter-spacing:0','가맹본부 <span class="y">대표님!</span>')
++el('a b c','h1','top:520px;font-size:100px;color:#1a1f2b;letter-spacing:-4px','만료 전 통지')
++el('a b c','h2','top:660px;font-size:150px;color:#1a1f2b;letter-spacing:-6px','90일까지')
++el('a b','h3','left:80px;top:890px;width:860px;height:370px;border-radius:34px;background:#243c83;color:#fff;text-align:center;box-shadow:0 22px 0 #1a1f2b','<div style="font-size:92px;line-height:130px;padding-top:50px;letter-spacing:-3px">안 하면 <span class="y">같은 조건</span></div><div style="font-size:92px;line-height:130px;letter-spacing:-3px">갱신으로 봐요</div>')
++el('a b c','h4','top:1340px;font-size:56px;color:#1a1f2b','달력에 적어뒀어?');
+$('s0').innerHTML=h;
+
+/* ---------- scene 1: 180~90일 */
+h=el('a b c','g0','top:350px;font-size:96px','점주의 <span class="y">갱신 요구</span>')+el('a m c','g1','top:485px;font-size:44px;color:#d5dcf2','계약기간 만료일 기준')
++el('a b c','gn','top:590px;font-size:230px;letter-spacing:-8px;font-variant-numeric:tabular-nums')
++el('a','tr','left:100px;top:960px;width:820px;height:70px;border-radius:35px;background:rgba(255,255,255,.2)')
++el('a','sg','left:100px;top:960px;width:0;height:70px;border-radius:35px;background:#ffc93c')
++el('a','mk','left:80px;top:945px;width:100px;height:100px;border-radius:50px;background:#fff;border:12px solid #e5391f;box-sizing:border-box')
++el('a b','l0','left:80px;top:1060px;font-size:42px','180일 전')+el('a b y','l1','left:410px;width:200px;text-align:center;top:1060px;font-size:42px','90일 전')+el('a b','l2','left:740px;width:200px;text-align:right;top:1060px;font-size:42px','만료')
++el('a b c','g2','top:1190px;font-size:52px;line-height:1.4','이 <span class="y">사이</span>에 갱신을 요구할 수 있어요')
++el('a m c','g3','top:1300px;font-size:30px;color:#d5dcf2','※ 법제처 생활법령 기준, 가맹사업법 제13조');
+$('s1').innerHTML=h;
+
+/* ---------- scene 2: 15일 */
+h=el('a b c','u0','top:350px;font-size:96px','본부는 <span class="y">15일</span> 안에')+el('a m c','u1','top:485px;font-size:44px;color:#d5dcf2','갱신 요구를 받은 날부터');
+for(let k=0;k<15;k++){const x=125+(k%5)*170,y=620+Math.floor(k/5)*170;h+=el('a b','q'+k,`left:${x}px;top:${y}px;width:150px;height:150px;border-radius:26px;text-align:center;font-size:62px;line-height:150px;letter-spacing:0;background:rgba(255,255,255,.18);color:#fff`,k+1);}
+h+=el('a b c','u2','top:1150px;font-size:52px;line-height:1.45','거절하려면<br><span class="y">거절 사유를 적어 서면 통지</span>');
+$('s2').innerHTML=h;
+
+/* ---------- scene 3: 거절 사유 */
+h=el('a b c','r0','top:350px;font-size:92px','거절 가능한 <span class="y">3가지</span>')+el('a m c','r1','top:485px;font-size:44px;color:#d5dcf2','정당한 사유 없이는 거절할 수 없어요');
+[['가맹금 등 지급 의무를','지키지 않은 경우'],['다른 점주에게 통상 적용되는','계약조건·방침을 거부한 경우'],['본부의 중요한 영업방침을','지키지 않은 경우']].forEach((d,k)=>{h+=el('a','r'+(k+2),`left:80px;top:${580+k*250}px;width:860px;height:220px;border-radius:30px;background:rgba(255,255,255,.14);border-left:14px solid #ffc93c;box-sizing:border-box`,`<div class="a b" style="left:34px;top:60px;width:100px;height:100px;border-radius:50px;background:#ffc93c;color:#1a1f2b;text-align:center;font-size:66px;line-height:100px;letter-spacing:0">${k+1}</div><div class="a m" style="left:170px;top:36px;font-size:46px;line-height:76px;white-space:normal;width:680px">${d[0]}<br><span class="y">${d[1]}</span></div>`);});
+h+=el('a m c','r5','top:1345px;font-size:30px;color:#d5dcf2','※ 요약본입니다. 정확한 요건은 법령·전문가 확인');
+$('s3').innerHTML=h;
+
+/* ---------- scene 4: 10년 */
+h=el('a b c','t0','top:350px;font-size:96px','갱신 한도 <span class="y">10년</span>')+el('a m c','t1','top:485px;font-size:44px;color:#d5dcf2','최초 계약기간을 포함한 전체 기간')
++el('a b c','tn','top:590px;font-size:230px;letter-spacing:-8px');
+for(let k=0;k<10;k++){h+=el('a b','y'+k,`left:${90+k*84}px;top:950px;width:74px;height:190px;border-radius:14px;text-align:center;font-size:40px;line-height:190px;letter-spacing:0;background:rgba(255,255,255,.18);color:#fff`,k+1);}
+h+=el('a b c','t2','top:1190px;font-size:48px;line-height:1.45','전체 계약기간이 <span class="y">10년을 넘지 않는</span><br>범위에서만 요구할 수 있어요');
+$('s4').innerHTML=h;
+
+/* ---------- scene 5: CTA */
+h=el('a b c','f0','top:350px;font-size:92px','본부 <span class="y">체크</span>');
+['만료일 달력에 표시','180~90일 통지 확인','15일 안에 서면 회신'].forEach((s,k)=>{h+=el('a b','k'+k,`left:90px;top:${500+k*120}px;width:840px;height:100px;border-radius:24px;background:rgba(255,255,255,.12);font-size:50px;line-height:96px;letter-spacing:-1px`,`<span class="y" style="padding:0 26px">✔</span>${s}`)});
+h+=el('a','tutor','left:360px;top:870px;width:300px','<img src="assets/tutor/pose9.png" style="width:300px;display:block;-webkit-mask-image:linear-gradient(#000 78%,transparent)">')
++el('a b','cta','left:90px;top:1180px;width:840px;height:160px;border-radius:30px;background:#ffc93c;color:#1a1f2b;text-align:center','<div style="font-size:48px;line-height:62px;padding-top:16px">가맹계약 상담은 뉴웨이브컨설팅</div><div style="font-size:44px;line-height:60px">www.newwav.co.kr</div>')
++el('a m c','src','top:1365px;font-size:28px;line-height:1.5;color:#d5dcf2','출처: 법제처 생활법령정보(가맹사업법 제13조)<br>2026.12.16 확인 · 체크 항목은 뉴웨이브컨설팅 제안');
+$('s5').innerHTML=h;
+
+window.render=function(t){
+ let i=0;while(i<5&&t>=CUTS[i+1])i++;
+ const l=t-CUTS[i];
+ for(let k=0;k<6;k++)$('s'+k).style.display=k===i?'block':'none';
+ document.body.style.background=BG[i];
+ let g='';for(let k=0;k<22;k++){const x=(k*233)%1080,y=((k*397-t*(30+k%5*14))%2100+2100)%2100-90,s=14+(k%6)*12;g+=`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${k%2?s/2:3}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3" transform="rotate(${t*24+k*40} ${x+s/2} ${y+s/2})"/>`;}
+ $('bg').innerHTML=g;
+ let wx=-2000;for(let k=1;k<6;k++){const p=P(t,CUTS[k]-.28,.56);if(p>0&&p<1)wx=1400-io(p)*3200;}
+ $('wipe').style.left=wx+'px';$('wipe').style.background=t<CUTS[1]+.4?'#243c83':'#ffc93c';
+ $('brand').style.color=i?'#fff':'#1a1f2b';$('brand').firstElementChild.style.background=i?'#ffc93c':'#1a1f2b';
+ $('s'+i).style.transform=`scale(${i?1+l*.0015:1})`;$('s'+i).style.transformOrigin='510px 900px';
+ if(i===0){const beat=k=>Math.sin(P(l,k,.35)*Math.PI);
+  set('h3',{s:1+.05*(beat(.4)+beat(1.4)+beat(2.4)+beat(3.3))});set('h4',{s:1+.07*(beat(.9)+beat(1.9)+beat(2.9))});}
+ if(i===1){rise('g0',l,.15);rise('g1',l,.4);const p=out(P(l,.9,2.6));
+  $('gn').innerHTML=`<span class="y">${Math.round(180-90*p)}</span><span style="font-size:90px"> 일 전</span>`;
+  $('sg').style.width=410*p+'px';$('mk').style.left=(80+410*p)+'px';
+  rise('l0',l,.7);rise('l1',l,1.4);rise('l2',l,1.8);pop('g2',l,3.8);rise('g3',l,4.6);}
+ if(i===2){rise('u0',l,.15);rise('u1',l,.4);
+  for(let k=0;k<15;k++){const p=P(l,.8+k*.2,.25);const b=$('q'+k);b.style.background=p>0?'#ffc93c':'rgba(255,255,255,.18)';b.style.color=p>0?'#1a1f2b':'#fff';b.style.transform=`scale(${p>0?1+.12*Math.sin(p*Math.PI):1})`;}
+  pop('u2',l,4.4);}
+ if(i===3){rise('r0',l,.15);rise('r1',l,.4);[2,3,4].forEach((n,k)=>rise('r'+n,l,.9+k*1.3,.6));rise('r5',l,5.6);}
+ if(i===4){rise('t0',l,.15);rise('t1',l,.4);let n=0;for(let k=0;k<10;k++){const p=P(l,.9+k*.32,.25);if(p>0)n=k+1;const b=$('y'+k);b.style.background=p>0?(k===9?'#e5391f':'#ffc93c'):'rgba(255,255,255,.18)';b.style.color=p>0?'#1a1f2b':'#fff';if(k===9&&p>0)b.style.color='#fff';}
+  $('tn').innerHTML=`<span class="y">${n}</span><span style="font-size:90px"> 년</span>`;pop('t2',l,4.2);}
+ if(i===5){rise('f0',l,.15);[0,1,2].forEach(k=>rise('k'+k,l,.6+k*.5));const p=P(l,1.8,.7);set('tutor',{o:cl(p*2),x:(1-back(p))*520,y:Math.sin(t*3)*6});pop('cta',l,2.4);rise('src',l,2.9);}
+}
+window.DURATION=CUTS[CUTS.length-1];
+window.CUES=(()=>{const q=[],add=(t,k,g=1,o)=>q.push([+t.toFixed(3),k,g,o??null]);
+ const count=(t0,d,n)=>{for(let k=0;k<n;k++){const p=k/(n-1);add(t0+d*p,'tick',.22,1500+900*p);}};
+ CUTS.slice(1,-1).forEach(c=>add(c-.3,'whoosh',.55,.55));
+ add(0,'thud',.9);[.4,.9,1.4,1.9,2.4,2.9].forEach((t,k)=>{add(t,'tick',.5,k%2?1200:900);add(t,'pop',.35,k%2?330:260);});
+ let c=CUTS[1];add(c+.15,'pop',.45,440);count(c+.9,2.6,16);add(c+3.8,'thud',.8);
+ c=CUTS[2];add(c+.15,'pop',.45,440);for(let k=0;k<15;k++)add(c+.8+k*.2,'tick',.3,1300+k*60);add(c+4.4,'thud',.8);
+ c=CUTS[3];add(c+.15,'pop',.45,440);[0,1,2].forEach(k=>add(c+.9+k*1.3,'pop',.55,480+k*100));
+ c=CUTS[4];add(c+.15,'pop',.45,440);for(let k=0;k<10;k++)add(c+.9+k*.32,'tick',.3,1200+k*100);add(c+4.2,'thud',.9);
+ c=CUTS[5];add(c+.15,'pop',.45,440);[0,1,2].forEach(k=>add(c+.7+k*.5,'pop',.55,520+k*120));add(c+1.9,'whoosh',.35,.45);add(c+2.6,'pop',.6,520);
+ return q;})();
+</script></body></html>

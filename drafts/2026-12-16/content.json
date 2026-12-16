@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-16",
+ "code": "1216",
+ "source": "법제처 생활법령정보 · 2026.12.16 확인",
+ "audience": "owner",
+ "cards": [
+  {"layout": "cover", "pose": 1, "audience": "owner", "kicker": "창업 전 알아둘 법",
+   "title": "가맹점주가\n{{꼭 지켜야 할}}\n12가지", "title_size": 104,
+   "bubble": "계약서에 서명하기\n전에 먼저 봐요!", "sub": "가맹사업법\n{{제6조}} 준수사항"},
+  {"layout": "bignum", "label": "THE LAW",
+   "title": "법에 정해진\n{{점주의 의무}}",
+   "number": "12", "unit": "가지", "number_size": 270,
+   "caption": "가맹사업법 제6조\n{{가맹점사업자 준수사항}}",
+   "footnote": "※ 생활법령정보 요약 기준 · 개정 여부는 법제처에서 확인 필요"},
+  {"layout": "points", "label": "STORE OPERATION",
+   "title": "하나, {{매장 운영}}",
+   "items": [["1", "본부의 명성·통일성 유지 노력"], ["2", "적정 재고와 상품 진열"], ["3", "본부가 제시한 품질기준 준수"]]},
+  {"layout": "points", "label": "STANDARDS",
+   "title": "둘, {{기준과 협의}}",
+   "items": [["4", "구입 못 하면 본부 제공 상품 사용"], ["5", "설비·외관·운송수단 기준 준수"], ["6", "취급 상품 변경은 사전 협의"]]},
+  {"layout": "points", "label": "COMMUNICATION",
+   "title": "셋, {{자료와 소통}}",
+   "items": [["7", "구입·판매 회계장부 등 자료 제공"], ["8", "본부 임직원의 사업장 출입 허용"], ["9", "영업표지 침해는 본부에 통보·협력"]]},
+  {"layout": "points", "label": "DON'T",
+   "title": "넷, {{하면 안 되는 것}}", "title_size": 88,
+   "items": [["10", "동의 없는 위치 변경·운영권 양도"], ["11", "계약 중 같은 업종 영업"], ["12", "영업기술·영업비밀 누설"]]},
+  {"layout": "checklist", "pose": 6, "audience": "owner", "label": "NEWWAVE CHECK POINT",
+   "title": "계약 전\n{{확인할 세 가지}}", "title_size": 92,
+   "items": ["품질기준이 계약서에 어떻게 적혔나", "위치 변경·양도 조건 따로 확인", "같은 업종 금지 범위 확인"],
+   "footnote": "※ 체크포인트는 법령 내용이 아닌\n뉴웨이브컨설팅 제안입니다."}
+ ]
+}

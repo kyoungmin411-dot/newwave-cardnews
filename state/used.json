@@ -123,6 +123,10 @@
    "format": "cardnews",
    "topic": "화장품 가맹점 2년 새 32% 감소, 편의점은 3년 연속 증가 (서울시 가맹사업 등록현황)",
    "reason": "경민이 게시하지 않고 새로 제작 요청"
+  },
+  {
+   "date": "2026-12-16",
+   "note": "benefit 소재: 신청이 열려 있다고 공식 확인된 지원사업을 찾지 못함(크라우드펀딩·LIPS는 예산소진시까지, 현재 접수 여부 미확인)"
   }
  ],
  "pending": [
@@ -165,6 +169,28 @@
    "caption": "drafts/2026-12-15/reels/caption.txt",
    "category": "practical",
    "target": "founder"
+  },
+  {
+   "date": "2026-12-16",
+   "format": "cardnews",
+   "topic": "가맹점사업자 준수사항 12가지 (가맹사업법 제6조)",
+   "source": "법제처 생활법령정보 2026.12.16 확인",
+   "source_url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1888/2-1-2-2/parsed/content.view.html",
+   "caption": "drafts/2026-12-16/caption.txt",
+   "account": "getthebagworld",
+   "category": "practical",
+   "target": "founder"
+  },
+  {
+   "date": "2026-12-16",
+   "format": "reels",
+   "topic": "가맹계약 갱신요구 타임라인 (180~90일, 거절 통지 15일, 10년 한도) — 가맹사업법 제13조",
+   "source": "법제처 생활법령정보 2026.12.16 확인",
+   "source_url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1888/2-1-2-2/parsed/content.view.html",
+   "caption": "drafts/2026-12-16/reels/caption.txt",
+   "account": "getthebagworld",
+   "category": "practical",
+   "target": "hq"
   }
  ]
 }
