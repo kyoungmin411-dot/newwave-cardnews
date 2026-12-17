@@ -108,6 +108,32 @@
    "note": "모션그래픽 릴스(45초). 경민이 직접 게시(2026-12-13 본인 확인)",
    "category": "caution",
    "target": "owner"
+  },
+  {
+   "date": "2026-12-15",
+   "format": "cardnews",
+   "topic": "정보공개서 정기 변경등록 기한(120일·180일)과 과태료",
+   "source": "법제처 생활법령정보(2026.10.15 기준), 인천시 2025.03 안내 (2026.12.15 확인)",
+   "source_url": "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=647&ccfNo=2&cciNo=1&cnpClsNo=2",
+   "caption": "drafts/2026-12-15/caption.txt",
+   "category": "practical",
+   "target": "hq",
+   "account": "getthebagworld",
+   "instagram_media_id": null,
+   "note": "경민이 직접 게시(2026-12-17 본인 확인)"
+  },
+  {
+   "date": "2026-12-15",
+   "format": "reels",
+   "topic": "2027년 최저임금 10,700원, 직원 1명 인건비·주휴수당·12/31 주지의무",
+   "source": "고용노동부, 법제처 생활법령정보 (2026.12.15 확인)",
+   "source_url": "https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19659",
+   "caption": "drafts/2026-12-15/reels/caption.txt",
+   "category": "practical",
+   "target": "founder",
+   "account": "getthebagworld",
+   "instagram_media_id": null,
+   "note": "경민이 직접 게시(2026-12-17 본인 확인)"
   }
  ],
  "carryover": [],
@@ -149,26 +175,6 @@
    "caption": "drafts/2026-12-14-v2/reels/caption.txt",
    "category": "benefit",
    "target": "owner"
-  },
-  {
-   "date": "2026-12-15",
-   "format": "cardnews",
-   "topic": "정보공개서 정기 변경등록 기한(120일·180일)과 과태료",
-   "source": "법제처 생활법령정보(2026.10.15 기준), 인천시 2025.03 안내 (2026.12.15 확인)",
-   "source_url": "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=647&ccfNo=2&cciNo=1&cnpClsNo=2",
-   "caption": "drafts/2026-12-15/caption.txt",
-   "category": "practical",
-   "target": "hq"
-  },
-  {
-   "date": "2026-12-15",
-   "format": "reels",
-   "topic": "2027년 최저임금 10,700원, 직원 1명 인건비·주휴수당·12/31 주지의무",
-   "source": "고용노동부, 법제처 생활법령정보 (2026.12.15 확인)",
-   "source_url": "https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19659",
-   "caption": "drafts/2026-12-15/reels/caption.txt",
-   "category": "practical",
-   "target": "founder"
   },
   {
    "date": "2026-12-16",
