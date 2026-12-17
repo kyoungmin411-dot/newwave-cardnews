@@ -191,6 +191,28 @@
    "account": "getthebagworld",
    "category": "practical",
    "target": "hq"
+  },
+  {
+   "date": "2026-12-17",
+   "format": "cardnews",
+   "topic": "프랜차이즈산업협회 2027 무료 재직자 교육 (국가인적자원개발컨소시엄)",
+   "source": "한국프랜차이즈산업협회 교육 안내, 헤럴드경제 2026.11.16 (2026.12.17 확인)",
+   "source_url": "https://www.ikfa.or.kr/page/consortium.php",
+   "caption": "drafts/2026-12-17/caption.txt",
+   "account": "getthebagworld",
+   "category": "benefit",
+   "target": "hq"
+  },
+  {
+   "date": "2026-12-17",
+   "format": "reels",
+   "topic": "소상공인 자영업자 고용보험료 지원 50~80%, 최대 5년",
+   "source": "중소벤처기업부 공고(기업마당), 법제처 생활법령정보 (2026.12.17 확인)",
+   "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117022",
+   "caption": "drafts/2026-12-17/reels/caption.txt",
+   "account": "getthebagworld",
+   "category": "benefit",
+   "target": "owner"
   }
  ]
 }
