@@ -147,6 +147,32 @@
    "target": "hq",
    "instagram_media_id": null,
    "note": "경민이 직접 게시(2026-12-17 본인 확인)"
+  },
+  {
+   "date": "2026-12-14",
+   "format": "cardnews",
+   "topic": "가맹계약 전 정보공개서 14일 (인근 가맹점 현황문서)",
+   "source": "법제처 생활법령정보 (2026.12.14 확인)",
+   "source_url": "https://easylaw.go.kr/CSP/CnpClsMainBtr.laf?csmSeq=647&ccfNo=2&cciNo=1&cnpClsNo=3",
+   "caption": "drafts/2026-12-14-v2/caption.txt",
+   "category": "practical",
+   "target": "founder",
+   "account": "getthebagworld",
+   "instagram_media_id": null,
+   "note": "경민이 직접 게시(2026-12-18 본인 확인)"
+  },
+  {
+   "date": "2026-12-14",
+   "format": "reels",
+   "topic": "노란우산 소득공제 한도·납입·해지 주의",
+   "source": "노란우산 공식 홈페이지 (2026.12.14 확인)",
+   "source_url": "https://www.8899.or.kr/cmnsCnts/view?menuId=C080301000",
+   "caption": "drafts/2026-12-14-v2/reels/caption.txt",
+   "category": "benefit",
+   "target": "owner",
+   "account": "getthebagworld",
+   "instagram_media_id": null,
+   "note": "경민이 직접 게시(2026-12-18 본인 확인)"
   }
  ],
  "carryover": [],
@@ -169,26 +195,6 @@
   }
  ],
  "pending": [
-  {
-   "date": "2026-12-14",
-   "format": "cardnews",
-   "topic": "가맹계약 전 정보공개서 14일 (인근 가맹점 현황문서)",
-   "source": "법제처 생활법령정보 (2026.12.14 확인)",
-   "source_url": "https://easylaw.go.kr/CSP/CnpClsMainBtr.laf?csmSeq=647&ccfNo=2&cciNo=1&cnpClsNo=3",
-   "caption": "drafts/2026-12-14-v2/caption.txt",
-   "category": "practical",
-   "target": "founder"
-  },
-  {
-   "date": "2026-12-14",
-   "format": "reels",
-   "topic": "노란우산 소득공제 한도·납입·해지 주의",
-   "source": "노란우산 공식 홈페이지 (2026.12.14 확인)",
-   "source_url": "https://www.8899.or.kr/cmnsCnts/view?menuId=C080301000",
-   "caption": "drafts/2026-12-14-v2/reels/caption.txt",
-   "category": "benefit",
-   "target": "owner"
-  },
   {
    "date": "2026-12-16",
    "format": "cardnews",
