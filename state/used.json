@@ -222,6 +222,29 @@
    "account": "getthebagworld",
    "category": "benefit",
    "target": "owner"
+  },
+  {
+   "date": "2026-12-18",
+   "format": "cardnews",
+   "topic": "광고·판촉행사 점주 사전동의 (광고 50%·판촉 70%, 집행내역 3개월 내 통보) — 가맹사업법 제12조의6",
+   "source": "법제처 생활법령정보, 법무법인 청출 2026.11.05 (2026.12.18 확인)",
+   "source_url": "https://www.easylaw.go.kr/CSP/CnpClsMain.laf?csmSeq=647&ccfNo=3&cciNo=2&cnpClsNo=2",
+   "caption": "drafts/2026-12-18/caption.txt",
+   "account": "getthebagworld",
+   "category": "practical",
+   "target": "hq"
+  },
+  {
+   "date": "2026-12-18",
+   "format": "reels",
+   "topic": "소상공인 경영안정 바우처 접수 12월 31일 18시까지 연장",
+   "source": "동행일보 2026.12.14, 유스연합 2026.12.16, 한국IT산업뉴스 2026.12.17",
+   "source_url": "https://www.dhilbo.co.kr/news/articleView.html?idxno=2736",
+   "caption": "drafts/2026-12-18/reels/caption.txt",
+   "account": "getthebagworld",
+   "category": "benefit",
+   "target": "owner",
+   "note": "12/10 게시분(마감 12/18)의 연장 후속"
   }
  ]
 }
