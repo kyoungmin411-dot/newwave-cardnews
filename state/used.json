@@ -251,6 +251,28 @@
    "category": "benefit",
    "target": "owner",
    "note": "12/10 게시분(마감 12/18)의 연장 후속"
+  },
+  {
+   "date": "2026-12-19",
+   "format": "cardnews",
+   "topic": "2027 소상공인 신설·확대 지원 (건강돌봄지원 1,330억, 청년 정책보험 300억, 융자 4조 5,500억, 희망리턴 3,153억)",
+   "source": "지디넷코리아 2026.12.03, 뉴스토마토 2026.09.01",
+   "source_url": "https://zdnet.co.kr/view?no=20261203162038",
+   "caption": "drafts/2026-12-19/caption.txt",
+   "category": "benefit",
+   "target": "owner",
+   "note": "신청 일정 미정(공고 전)"
+  },
+  {
+   "date": "2026-12-19",
+   "format": "reels",
+   "topic": "2027 모두의 창업 예산 4,411억 원 (연 2회·2만 명 수준, 예비창업패키지 편입은 정부안)",
+   "source": "지디넷코리아 2026.12.03, 뉴스토마토 2026.09.01",
+   "source_url": "https://newstomato.com/ReadNews.aspx?no=1312004",
+   "caption": "drafts/2026-12-19/reels/caption.txt",
+   "category": "benefit",
+   "target": "founder",
+   "note": "모션그래픽 릴스(39초). 신청 일정 미정(공고 전)"
   }
  ]
 }
