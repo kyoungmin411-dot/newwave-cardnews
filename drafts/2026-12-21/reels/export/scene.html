@@ -1,0 +1,167 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"></head><body><div id="stage"></div><script>const VIG="iVBORw0KGgoAAAANSUhEUgAAADYAAABgCAYAAABWkoE3AAAIm0lEQVR4Xt2ci7LbNgxEmaRJm/7/R/WL+kh6286yWs1qtSDpXtvyFDMayXoZhwuAlCz5Q2vtl3a0t9bar9v0e2vtt9b6HNMfrbVv2/z7tvxna30ZcxzL6a/W+vT3Nql9aK1PH7fpU2v79ENr7XNrff5lW/5xW8b8p236us1/bq1POMduONgNziuAfiYU5pgARCiAEY5QCgZAGKEUDIBwDP6kY2npWDYK4EowOkwAAvpnrF9RDDBwFKZgMMAQjs6tqk2ltUGocDdVDA7MgJJio1C8FQyAVDmFsSvmIQwewB7A3GlVr1pmGHqOwSm0PvNL80ydwzKcw7500sGqMExQAEMO7mA48QqI7uOhiHOMckxNiweO8xxTpW8BQ9HB9ImheCuUFg4tHl4VVxQjFIsGfFKFq6KTFCPYV5xkphYrn1dCwjHHqBjDUENqVjx4DKuiNkiqpArFaspuAnBf8IEOprmHHsMvKfZeMCjHEKz6Pq2GGr7wB0CYo+/7BjA6m+ZUS7fpOu3HKrBR67PcQzEH85xM3QOF4XyHU8WSww7kSjmY90OrIw/sh5BSxRyMBQf7ef/lvu+KrapWqaWjDsD5cIoFYDSC0GPctIoSDKIwvzwUv3soVqqpMt53rYwTV8BSBdXCoeNKLBMM308OCtRDsYLREUUFMyr1aZw4Usxz0fclGL4TSinQiYMrCKEAVdgpDEMwjew9X3ysmAqHV8PRgNnL/CGqAObKKJA6rvv5egWrRucJTKthUiyBAYjf72G4++gSJpBKoZFa6VosgcHxKgRHHTPDkcIoaBem2pAUGamUxohVqffc8aKRhlB+eaOqeRp1PzXHboHxfUf9Fx1dUcyrJ1VD4cB36lBq5O9JsRmcjuB1wOtgVen2MSNzaJRfhHK4oa8eipUSDDWvfuyMtVNOZd6VYG5pcfCRBs6ptw+oGOYcvJdwvgNbPgEmqBSCs9xS1QBMODWcV8OQfZjCpeLFdW9UzIFSmI1CryrxK0Y1eW9EqyEvQglW+bUDbZdhp1BUwJV8Wrn5smIJjoAKp2ApPXYV0RJp56pl9CJS+6qV8JsZC4heoPI7NJdHqu3bmGMrcApVFYv3mivH76QAvPHjcKf81+KhYZWWHSZVv3uYln58B4qLKjfzs0MSjC1THeQh4cXi3sYBNCsm/eN9R/U3+u6hGHey286uVBotvNd0tEJIbcyUcwffeVdIYzblUoIj4KNMVaug3Nc94piU6UBdd+8KuGqjSjny+Q1gqYQ7lIZDGtc9yryQpK7Afe3R5YpVIaeK+VXuoy3BpWhS33fF0o6ValeBrai1+6w3KdOB6SLwKrDki3c7e2Qxx7ykatL6wY8o7zOb+XMCJFhJHn7juhLM/fFqHUNxFHbPrISVrfrXU0pD0fsMhqfn1FWK0WZ+dr9ZPKp+KrXSVTZT7NAlKVgFQYWuUMrNfSlhZ2CeW1fCKdRMvQOYWioWV0JpfnmuuV/d95FifoJXsVTMTgr2hz02q+L3VU0B3fd/n2KRx4GqcHu1fizZAY6h6PYK+bRqyddDKFZwrwh5Cj03zbH/lY3AcIcIxvkr2dQ3PhTi9oowlSVfP1CxWQtUP/c802Y+HBg0FB0u/bzzSqb+nYRhKPrDkSrvqwG6P8n3HorJ8ST7K+RdanD3q/s+Usxb4uoKqeEWVdInxGdgCvNKik0hFYw/h85a4yqb+XXwP8E4bErWZ1vKrcpP7PuRG2chmYrJs22mGLd3Fiqm804sbzKkEz7bKij188BSbVB6h76iiMz8OQmjoejLs/B8lo1CsIy0FIrVOoaoF5NH2yF3JE2GvmMjHx725Sr/rgKbQR046LyuvKWgPNo0DMtCYSp2lqTSCPLZ4bgahu7zQTE+5Kiw+vC+twyLy6OsCj33ST/vDIRwqASZyv6j8s0rYQw3e+L08NnVSYB60hSmj+jXklr+3UMxCMa3DlzW1CqVcveyVDC0yFWNz/WdRYEOG0xmBcZjB/iMe3v4Qtj0Pt+ipRFGyin378ThiiRQPUmqoveqlKMKmArEEA4gOrlqfLRWT6I/xGO9GrapgqvmSlX5o37o20jqd+chlG9Ioch16fEIvQ1+K1wKv5RTI59OHEqtYehK6iPhDpYU8l9n/P4/K2lVKCoI97cUxgFGoYmiwccA/dkqD0n/IS51CVVfVeXTMPQspfZQnAHq84wK578u0lk+vpR+nPsvalVKlX5jA/+JYQTnD2piXw8vmKqgcMmq3IJiKXJmja/bP/vOfEGa72Vxu4N5qBEK+yncimI+svHKtwJEv/d9qdhpw9ZqWO+PgqcwU7sH2Axm5G/fpgAOybcOVDUvGhqOBKJqUIKNoJVTc4xXCGmgkKIprSMkU6rPNce0FbDs74vM+i/PL+wPh73AeC6mPquCUogEtMO5StyZb9ERkCHpilUh6PulfqwabbB4HBSQIpfWn4B5QH8/fzvYYQAJR/WZ26rMa7kf5WLqmE/DogKmUo3r+//sqGJYgWqIOWAwB4yDpdBieDGsUtgmdauKWEWSQ/HPgnzewVwtDUd9qRSQ1YMsOsKHs1S36hZcMY42tCOuIPrfWkh0JQX7m+vckX8ZoarpWz76MHTKGVY4Fg3dP1VFr4j4PAKrgKJqqlgVihpWWr5pfh11DzAtEPBLFeJnXX+CYwsRqvrvgBRaXrahLsNQ+zAP3zT4TaONFIojQAXe/zNnBpYqnA9mAUM4OLrSNXjxYENTMVXClRp97ieCwRHCecdcqUVjrqhi7B5WiodfpniZvwUI+/ZLKILBWOZvAUvVkGNL3vDxK2oqPRpOpRybAfL/4bopGL6IcKPRfFU0mF/61iAUew+Y/6kdPgOAEP6Zd80OYK5aesF01MlCIe33PMfYRaRRh97f1IE5S/wMiGruporR0Bra6qlwaEX0AlAdO2sUHVJ58UgK6V8TYvlg/wBRFo1eHs4oSAAAAABJRU5ErkJggg==";
+/* ===== 공통 모션 키트 (2026-12-21 역동 모션) ===== */
+const cl=x=>Math.max(0,Math.min(1,x)),P=(t,a,d)=>cl((t-a)/d);
+const out=x=>1-Math.pow(1-x,3),out4=x=>1-Math.pow(1-x,4),inn=x=>x*x*x,io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+const comma=n=>Math.round(n).toLocaleString('en-US');
+const el=(cls,id,style,html='')=>`<div class="${cls}" id="${id}" style="${style}">${html}</div>`;
+function set(id,v={}){const e=$(id);if(!e)return;const op=v.o===undefined?1:v.o,x=v.x||0,y=v.y||0,r=v.r||0,b=v.b||0;
+ const sx=v.s!==undefined?v.s:(v.sx===undefined?1:v.sx),sy=v.s!==undefined?v.s:(v.sy===undefined?1:v.sy);
+ e.style.opacity=op;e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
+ e.style.filter=b>.4?`blur(${b.toFixed(1)}px)`:'none';}
+/* 스태거 한 개: 호(arc) 경로 + 이즈 아웃 + 블러 풀림 + 불투명도 */
+function enter(id,t,a,v={}){const dx=v.dx===undefined?0:v.dx,dy=v.dy===undefined?70:v.dy,arc=v.arc===undefined?50:v.arc,d=v.d||.6;
+ const p=P(t,a,d),e=out(p),len=Math.hypot(dx,dy)||1,bu=Math.sin(Math.PI*e)*arc;
+ set(id,{o:cl(p*2.2),x:(1-e)*dx+(-dy/len)*bu,y:(1-e)*dy+(dx/len)*bu,r:(v.r||0)*(1-e),b:(1-e)*(v.blur===undefined?9:v.blur),s:v.pop?(.8+.2*e):1});}
+function stag(ids,t,a,gap,v={}){ids.forEach((id,i)=>enter(id,t,a+i*gap,v));}
+/* 예비동작→튀기→스프링 안착 (+찌그러짐/늘어남). times 안의 가장 최근 시각 기준 */
+function punch(id,t,times,amp=.28,base={}){let a=null;for(const x of [].concat(times))if(t>=x)a=x;
+ let s=1,sx=1,sy=1;if(a!==null){const u=t-a;
+  if(u<.12){const k=u/.12;s=1-.1*k;sx=1+.05*k;sy=1-.05*k;}
+  else if(u<.26){const k=out((u-.12)/.14);s=.9+(1+amp-.9)*k;sx=.93;sy=1.07;}
+  else{const w=u-.26;s=1+amp*Math.exp(-6*w)*Math.cos(12*w);const q=Math.exp(-9*w);sx=1+.07*q;sy=1-.07*q;}}
+ set(id,Object.assign({},base,{sx:s*sx,sy:s*sy}));}
+function typed(id,txt,t,a,cps=25){const n=Math.max(0,Math.min(txt.length,Math.floor((t-a)*cps)+(t>=a?1:0)));
+ $(id).innerHTML=txt.slice(0,n).replace(/ /g,'&nbsp;')+(t>=a&&(n<txt.length||Math.floor(t*3)%2===0)?'<span style="color:#ffc93c">|</span>':'');return n;}
+function bgdraw(k,l,col){let g='';
+ for(let j=0;j<3;j++){const x=(j*271+90)%1080,y=((j*463-l*9)%2300+2300)%2300-190,r=150+(j%3)*50;g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${col}" stroke-opacity=".09" stroke-width="5"/>`;}
+ for(let j=0;j<5;j++){const x=(j*337+40)%1080,y=((j*521-l*30)%2200+2200)%2200-100,s=60+(j%4)*18;g+=`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${j%2?s/2:10}" fill="none" stroke="${col}" stroke-opacity=".14" stroke-width="4" transform="rotate(${l*20+j*47} ${x+s/2} ${y+s/2})"/>`;}
+ for(let j=0;j<7;j++){const x=(j*191+30)%1080,y=((j*397-l*85)%2100+2100)%2100-80;g+=`<circle cx="${x}" cy="${y}" r="${8+(j%3)*5}" fill="${col}" fill-opacity=".2"/>`;}
+ $('g'+k).innerHTML=g;}
+const S=[],CUTS=[0],TD=.6;
+const css=`body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:'Noto Sans CJK KR','Noto Sans KR',sans-serif;color:#fff;background:#1a1f2b}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.a{position:absolute;white-space:nowrap;line-height:1.25}.c{left:80px;width:860px;text-align:center}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;display:none}.in{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.y{color:#ffc93c}.b{font-weight:900;letter-spacing:-2px}.m{font-weight:700}svg{overflow:visible}`;
+function boot(){document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');
+ let h='',c=0;S.forEach((s,i)=>{c+=s.dur;CUTS.push(+c.toFixed(3));
+  h+=`<div id="s${i}" class="scene" style="background:${s.bg}"><svg id="g${i}" class="a" style="left:0;top:0" width="1080" height="1920"></svg><div id="in${i}" class="in">${s.html}
+  <div class="a m" id="br${i}" style="left:80px;top:268px;font-size:26px;letter-spacing:4px;color:${s.dark?'#1a1f2b':'#fff'}"><span style="display:inline-block;width:16px;height:16px;background:${s.dark?'#1a1f2b':'#ffc93c'};margin-right:14px"></span>NEWWAVE CONSULTING</div></div></div>`;});
+ $('stage').innerHTML=h;window.DURATION=c;}
+function draw(k,l,pv){const s=S[k];s.fn(l);if(!pv)bgdraw(k,l,s.dark?'#1a1f2b':'#ffffff');
+ if(!s.noDrift)$('in'+k).style.transform=`scale(${(1+Math.max(0,Math.min(l,7)-.6)*.0072).toFixed(4)})`;}
+window.render=function(t){let i=0;while(i<S.length-1&&t>=CUTS[i+1])i++;
+ const l=t-CUTS[i],tr=i>0&&l<TD,pr=i-1;
+ S.forEach((s,k)=>{const e=$('s'+k);e.style.display=(k===i||(tr&&k===pr))?'block':'none';e.style.transform='none';e.style.clipPath='none';e.style.opacity=1;e.style.zIndex=1;});
+ draw(i,l);if(tr)draw(pr,S[pr].dur+l,1);
+ if(tr){const p=P(l,0,TD),k=S[i].tr,e=$('s'+i),o=$('s'+pr);
+  if(k[0]==='iris'){e.style.zIndex=2;e.style.clipPath=`circle(${(io(p)*2500).toFixed(0)}px at ${k[1]}px ${k[2]}px)`;}
+  else if(k[0]==='push'){e.style.zIndex=2;e.style.transform=`translateX(${((1-io(p))*1080).toFixed(0)}px)`;o.style.transform=`translateX(${(-io(p)*300).toFixed(0)}px)`;}
+  else if(k[0]==='up'){e.style.zIndex=2;e.style.transform=`translateY(${((1-io(p))*1920).toFixed(0)}px)`;o.style.transform=`translateY(${(-io(p)*380).toFixed(0)}px)`;}
+  else if(k[0]==='zoom'){o.style.zIndex=2;const q=inn(p);o.style.transform=`scale(${(1+q*1.6).toFixed(3)})`;o.style.opacity=(1-q).toFixed(3);e.style.transform=`scale(${(.82+.18*out(p)).toFixed(3)})`;}}
+};
+const CQ=[];const add=(t,k,g=1,o)=>CQ.push([+t.toFixed(3),k,g,o===undefined?null:o]);
+function cutCues(){for(let i=1;i<S.length;i++){add(CUTS[i]-.02,'whoosh',.55,.6);add(CUTS[i]+.28,'pop',.4,380+i*30);}}
+window.CUES=CQ;
+
+/* ===== 릴스 A: 2027 수출지원 통합공고 (소상공인 2개) ===== */
+const NAVY='#243c83',DARK='#1a1f2b',YEL='#ffc93c';
+/* 0 후킹 (t=0 부터 전부 보임) */
+S.push({dur:4.2,bg:YEL,dark:1,noDrift:0,
+ html:'<svg id="fx0" class="a" style="left:0;top:0" width="1080" height="1920"></svg>'
+ +el('a','rib','left:-300px;top:1500px;width:1900px;height:96px;background:'+DARK+';color:'+YEL+';font-size:50px;font-weight:900;line-height:96px;transform:rotate(-4deg)','수출바우처 · 수출성장패키지 · 글로벌 소상공인 · 해외 온라인 플랫폼 · 수출바우처 · 수출성장패키지 · 글로벌 소상공인 · 해외 온라인 플랫폼')
+ +el('a m','h0','left:210px;top:330px;width:600px;height:104px;border-radius:52px;background:'+DARK+';color:#fff;text-align:center;font-size:48px;line-height:100px','2027 수출지원 통합공고')
+ +el('a b c','h1','top:490px;font-size:88px;color:'+DARK,'해외로 팔고 싶다면?')
+ +el('a b c','h2','top:610px;font-size:190px;color:'+DARK+';letter-spacing:-8px','17개 사업')
+ +el('a b c','h3','top:880px;font-size:165px;color:'+NAVY+';letter-spacing:-6px','7천억 원대')
+ +el('a b','h4','left:120px;top:1130px;width:780px;height:150px;border-radius:30px;background:'+DARK+';text-align:center;color:#fff','<div style="font-size:58px;line-height:150px"><span class="y">소상공인 전용</span> 2개 포함</div>')
+ +el('a m c','h5','top:1318px;font-size:32px;color:'+DARK,'중소벤처기업부 통합공고 · 2026.12.11'),
+ fn(l){punch('h2',l,[.45,1.65,2.85],.12);punch('h3',l,[.85,2.05,3.25],.12);punch('h4',l,[1.25,2.45,3.6],.08,{r:-2});
+  set('h1',{y:Math.sin(l*5)*5});set('h0',{r:Math.sin(l*7)*1.6});
+  set('rib',{r:-4,x:-l*220});
+  let c='';for(let k=0;k<12;k++){const q=(k*.173+l*.3)%1,x=(k%2?40:930)+((k*23)%60),y=1450-q*1150,s=.7+(k%3)*.35;
+   c+=`<path d="M0 30L30 0L60 30M30 0V70" transform="translate(${x} ${y}) rotate(${(k%2?-12:12)}) scale(${s})" fill="none" stroke="${DARK}" stroke-opacity="${(.35*(1-q)).toFixed(2)}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`;}
+  $('fx0').innerHTML=c;}});
+/* 1 대상별 사업 수 */
+const AX=[125,405,685],AH=[520,204,102],AV=[11,4,2],AN=['중소기업','창업기업','소상공인'];
+{let h=el('a b c','t','top:345px;font-size:100px','<span class="y">17개</span>, 누구 몫?');
+ for(let k=0;k<3;k++)h+=el('a','bar'+k,`left:${AX[k]}px;top:1240px;width:230px;height:0px;border-radius:24px 24px 0 0;background:${k==2?YEL:'rgba(255,255,255,.92)'}`)
+ +el('a b','nm'+k,`left:${AX[k]-25}px;top:1000px;width:280px;text-align:center;font-size:160px;letter-spacing:-6px;color:${k==2?YEL:'#fff'}`,'0')
+ +el('a m','lb'+k,`left:${AX[k]-25}px;top:1262px;width:280px;text-align:center;font-size:50px;color:${k==2?YEL:'#fff'}`,AN[k]);
+ h+=el('a b c','cb','top:1350px;font-size:68px;color:'+YEL,'소상공인 몫은 <span style="color:#fff">2개</span>');
+ S.push({dur:6.8,bg:NAVY,tr:['iris',540,1000],html:h,
+  fn(l){enter('t',l,.3,{dy:-60,arc:40});
+   for(let k=0;k<3;k++){const a=.7+k*.5,p=P(l,a,.9),bk=back(p),hh=AH[k]*bk;$('bar'+k).style.height=Math.max(0,hh)+'px';$('bar'+k).style.top=(1240-Math.max(0,hh))+'px';
+    $('nm'+k).textContent=Math.round(AV[k]*out(p));$('nm'+k).style.top='1035px';
+    if(k<2)set('nm'+k,{o:cl(p*3),y:-Math.max(0,hh)});enter('lb'+k,l,a+.25,{dy:40,arc:20});}
+   {const hh=Math.max(0,AH[2]*back(P(l,1.7,.9)));punch('nm2',l,[3.2],.3,{o:cl(P(l,1.7,.9)*3),y:-hh});}
+   enter('cb',l,3.9,{dx:-300,dy:0,arc:60});}});}
+/* 2 소상공인 특화 2개 */
+{let h=el('a b c','t','top:345px;font-size:96px','<span class="y">소상공인</span> 특화 2개');
+ const C=[['글로벌 소상공인 육성','95','억 원',95,'약 ','100','개사',100],['해외 온라인 플랫폼 판로지원','100','억 원',100,'약 ','2,200','개사',2200]];
+ C.forEach((c,i)=>{h+=el('a','cd'+i,`left:90px;top:${480+i*430}px;width:840px;height:390px;border-radius:36px;background:${NAVY}`,
+  `<div class="a m" style="left:44px;top:26px;font-size:48px;color:#fff">${c[0]}</div><div class="a b y" id="bg${i}" style="left:44px;top:92px;font-size:170px;letter-spacing:-6px"></div><div class="a m" id="sb${i}" style="left:44px;top:292px;font-size:56px;color:#d5dcf2"></div>`);});
+ h+=el('a m c','nt','top:1345px;font-size:32px;color:#b8bfd0','※ 예산·선정 규모는 기사 기준 · 접수 일정은 공고에서 확인 필요');
+ S.push({dur:7.4,bg:DARK,dark:0,tr:['push'],html:h,
+  fn(l){enter('t',l,.3,{dx:-200,dy:0,arc:50});
+   stag(['cd0','cd1'],l,.75,.55,{dx:500,dy:60,arc:90,d:.7});
+   C.forEach((c,i)=>{const a=1.1+i*.55,p=out4(P(l,a,1.8));$('bg'+i).innerHTML=Math.round(c[3]*p)+'<span style="font-size:96px"> 억 원</span>';
+    $('sb'+i).innerHTML=c[4]+comma(c[7]*p)+c[6];
+    punch('bg'+i,l,[a+1.95],.14);});
+   enter('nt',l,3.3,{dy:30,arc:10});}});}
+/* 3 지원 비율 게이지 */
+{const GX=510,GY=900,GR=330,pt=(v,r=GR)=>[GX-r*Math.cos(Math.PI*v),GY-r*Math.sin(Math.PI*v)];
+ const arc=(v1,v2,r=GR)=>{const a=pt(v1,r),b=pt(v2,r);return `M${a[0].toFixed(1)} ${a[1].toFixed(1)} A${r} ${r} 0 0 1 ${b[0].toFixed(1)} ${b[1].toFixed(1)}`;};
+ let h=el('a b c','t','top:345px;font-size:100px;color:'+DARK,'얼마나 <span style="color:'+NAVY+'">지원?</span>')
+ +`<svg id="gg" class="a" style="left:0;top:0" width="1080" height="1920"></svg>`
+ +el('a b c','pc','top:935px;font-size:165px;color:'+DARK+';letter-spacing:-6px','40~80%')
+ +el('a m c','ps','top:1130px;font-size:46px;line-height:1.3;color:'+DARK,'총사업비 대비 정부지원<br>사업별로 달라요')
+ +el('a b','x0',`left:90px;top:1290px;width:400px;height:100px;border-radius:50px;background:${DARK};color:#fff;text-align:center;font-size:42px;line-height:100px`,'<span style="color:#ff6b4a">✕</span> 휴·폐업 중')
+ +el('a b','x1',`left:520px;top:1290px;width:400px;height:100px;border-radius:50px;background:${DARK};color:#fff;text-align:center;font-size:42px;line-height:100px`,'<span style="color:#ff6b4a">✕</span> 세금 체납');
+ S.push({dur:7.2,bg:YEL,dark:1,tr:['zoom'],html:h,
+  fn(l){enter('t',l,.3,{dy:-60,arc:40});
+   const v1=io(P(l,.6,1.0))*.4,v2=.4+io(P(l,2.0,1.0))*.4,over=l>3.0?Math.exp(-7*(l-3))*Math.sin(16*(l-3))*.025:0,v=l<1.8?v1:v2+over;
+   let g=`<path d="${arc(0,.999)}" fill="none" stroke="${DARK}" stroke-opacity=".16" stroke-width="56" stroke-linecap="round"/>`;
+   if(v>.4)g+=`<path d="${arc(.4,Math.min(v,.8))}" fill="none" stroke="${NAVY}" stroke-width="56" stroke-linecap="butt"/>`;
+   for(const q of [.4,.8]){const a=pt(q,GR-48),b=pt(q,GR+48),c=pt(q,GR+90);g+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${DARK}" stroke-width="6"/><text x="${c[0]}" y="${c[1]+14}" font-size="44" font-weight="900" text-anchor="middle" fill="${DARK}">${q*100}%</text>`;}
+   const kp=pt(v),pu=l>1.7&&l<2.0?1+Math.sin((l-1.7)/.3*Math.PI)*.35:1;
+   g+=`<circle cx="${kp[0]}" cy="${kp[1]}" r="${46*pu}" fill="#fff" stroke="${DARK}" stroke-width="12"/>`;
+   $('gg').innerHTML=g;
+   enter('pc',l,.6,{dy:40,arc:10});punch('pc',l,[3.2],.12);enter('ps',l,.9,{dy:30,arc:10});
+   stag(['x0','x1'],l,3.9,.5,{dx:-300,dy:0,arc:70,d:.65});}});}
+/* 4 접수 시기 타임라인 */
+{const TY=[520,760,1000],TA=[['2026년 12월','수출기업 융자 · 수출성장패키지',''],['2027년 1월','글로벌 온라인시장진출',''],['2027년 3월 · 6월','수출기반바우처','기업당 한도 2,000만 원']];
+ let h=el('a b c','t','top:345px;font-size:100px','<span class="y">언제</span> 신청?')
+ +'<svg id="tl" class="a" style="left:0;top:0" width="1080" height="1920"></svg>';
+ TA.forEach((a,i)=>{h+=el('a','tc'+i,`left:215px;top:${TY[i]}px;width:725px;height:200px;border-radius:30px;background:rgba(255,255,255,.1)`,
+  `<div class="a b y" style="left:30px;top:14px;font-size:58px">${a[0]}</div><div class="a m" style="left:30px;top:92px;font-size:42px">${a[1]}</div>${a[2]?`<div class="a" style="left:30px;top:146px;font-size:32px;color:#d5dcf2">${a[2]}</div>`:''}`);});
+ h+=el('a b','nb','left:130px;top:1265px;width:820px;height:130px;border-radius:30px;background:#ff6b4a;color:#fff;text-align:center;font-size:44px;line-height:1.35','<div style="padding-top:14px">소상공인 2개 사업 접수일은<br>공고에서 <span style="color:'+DARK+'">확인 필요</span></div>');
+ S.push({dur:7.2,bg:NAVY,tr:['up'],html:h,
+  fn(l){enter('t',l,.3,{dx:200,dy:0,arc:50});
+   const lp=P(l,.5,1.7),ly=520+700*lp;let g=`<line x1="150" y1="520" x2="150" y2="${ly}" stroke="${YEL}" stroke-width="10" stroke-linecap="round"/><circle cx="150" cy="${ly}" r="${14+Math.sin(l*9)*3}" fill="#fff"/>`;
+   TY.forEach((y,i)=>{const cy=y+100,ta=.5+1.7*(cy-520)/700,q=P(l,ta,.4),s=Math.max(0,back(q));g+=`<circle cx="150" cy="${cy}" r="${30*s}" fill="${YEL}" stroke="#fff" stroke-width="8"/>`;enter('tc'+i,l,ta-.05,{dx:250,dy:0,arc:60,d:.6});});
+   $('tl').innerHTML=g;enter('nb',l,3.0,{dy:60,arc:30});punch('nb',l,[3.6],.06);}});}
+/* 5 마무리 + 타입라이터 */
+{let h=el('a b c','t','top:345px;font-size:96px','지금 <span class="y">이 순서로</span>');
+ ['기업마당에서 세부 공고 확인','제외 대상(휴·폐업·체납) 점검','접수 시기를 달력에 적기'].forEach((x,i)=>{h+=el('a m',`c${i}`,`left:90px;top:${500+i*150}px;width:840px;height:126px;border-radius:26px;background:rgba(255,255,255,.1);font-size:42px`,`<div class="a b y" style="left:34px;top:26px;font-size:60px">${i+1}</div><div class="a" style="left:124px;top:38px">${x}</div>`);});
+ h+=el('a b','ty1','left:90px;top:1000px;width:840px;font-size:72px;color:'+YEL,'')
+ +el('a','boxc','left:90px;top:1130px;width:840px;height:200px;border-radius:30px;background:'+YEL+';color:'+DARK,'<div style="padding:26px 40px"><div class="b" style="font-size:42px;line-height:1.3">창업·가맹계약 상담은 뉴웨이브컨설팅</div><div id="ty2" class="b" style="font-size:62px;line-height:1.35"></div></div>')
+ +el('a','src','left:90px;top:1360px;width:860px;font-size:27px;line-height:1.55;color:#b8bfd0;white-space:normal','출처: 중소벤처기업부 통합공고(기업마당 2026.12.11), 동행일보 2026.12.10 · 신청 전 공고문을 꼭 확인하세요');
+ S.push({dur:7.6,bg:DARK,tr:['iris',100,1500],html:h,
+  fn(l){enter('t',l,.3,{dy:-50,arc:30});
+   stag(['c0','c1','c2'],l,.7,.5,{dx:-420,dy:0,arc:60,d:.6});
+   typed('ty1','bizinfo.go.kr',l,3.0,25);
+   const k=l-4.0;const q=P(l,4.0,.5);set('boxc',{o:cl(q*3),s:Math.max(0,back(q))});typed('ty2','www.newwav.co.kr',l,4.4,25);
+   enter('src',l,5.3,{dy:20,arc:0,blur:4});}});}
+boot();
+cutCues();
+{const c=CUTS;
+ /* 0 */ add(0,'thud',.9);[.45,.85,1.25,1.65,2.05,2.45,2.85,3.25,3.6].forEach((t,k)=>{add(t,'pop',.38,[300,380,260][k%3]);add(t,'tick',.3,1100+k*80);});
+ /* 1 */ [.7,1.2,1.7].forEach((t,k)=>{add(c[1]+t,'riser',.16,.9);for(let j=0;j<7;j++)add(c[1]+t+j*.11,'tick',.2,1300+j*140+k*90);add(c[1]+t+.9,'thud',.4);});
+ add(c[1]+3.2,'pop',.6,330);add(c[1]+3.25,'thud',.7);add(c[1]+3.9,'whoosh',.4,.45);
+ /* 2 */ [.75,1.3].forEach((t,k)=>{add(c[2]+t,'whoosh',.4,.4);add(c[2]+t+.35,'pop',.5,[440,520][k]);});
+ [1.1,1.65].forEach((t,k)=>{for(let j=0;j<16;j++)add(c[2]+t+j*.1,'tick',.16,1200+j*70+k*60);add(c[2]+t+1.95,'thud',.55);add(c[2]+t+1.95,'pop',.5,[600,700][k]);});
+ add(c[2]+3.3,'pop',.35,500);
+ /* 3 */ for(let j=0;j<12;j++)add(c[3]+.6+j*.085,'tick',.2,1100+j*100);add(c[3]+1.7,'pop',.5,660);
+ for(let j=0;j<12;j++)add(c[3]+2.0+j*.085,'tick',.2,1500+j*100);add(c[3]+3.1,'thud',.6);add(c[3]+3.2,'pop',.5,520);
+ [3.9,4.4].forEach((t,k)=>{add(c[3]+t,'whoosh',.35,.35);add(c[3]+t+.3,'pop',.45,[300,260][k]);});
+ /* 4 */ [.75,1.4,2.0].forEach((t,k)=>{add(c[4]+t,'whoosh',.3,.3);add(c[4]+t+.15,'pop',.55,[440,520,620][k]);add(c[4]+t+.4,'tick',.4,1400+k*200);});
+ add(c[4]+3.0,'whoosh',.35,.3);add(c[4]+3.6,'thud',.6);
+ /* 5 */ [.7,1.2,1.7].forEach((t,k)=>{add(c[5]+t,'whoosh',.3,.3);add(c[5]+t+.3,'pop',.45,[480,560,660][k]);});
+ for(let j=0;j<13;j+=2)add(c[5]+3.0+j*.04,'tick',.3,1500+j*55);
+ add(c[5]+4.0,'pop',.55,420);for(let j=0;j<16;j+=2)add(c[5]+4.4+j*.04,'tick',.3,1700-j*40);
+ add(c[5]+5.05,'thud',.5);add(c[5]+5.05,'pop',.5,760);}
+
+</script></body></html>

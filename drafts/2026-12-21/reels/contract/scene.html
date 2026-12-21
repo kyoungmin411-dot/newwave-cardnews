@@ -1,0 +1,156 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"></head><body><div id="stage"></div><script>const VIG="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";
+/* ===== 공통 모션 키트 (2026-12-21 역동 모션) ===== */
+const cl=x=>Math.max(0,Math.min(1,x)),P=(t,a,d)=>cl((t-a)/d);
+const out=x=>1-Math.pow(1-x,3),out4=x=>1-Math.pow(1-x,4),inn=x=>x*x*x,io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+const comma=n=>Math.round(n).toLocaleString('en-US');
+const el=(cls,id,style,html='')=>`<div class="${cls}" id="${id}" style="${style}">${html}</div>`;
+function set(id,v={}){const e=$(id);if(!e)return;const op=v.o===undefined?1:v.o,x=v.x||0,y=v.y||0,r=v.r||0,b=v.b||0;
+ const sx=v.s!==undefined?v.s:(v.sx===undefined?1:v.sx),sy=v.s!==undefined?v.s:(v.sy===undefined?1:v.sy);
+ e.style.opacity=op;e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
+ e.style.filter=b>.4?`blur(${b.toFixed(1)}px)`:'none';}
+/* 스태거 한 개: 호(arc) 경로 + 이즈 아웃 + 블러 풀림 + 불투명도 */
+function enter(id,t,a,v={}){const dx=v.dx===undefined?0:v.dx,dy=v.dy===undefined?70:v.dy,arc=v.arc===undefined?50:v.arc,d=v.d||.6;
+ const p=P(t,a,d),e=out(p),len=Math.hypot(dx,dy)||1,bu=Math.sin(Math.PI*e)*arc;
+ set(id,{o:cl(p*2.2),x:(1-e)*dx+(-dy/len)*bu,y:(1-e)*dy+(dx/len)*bu,r:(v.r||0)*(1-e),b:(1-e)*(v.blur===undefined?9:v.blur),s:v.pop?(.8+.2*e):1});}
+function stag(ids,t,a,gap,v={}){ids.forEach((id,i)=>enter(id,t,a+i*gap,v));}
+/* 예비동작→튀기→스프링 안착 (+찌그러짐/늘어남). times 안의 가장 최근 시각 기준 */
+function punch(id,t,times,amp=.28,base={}){let a=null;for(const x of [].concat(times))if(t>=x)a=x;
+ let s=1,sx=1,sy=1;if(a!==null){const u=t-a;
+  if(u<.12){const k=u/.12;s=1-.1*k;sx=1+.05*k;sy=1-.05*k;}
+  else if(u<.26){const k=out((u-.12)/.14);s=.9+(1+amp-.9)*k;sx=.93;sy=1.07;}
+  else{const w=u-.26;s=1+amp*Math.exp(-6*w)*Math.cos(12*w);const q=Math.exp(-9*w);sx=1+.07*q;sy=1-.07*q;}}
+ set(id,Object.assign({},base,{sx:s*sx,sy:s*sy}));}
+function typed(id,txt,t,a,cps=25){const n=Math.max(0,Math.min(txt.length,Math.floor((t-a)*cps)+(t>=a?1:0)));
+ $(id).innerHTML=txt.slice(0,n).replace(/ /g,'&nbsp;')+(t>=a&&(n<txt.length||Math.floor(t*3)%2===0)?'<span style="color:#ffc93c">|</span>':'');return n;}
+function bgdraw(k,l,col){let g='';
+ for(let j=0;j<3;j++){const x=(j*271+90)%1080,y=((j*463-l*9)%2300+2300)%2300-190,r=150+(j%3)*50;g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${col}" stroke-opacity=".09" stroke-width="5"/>`;}
+ for(let j=0;j<5;j++){const x=(j*337+40)%1080,y=((j*521-l*30)%2200+2200)%2200-100,s=60+(j%4)*18;g+=`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${j%2?s/2:10}" fill="none" stroke="${col}" stroke-opacity=".14" stroke-width="4" transform="rotate(${l*20+j*47} ${x+s/2} ${y+s/2})"/>`;}
+ for(let j=0;j<7;j++){const x=(j*191+30)%1080,y=((j*397-l*85)%2100+2100)%2100-80;g+=`<circle cx="${x}" cy="${y}" r="${8+(j%3)*5}" fill="${col}" fill-opacity=".2"/>`;}
+ $('g'+k).innerHTML=g;}
+const S=[],CUTS=[0],TD=.6;
+const css=`body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:'Noto Sans CJK KR','Noto Sans KR',sans-serif;color:#fff;background:#1a1f2b}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.a{position:absolute;white-space:nowrap;line-height:1.25}.c{left:80px;width:860px;text-align:center}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;display:none}.in{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.y{color:#ffc93c}.b{font-weight:900;letter-spacing:-2px}.m{font-weight:700}svg{overflow:visible}`;
+function boot(){document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');
+ let h='',c=0;S.forEach((s,i)=>{c+=s.dur;CUTS.push(+c.toFixed(3));
+  h+=`<div id="s${i}" class="scene" style="background:${s.bg}"><svg id="g${i}" class="a" style="left:0;top:0" width="1080" height="1920"></svg><div id="in${i}" class="in">${s.html}
+  <div class="a m" id="br${i}" style="left:80px;top:268px;font-size:26px;letter-spacing:4px;color:${s.dark?'#1a1f2b':'#fff'}"><span style="display:inline-block;width:16px;height:16px;background:${s.dark?'#1a1f2b':'#ffc93c'};margin-right:14px"></span>NEWWAVE CONSULTING</div></div></div>`;});
+ $('stage').innerHTML=h;window.DURATION=c;}
+function draw(k,l,pv){const s=S[k];s.fn(l);if(!pv)bgdraw(k,l,s.dark?'#1a1f2b':'#ffffff');
+ if(!s.noDrift)$('in'+k).style.transform=`scale(${(1+Math.max(0,Math.min(l,7)-.6)*.0072).toFixed(4)})`;}
+window.render=function(t){let i=0;while(i<S.length-1&&t>=CUTS[i+1])i++;
+ const l=t-CUTS[i],tr=i>0&&l<TD,pr=i-1;
+ S.forEach((s,k)=>{const e=$('s'+k);e.style.display=(k===i||(tr&&k===pr))?'block':'none';e.style.transform='none';e.style.clipPath='none';e.style.opacity=1;e.style.zIndex=1;});
+ draw(i,l);if(tr)draw(pr,S[pr].dur+l,1);
+ if(tr){const p=P(l,0,TD),k=S[i].tr,e=$('s'+i),o=$('s'+pr);
+  if(k[0]==='iris'){e.style.zIndex=2;e.style.clipPath=`circle(${(io(p)*2500).toFixed(0)}px at ${k[1]}px ${k[2]}px)`;}
+  else if(k[0]==='push'){e.style.zIndex=2;e.style.transform=`translateX(${((1-io(p))*1080).toFixed(0)}px)`;o.style.transform=`translateX(${(-io(p)*300).toFixed(0)}px)`;}
+  else if(k[0]==='up'){e.style.zIndex=2;e.style.transform=`translateY(${((1-io(p))*1920).toFixed(0)}px)`;o.style.transform=`translateY(${(-io(p)*380).toFixed(0)}px)`;}
+  else if(k[0]==='zoom'){o.style.zIndex=2;const q=inn(p);o.style.transform=`scale(${(1+q*1.6).toFixed(3)})`;o.style.opacity=(1-q).toFixed(3);e.style.transform=`scale(${(.82+.18*out(p)).toFixed(3)})`;}}
+};
+const CQ=[];const add=(t,k,g=1,o)=>CQ.push([+t.toFixed(3),k,g,o===undefined?null:o]);
+function cutCues(){for(let i=1;i<S.length;i++){add(CUTS[i]-.02,'whoosh',.55,.6);add(CUTS[i]+.28,'pop',.4,380+i*30);}}
+window.CUES=CQ;
+
+/* ===== 릴스 B: 가맹계약 해지 절차 (가맹사업법 제14조) ===== */
+const NAVY='#243c83',DARK='#1a1f2b',YEL='#ffc93c',RED='#ff6b4a';
+/* 0 후킹 */
+S.push({dur:4.2,bg:DARK,dark:0,
+ html:'<svg id="fx0" class="a" style="left:0;top:0" width="1080" height="1920"></svg>'
+ +el('a m','h0','left:190px;top:330px;width:640px;height:104px;border-radius:52px;background:'+YEL+';color:'+DARK+';text-align:center;font-size:48px;line-height:100px','가맹계약 해지 절차')
+ +el('a b c','h1','top:470px;font-size:112px','해지 통지,')
+ +el('a b c','h2','top:610px;font-size:112px','<span class="y">1번</span>이면 될까요?')
+ +el('a b c','h3','top:790px;font-size:360px;color:'+YEL+';letter-spacing:-14px','2회')
+ +el('a b c','h4','top:1290px;font-size:62px','서면 통지 <span class="y">2회 이상</span>')
+ +el('a m c','h5','top:1385px;font-size:38px;color:#d5dcf2','+ 유예기간 2개월 이상 · 가맹사업법 제14조'),
+ fn(l){punch('h3',l,[.45,1.65,2.85],.14);punch('h4',l,[.9,2.1,3.3],.07);set('h1',{y:Math.sin(l*5)*5});set('h2',{y:Math.sin(l*5+1)*5});
+  set('h0',{r:Math.sin(l*7)*1.6});
+  let c='';for(let k=0;k<3;k++){const q=((l*.45+k*.33)%1),r=120+q*620;c+=`<circle cx="510" cy="960" r="${r}" fill="none" stroke="${YEL}" stroke-opacity="${(.45*(1-q)).toFixed(2)}" stroke-width="${10*(1-q)+2}"/>`;}
+  $('fx0').innerHTML=c;}});
+/* 1 해지 전 4가지 */
+{const R=['구체적인 위반 사실 적기','"안 고치면 해지" 문구 넣기','서면으로 2회 이상 통지','2개월 이상 유예기간 두기'];
+ let h=el('a b c','t','top:345px;font-size:100px','해지 전 <span class="y">4가지</span>');
+ R.forEach((x,i)=>{h+=el('a b',`r${i}`,`left:90px;top:${510+i*190}px;width:840px;height:160px;border-radius:30px;background:rgba(255,255,255,.1)`,
+  `<svg class="a" style="left:28px;top:34px" width="92" height="92"><circle cx="46" cy="46" r="46" fill="${YEL}"/><path id="ck${i}" d="M24 48l15 15 30-34" fill="none" stroke="${DARK}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="80" stroke-dashoffset="80"/></svg><div class="a" style="left:148px;top:46px;font-size:46px;letter-spacing:-1px">${x}</div>`);});
+ h+=el('a m c','nt','top:1290px;font-size:36px;color:#d5dcf2','※ 가맹본부가 가맹점사업자의 계약 위반을 이유로 해지할 때');
+ S.push({dur:7.0,bg:NAVY,tr:['iris',540,1000],html:h,
+  fn(l){enter('t',l,.3,{dy:-60,arc:40});
+   stag(['r0','r1','r2','r3'],l,.7,.5,{dx:-450,dy:0,arc:70,d:.65});
+   R.forEach((x,i)=>{$('ck'+i).style.strokeDashoffset=80-80*out(P(l,1.15+i*.5,.35));});
+   enter('nt',l,3.3,{dy:30,arc:10});}});}
+/* 2 숫자로 보기 */
+{let h=el('a b c','t','top:345px;font-size:100px;color:'+DARK,'숫자로 <span style="color:'+NAVY+'">보면</span>')
+ +el('a m c','l0','top:500px;font-size:56px;color:'+DARK,'서면 통지')
+ +el('a b c','n0','top:560px;font-size:210px;color:'+NAVY+';letter-spacing:-8px','0회 이상')
+ +el('a m c','l1','top:850px;font-size:56px;color:'+DARK,'유예기간')
+ +el('a b c','n1','top:910px;font-size:170px;color:'+NAVY+';letter-spacing:-6px','0개월 이상')
+ +`<svg id="mb" class="a" style="left:0;top:0" width="1080" height="1920"></svg>`
+ +el('a m','m0','left:110px;top:1325px;width:400px;text-align:center;font-size:40px;color:'+DARK,'1개월')+el('a m','m1','left:510px;top:1325px;width:400px;text-align:center;font-size:40px;color:'+DARK,'2개월');
+ S.push({dur:7.0,bg:YEL,dark:1,tr:['push'],html:h,
+  fn(l){enter('t',l,.3,{dx:200,dy:0,arc:50});
+   enter('l0',l,.6,{dy:30,arc:10});const p0=out4(P(l,.8,.9));$('n0').innerHTML=Math.round(2*p0)+'회 이상';punch('n0',l,[1.75],.16,{o:cl(P(l,.8,.4)*3)});
+   enter('l1',l,2.6,{dy:30,arc:10});const p1=out4(P(l,2.8,.9));$('n1').innerHTML=Math.round(2*p1)+'개월 이상';punch('n1',l,[3.75],.16,{o:cl(P(l,2.8,.4)*3)});
+   const f=io(P(l,4.3,1.6));let g=`<rect x="110" y="1260" width="800" height="52" rx="26" fill="${DARK}" fill-opacity=".18"/><rect x="110" y="1260" width="${(800*f).toFixed(0)}" height="52" rx="26" fill="${NAVY}"/><line x1="510" y1="1246" x2="510" y2="1326" stroke="${DARK}" stroke-width="5"/>`;
+   $('mb').innerHTML=g;enter('m0',l,4.6,{dy:30,arc:10});enter('m1',l,5.2,{dy:30,arc:10});}});}
+/* 3 절차를 어기면 */
+{let h=el('a b c','t','top:345px;font-size:100px','절차를 <span class="y">어기면?</span>')
+ +'<svg id="ch" class="a" style="left:0;top:0" width="1080" height="1920"></svg>'
+ +el('a b','st','left:130px;top:960px;width:820px;height:190px;border:12px solid '+RED+';border-radius:26px;color:'+RED+';text-align:center;font-size:118px;line-height:166px;letter-spacing:-4px;box-sizing:border-box','해지 효력 없음')
+ +el('a m c','d0','top:1210px;font-size:46px','위 절차를 거치지 않은 해지는')+el('a b c','d1','top:1275px;font-size:60px','효력이 없어요 <span style="font-size:34px;font-weight:700;color:#d5dcf2">(제14조 제2항)</span>');
+ const NX=[170,390,610,830],NY=760;
+ S.push({dur:7.2,bg:DARK,dark:0,noDrift:0,tr:['zoom'],html:h,
+  fn(l){enter('t',l,.3,{dy:-60,arc:40});
+   let g=`<line x1="170" y1="${NY}" x2="${l>2.7?610-(l-2.7)*0:830}" y2="${NY}" stroke="rgba(255,255,255,.25)" stroke-width="12" stroke-linecap="round"/>`;
+   const snap=P(l,2.7,.5);
+   if(snap>0){g=`<line x1="170" y1="${NY}" x2="390" y2="${NY}" stroke="rgba(255,255,255,.35)" stroke-width="12" stroke-linecap="round"/><line x1="390" y1="${NY}" x2="${610-snap*30}" y2="${NY+snap*90}" stroke="rgba(255,255,255,.35)" stroke-width="12" stroke-linecap="round"/><line x1="${610+snap*30}" y1="${NY}" x2="830" y2="${NY+snap*140}" stroke="rgba(255,255,255,.35)" stroke-width="12" stroke-linecap="round" opacity="${1-snap*.6}"/>`;}
+   NX.forEach((x,i)=>{const a=.7+i*.45,q=P(l,a,.5),s=Math.max(0,back(q)),bad=i===2&&l>2.7;
+    g+=`<circle cx="${x}" cy="${NY}" r="${58*s}" fill="${bad?RED:YEL}"/>`;
+    if(bad)g+=`<path d="M${x-22} ${NY-22}l44 44M${x+22} ${NY-22}l-44 44" stroke="#fff" stroke-width="12" stroke-linecap="round"/>`;
+    else g+=`<text x="${x}" y="${NY+20}" font-size="58" font-weight="900" text-anchor="middle" fill="${DARK}" opacity="${cl(q*2)}">${i+1}</text>`;});
+   $('ch').innerHTML=g;
+   const q=P(l,3.0,.28);set('st',{o:cl(q*3),s:3-2*out(q),r:-5});
+   const hit=l>3.25&&l<3.6?Math.exp(-(l-3.25)*14)*Math.sin((l-3.25)*70):0;
+   $('in3').style.transform=`translate(${(hit*14).toFixed(1)}px,${(hit*8).toFixed(1)}px) scale(${(1+(l>3.2&&l<3.35?.06:0)).toFixed(3)})`;
+   enter('d0',l,3.9,{dy:30,arc:10});enter('d1',l,4.3,{dy:30,arc:10});}});}
+/* 4 예외 */
+{const E=['파산 신청 · 회생절차 개시','어음·수표 부도로<br>지급 정지','정당한 사유 없이<br>연속 7일 이상 영업 중단','공중 건강·안전에<br>급박한 위해'];
+ let h=el('a b c','t','top:345px;font-size:100px','예외도 <span class="y">있어요</span>')+el('a m c','s','top:470px;font-size:40px;color:#d5dcf2','바로 해지할 수 있는 사유 일부 (시행령 제15조)');
+ E.forEach((x,i)=>{h+=el('a b',`e${i}`,`left:90px;top:${560+i*205}px;width:840px;height:178px;border-radius:30px;background:rgba(255,255,255,.1);overflow:hidden`,
+  `<div class="a" id="ab${i}" style="left:0;top:0;width:18px;height:178px;background:${YEL}"></div><div class="a" style="left:60px;top:0;width:740px;height:178px;display:flex;align-items:center;white-space:normal;font-size:46px;line-height:1.3;letter-spacing:-1px">${x}</div>`);});
+ h+=el('a m c','nt','top:1398px;font-size:30px;color:#b8bfd0','※ 생활법령 요약 기준 · 시행령 원문 대조 필요');
+ S.push({dur:7.0,bg:NAVY,tr:['up'],html:h,
+  fn(l){enter('t',l,.3,{dx:200,dy:0,arc:50});enter('s',l,.55,{dy:30,arc:10});
+   stag(['e0','e1','e2','e3'],l,.9,.55,{dx:500,dy:0,arc:90,d:.65});
+   E.forEach((x,i)=>{const w=18+30*Math.sin(P(l,1.3+i*.55,.5)*Math.PI);$('ab'+i).style.width=(i<4?w:18)+'px';});
+   enter('nt',l,3.6,{dy:20,arc:0,blur:4});}});}
+/* 5 마무리 */
+{let h=el('a b c','t','top:345px;font-size:96px','본부 <span class="y">점검 3가지</span>');
+ ['계약서의 해지 조항 확인하기','위반 사실·시정 안내 문구 점검','통지 기록 남기고 전문가 상담'].forEach((x,i)=>{h+=el('a m',`c${i}`,`left:90px;top:${500+i*150}px;width:840px;height:126px;border-radius:26px;background:rgba(255,255,255,.1);font-size:42px`,`<div class="a b y" style="left:34px;top:26px;font-size:60px">${i+1}</div><div class="a" style="left:124px;top:38px">${x}</div>`);});
+ h+=el('a','boxc','left:90px;top:1000px;width:840px;height:210px;border-radius:30px;background:'+YEL+';color:'+DARK,'<div style="padding:28px 40px"><div class="b" style="font-size:42px;line-height:1.3">가맹계약 상담은 뉴웨이브컨설팅</div><div id="ty2" class="b" style="font-size:66px;line-height:1.35"></div></div>')
+ +el('a','src','left:90px;top:1250px;width:860px;font-size:27px;line-height:1.55;color:#b8bfd0;white-space:normal','출처: 가맹사업거래의 공정화에 관한 법률 제14조(국가법령정보센터, 시행 2026.10.2 표기), 찾기쉬운 생활법령정보 · 확인 2026.12.21<br>※ 점검 항목은 뉴웨이브컨설팅 제안이며, 개별 사안은 전문가와 상담이 필요해요.');
+ S.push({dur:7.4,bg:DARK,tr:['iris',100,1500],html:h,
+  fn(l){enter('t',l,.3,{dy:-50,arc:30});
+   stag(['c0','c1','c2'],l,.7,.5,{dx:-420,dy:0,arc:60,d:.6});
+   const q=P(l,3.0,.5);set('boxc',{o:cl(q*3),s:Math.max(0,back(q))});typed('ty2','www.newwav.co.kr',l,3.4,25);
+   enter('src',l,4.4,{dy:20,arc:0,blur:4});}});}
+boot();
+cutCues();
+{const c=CUTS;
+ /* 0 */ add(0,'thud',.9);[.45,.9,1.65,2.1,2.85,3.3].forEach((t,k)=>{add(t,'pop',.4,[300,380,260][k%3]);add(t,'tick',.3,1100+k*90);});
+ /* 1 */ [.7,1.2,1.7,2.2].forEach((t,k)=>{add(c[1]+t,'whoosh',.35,.35);add(c[1]+t+.3,'pop',.45,[420,480,540,620][k]);add(c[1]+t+.5,'tick',.4,1400+k*180);});
+ add(c[1]+3.3,'whoosh',.3,.3);
+ /* 2 */ add(c[2]+.8,'riser',.16,.9);add(c[2]+1.75,'thud',.6);add(c[2]+1.75,'pop',.55,520);
+ add(c[2]+2.8,'riser',.16,.9);add(c[2]+3.75,'thud',.6);add(c[2]+3.75,'pop',.55,440);
+ for(let j=0;j<14;j++)add(c[2]+4.3+j*.11,'tick',.18,1200+j*70);add(c[2]+4.6,'pop',.4,500);add(c[2]+5.2,'pop',.4,600);
+ /* 3 */ [.7,1.15,1.6,2.05].forEach((t,k)=>add(c[3]+t,'pop',.5,[440,500,560,620][k]));
+ add(c[3]+2.7,'thud',.5);add(c[3]+2.75,'tick',.6,700);add(c[3]+3.0,'whoosh',.4,.25);add(c[3]+3.25,'thud',1);add(c[3]+3.25,'pop',.55,200);
+ add(c[3]+3.9,'pop',.4,480);add(c[3]+4.3,'pop',.4,540);
+ /* 4 */ [.9,1.45,2.0,2.55].forEach((t,k)=>{add(c[4]+t,'whoosh',.35,.35);add(c[4]+t+.3,'pop',.5,[330,390,450,520][k]);add(c[4]+t+.45,'tick',.35,1300+k*150);});
+ /* 5 */ [.7,1.2,1.7].forEach((t,k)=>{add(c[5]+t,'whoosh',.3,.3);add(c[5]+t+.3,'pop',.45,[480,560,660][k]);});
+ add(c[5]+3.0,'pop',.55,420);for(let j=0;j<16;j+=2)add(c[5]+3.4+j*.04,'tick',.3,1500+j*55);add(c[5]+4.05,'thud',.5);add(c[5]+4.05,'pop',.5,760);}
+
+</script></body></html>
