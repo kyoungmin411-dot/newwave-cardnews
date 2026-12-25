@@ -11,11 +11,11 @@ svg{overflow:visible}
 <svg id="bg" width="1080" height="1920" style="position:absolute"></svg>
 <div id="s0" class="scene"></div><div id="s1" class="scene"></div><div id="s2" class="scene"></div>
 <div id="s3" class="scene"></div><div id="s4" class="scene"></div><div id="s5" class="scene"></div>
-<div id="brand" class="a m" style="right:40px;top:272px;padding:8px 18px;border-radius:8px;background:#243c83;color:#fff;font-size:18px;letter-spacing:3px">NEWWAVE CONSULTING</div>
+<div id="brand" class="a m" style="right:28px;top:28px;padding:8px 18px;border-radius:8px;background:#243c83;color:#fff;font-size:18px;letter-spacing:3px">NEWWAVE CONSULTING</div>
 <div id="wipe" style="position:absolute;top:-100px;width:1500px;height:2120px;background:#ffc93c;transform:skewX(-12deg)"></div>
 </div><script>
 const VIG="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGwAAAA4CAYAAAAYeR0sAAAFG0lEQVR42u2c7ZLbIAxFBSbtzL7/9F3bNdA/cYoVfYKdJraZ8UCy2d2EkwtClhS+vr5+ga3NAJCJHo8zABRiXIhxAYBKPK5ozF1A9FILRC9dEY1j81z7eCLGEzGeACAR47YXm/aCeofRQpJAZQYcBaow4KoCDojHXmAYFiigAgMqMuAoUJMCLqFx8ABrQc0ENAusPYDBjgqDFwPjFIavIAHjQG0BTIJWFWje5bAyqvIui9EBTVoWR4CtwCW0R80A8O2ANSugrOrqhTUKrBeaVWUSuHSfP6rH120Zp/vkfCuwehS2x/6lwaqO/UuDtveyyMHi5vMGADkBwO9OYBaFadBqh8JeBUyDFYywJIXl+7jtRQFgYBy0LEAbVdgW6rIYHNoetpXKrArLCFxCWwmeyxUwi7r2PH+NqmsvYF6VLSA857GMlsLEfLEzAJQEAH+cy+Ee6rIcmD2wJKOjBxp1gKZUlhG4tp+Iz98+nyyGWbqD+jZaiL37196WYY/C9rQYswANq6ydj6TMVe1RmLaHWYBVpysKFGVtAQwcS6OmtHj/PLinroTmJElfXKywUWCjhoYF2AgsCZoFWGkAFQOwCfXDc5GMJn3v+cvyJrd07lpbVfY7DzhpacTQ6uD1OLBxZr3XnLeeuzzGxSsb/nJoe1tt+sKY+LUDFufghmRU1lbqshoX79IqAY8DFpjPE1Hfs+yHFlgmIGUB1jxoaHwCKAkeBy46lnbrZ8d3Ex5LYt7R2NCWwU9rHLhWCXvtxSEZDsFbHJKx6Q4fCovb71pgi9p6LVfxAJ+MMLIAo2cpPEprPws2+S2A2iuj57MGTIJRGMdk6TDfj9gwOA5aUNxloZnnQPFIApDiuPl4ZlgeaNKyV5CyClJZXJy/xXifSroFYj0Ew4mgUVZhQXAqghuQG+vJpRUFvx5l4WkAzwhJsyYrAa0abzM9MUnKhHsUVC9wbHyJ9cIO46fXROIXyhY+r6t1AeMgFg4YKDcKJVeK5NY5KyTLGU7ziKz+ZhS+Cda7ul6QZ1werXOkiiQalXK1/7cHrn4WhYMcGH52te2byCIKrhLLyVz7vWvyfXOk+RNXMQpUZscImHBicMG4amkieWISiSCTaMib0q6r8SuX91ox0QBFIlroArgfIHW+I6OsaIx21WBeypKhRON8Px5z0T5WQB4FXurS51BNuEhMlE8bQDIRASWWwzV1i6GeBJY1l8ySGNjG5sfUAJHCtGITrqWdzs8IrQfWRAEhoK2ex8Ao5+PUGfGDodUDgmtNcK7iAJeGJAFk05QswEYjfgIRfHMEn6MnUcKbrD5JwNIGnnXt1rcWl1cPaP15gFmT01cKAylE2BHxA0o8evnQe2mhE5a3bkdCNTxWAJcMdUsynCV/qjABJFws+rvF1ksupp58sWkQ2JPKElNcJTiS3AIRS8eFaRVDLPorsle2Lm0UN1SXtCTesMK28Hvlpj9aftgeCeqe4iqPJTFs9CazEVpFoVxHzMC0LoceYLcEAD+MsGb05ubBVNEj5zh71aXuXUs1HEph1D+fmTEXk48Tss9SRWCkSJhLYZZvDAVqZupUYGhnqtMxWjdRBfbT4sOCf/WRpiZPbHKkIU1XJZxuc35VHOyn4iWeGiW10K5aU+O1pjwKu3HAJkN9pIzAXdXcxg/LZmDxDm35I9/O+n5XvcT+eolWaKslEZp853YJpC5Pfb+rIunOFUmXN39rgFw1f9+85q8E7qqq/QZVtf8Cl8sxte7tLY4AAAAASUVORK5CYII=";
-const CUTS=[0,4,11,18,25,32,39];
+const CUTS=[0,8,22,36,50,64,78];
 const BG=['#ffc93c','#f3f5fb','#f3f5fb','#f3f5fb','#f3f5fb','#1a1f2b'];
 const cl=x=>Math.max(0,Math.min(1,x)),P=(t,a,d)=>cl((t-a)/d);
 const out=x=>1-Math.pow(1-x,3),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
@@ -45,16 +45,16 @@ const hl=(s,c='nv')=>s.replace(/\{\{(.+?)\}\}/g,`<span class="${c}">$1</span>`);
 const SRC='출처 가맹사업법 제5조';
 const pill=(txt,sz,left,top,extra='')=>`<div class="a m" style="left:${left}px;top:${top}px;padding:4px 12px;border-radius:8px;background:rgba(26,31,43,.92);color:#fff;font-size:${sz}px;${extra}">${txt}</div>`;
 function photo(id,f,pos,src=true){
- return `<div id="ph${id}" class="a" style="left:0;top:0;width:1080px;height:560px;overflow:hidden"><img id="im${id}" src="photos/${f}" style="position:absolute;left:0;top:0;width:1080px;height:560px;object-fit:cover;object-position:${pos}"><div style="position:absolute;left:0;top:0;width:1080px;height:560px;background:url(${VIG}) 0 0/100% 100%"></div>`
- +pill('참고 이미지',15,40,512)+(src?pill(SRC,20,1040-232,506,'right:auto'):'')+'</div>';
+ return `<div id="ph${id}" class="a" style="left:0;top:0;width:1080px;height:448px;overflow:hidden"><img id="im${id}" src="photos/${f}" style="position:absolute;left:0;top:0;width:1080px;height:448px;object-fit:cover;object-position:${pos}"><div style="position:absolute;left:0;top:0;width:1080px;height:448px;background:url(${VIG}) 0 0/100% 100%"></div>`
+ +pill('참고 이미지',15,40,400)+(src?pill(SRC,20,1040-232,394,'right:auto'):'')+'</div>';
 }
 /* ---------- scene 0: 훅 (t=0 프레임이 썸네일, 노란 배경) */
 let h=photo('0','hook.jpg','50% 50%',false)
-+el('a b','h0','left:300px;top:610px;width:480px;height:96px;border-radius:48px;background:#1a1f2b;color:#fff;text-align:center;font-size:54px;line-height:92px;letter-spacing:0','가맹본부 <span class="y">필독</span>')
-+el('a b c','h1','top:735px;font-size:130px;color:#1a1f2b;letter-spacing:-5px','법이 정한')
-+el('a b c','h2','top:895px;font-size:122px;color:#1a1f2b;letter-spacing:-5px','본부 의무 <span style="color:#243c83">7가지</span>')
-+el('a b','h3','left:140px;top:1090px;width:800px;height:210px;border-radius:30px;background:#e5391f;color:#fff;text-align:center;box-shadow:0 18px 0 #1a1f2b','<div style="font-size:88px;line-height:200px">점검해 봤어?</div>')
-+el('a m c','h4','top:1370px;font-size:38px;color:#1a1f2b','가맹사업법 제5조 · 가맹본부 준수사항');
++el('a b','h0','left:300px;top:498px;width:480px;height:96px;border-radius:48px;background:#1a1f2b;color:#fff;text-align:center;font-size:54px;line-height:92px;letter-spacing:0','가맹본부 <span class="y">필독</span>')
++el('a b c','h1','top:623px;font-size:130px;color:#1a1f2b;letter-spacing:-5px','법이 정한')
++el('a b c','h2','top:783px;font-size:122px;color:#1a1f2b;letter-spacing:-5px','본부 의무 <span style="color:#243c83">7가지</span>')
++el('a b','h3','left:140px;top:978px;width:800px;height:210px;border-radius:30px;background:#e5391f;color:#fff;text-align:center;box-shadow:0 18px 0 #1a1f2b','<div style="font-size:88px;line-height:200px">점검해 봤어?</div>')
++el('a m c','h4','top:1258px;font-size:38px;color:#1a1f2b','가맹사업법 제5조 · 가맹본부 준수사항');
 $('s0').innerHTML=h;
 
 /* ---------- scene 1~4: 사진형 카드 (사진 위, 번호 원 → 질문 → 답 → 띠 → 표 3줄 → 꿀팁) */
@@ -65,25 +65,27 @@ const SC=[
  {f:'p4.jpg',pos:'50% 50%',no:'04',sub:'분쟁 해결',q:'분쟁이 생기면?',a:'점주와 다툼이 생기면 대화와 협상으로 풀기 위해 노력해야 해요.',band:'먼저 {{대화와 협상}}',rows:[['7번','대화·협상으로 해결 노력'],['상대','가맹점사업자'],['근거','가맹사업법 제5조']],tip:'본부 준수사항 7가지 중 마지막이에요'}];
 SC.forEach((c,k)=>{const n=k+1;
  let x=photo('p'+n,c.f,c.pos)
- +el('a b','bd','left:56px;top:600px;width:76px;height:76px;border-radius:38px;background:#243c83;color:#fff;text-align:center;font-size:34px;line-height:76px;letter-spacing:0'.replace('id="bd"',''),c.no).replace('id="bd"',`id="bd${n}"`)
- +el('a b nv',`sb${n}`,'left:150px;top:612px;font-size:40px',c.sub)
- +el('a b',`q${n}`,'left:56px;top:700px;font-size:96px;letter-spacing:-4px',c.q)
- +el('a m n',`an${n}`,'left:56px;top:835px;width:968px;font-size:44px;line-height:1.4',c.a)
- +el('a b',`bn${n}`,'left:56px;top:1045px;width:968px;height:100px;border-radius:18px;background:#243c83;color:#fff;text-align:center;font-size:50px;line-height:100px;letter-spacing:-1px;transform-origin:0 50%',hl(c.band,'y'));
- c.rows.forEach((r,j)=>{x+=el('a',`rw${n}_${j}`,`left:56px;top:${1170+j*64}px;width:968px;height:64px;border:2px solid #d9def0;box-sizing:border-box;background:#fff;overflow:hidden`,
-  `<div class="a b nv" style="left:0;top:0;width:260px;height:60px;background:#e8ecf8;font-size:40px;line-height:60px;padding-left:26px;box-sizing:border-box;letter-spacing:0">${r[0]}</div><div class="a b" style="left:286px;top:0;font-size:40px;line-height:60px;letter-spacing:-1px">${r[1]}</div>`);});
- x+=el('a m',`tp${n}`,'left:56px;top:1388px;font-size:38px;color:#243c83',`<span class="b" style="background:#ffc93c;color:#1a1f2b;padding:2px 14px;border-radius:8px;margin-right:14px;font-size:32px">꿀팁</span>${c.tip}`);
+ +el('a b','bd','left:56px;top:488px;width:76px;height:76px;border-radius:38px;background:#243c83;color:#fff;text-align:center;font-size:34px;line-height:76px;letter-spacing:0'.replace('id="bd"',''),c.no).replace('id="bd"',`id="bd${n}"`)
+ +el('a b nv',`sb${n}`,'left:150px;top:500px;font-size:40px',c.sub)
+ +el('a b',`q${n}`,'left:56px;top:588px;font-size:96px;letter-spacing:-4px','')
+ +el('a m n',`an${n}`,'left:56px;top:723px;width:968px;font-size:44px;line-height:1.4','')
+ +el('a b',`bn${n}`,'left:56px;top:933px;width:968px;height:100px;border-radius:18px;background:#243c83;color:#fff;text-align:center;font-size:50px;line-height:100px;letter-spacing:-1px;transform-origin:0 50%',hl(c.band,'y'));
+ c.rows.forEach((r,j)=>{x+=el('a',`rw${n}_${j}`,`left:56px;top:${1058+j*64}px;width:968px;height:64px;border:2px solid #d9def0;box-sizing:border-box;background:#fff;overflow:hidden`,
+  `<div class="a b nv" style="left:0;top:0;width:260px;height:60px;background:#e8ecf8;font-size:40px;line-height:60px;padding-left:26px;box-sizing:border-box;letter-spacing:0">${r[0]}</div><div id="rv${n}_${j}" class="a b" style="left:286px;top:0;font-size:40px;line-height:60px;letter-spacing:-1px"></div>`);});
+ x+=el('a m',`tp${n}`,'left:56px;top:1276px;font-size:38px;color:#243c83',`<span class="b" style="background:#ffc93c;color:#1a1f2b;padding:2px 14px;border-radius:8px;margin-right:14px;font-size:32px">꿀팁</span><span id="tt${n}"></span>`);
  $('s'+n).innerHTML=x;});
 
 /* ---------- scene 5: 마지막 장 (사진 없이 단색 판, 튜터는 오른쪽 아래) */
 h=el('a b c','f0','top:330px;font-size:96px;color:#fff','본부 <span class="y">체크포인트</span>');
-['7가지 중 빈 곳 표시하기','교육·지원 내용 계약서 확인','점주 분쟁은 대화부터'].forEach((x,i)=>{h+=el('a m',`c${i}`,`left:90px;top:${500+i*140}px;width:840px;height:118px;border-radius:24px;background:rgba(255,255,255,.12);font-size:40px;color:#fff`,`<div class="a b y" style="left:34px;top:24px;font-size:56px">${i+1}</div><div class="a" style="left:116px;top:34px">${x}</div>`)});
+['7가지 중 빈 곳 표시하기','교육·지원 내용 계약서 확인','점주 분쟁은 대화부터'].forEach((x,i)=>{h+=el('a m',`c${i}`,`left:90px;top:${500+i*140}px;width:840px;height:118px;border-radius:24px;background:rgba(255,255,255,.12);font-size:40px;color:#fff`,`<div class="a b y" style="left:34px;top:24px;font-size:56px">${i+1}</div><div id="ct${i}" class="a" style="left:116px;top:34px"></div>`)});
 h+=el('a','tutor','left:540px;top:945px;width:440px','<img src="assets/tutor/pose12.png" style="width:440px;display:block;-webkit-mask-image:linear-gradient(#000 72%,transparent)">')
 +el('a m','cta','left:80px;top:970px;width:440px;height:240px;border-radius:28px;background:#ffc93c;color:#1a1f2b','<div id="ty" class="a" style="left:34px;top:26px;font-size:36px;line-height:1.5;font-weight:900"></div>')
 +el('a n','nt','left:80px;top:1240px;width:440px;font-size:30px;line-height:1.5;color:#d5dcf2','※ 체크포인트는 법 조문이 아닌 뉴웨이브컨설팅 제안이에요')
 +el('a','src','left:80px;top:1400px;font-size:20px;line-height:1.5;color:#d5dcf2','출처 국가법령정보 가맹사업법 제5조 (확인 2026.12.25)');
 $('s5').innerHTML=h;
-const TY=['창업·가맹계약 상담은','뉴웨이브컨설팅','www.newwav.co.kr'],TYSTEP=.04,TY0=2.6;
+const TY=['창업·가맹계약 상담은','뉴웨이브컨설팅','www.newwav.co.kr'],TYSTEP=.04,TY0=5.6;
+const CT=['7가지 중 빈 곳 표시하기','교육·지원 내용 계약서 확인','점주 분쟁은 대화부터'];
+const typ=(id,txt,t,a,step)=>{const n=t<a?0:Math.min(txt.length,Math.floor((t-a)/step)+1);$(id).innerHTML=txt.slice(0,n)+'<span style="opacity:0">'+txt.slice(n)+'</span>';};
 
 function reveal(id,t,a,d=.5){const q=P(t,a,d);if(q<=0){tf(id,{o:0,sx:.001});return;}tf(id,{o:cl(q*4),sx:Math.max(.001,out(q)+.03*Math.sin(Math.PI*q))});}
 window.render=function(t){
@@ -98,33 +100,28 @@ window.render=function(t){
  $('bg').innerHTML=g;
  let wx=-2000;for(let k=1;k<6;k++){const p=P(t,CUTS[k]-.28,.56);if(p>0&&p<1)wx=1400-io(p)*3200;}
  $('wipe').style.left=wx+'px';$('wipe').style.background=t<CUTS[1]+.4?'#243c83':'#ffc93c';
- const br=$('brand');if(i===5){br.style.right='auto';br.style.left='80px';br.style.top='1345px';}else{br.style.left='auto';br.style.right='40px';br.style.top='272px';}
+ const br=$('brand');if(i===5){br.style.right='auto';br.style.left='80px';br.style.top='1345px';}else{br.style.left='auto';br.style.right='28px';br.style.top='28px';}
  /* 사진 켄 번스(천천히 확대+살짝 이동), 글자는 고정 */
  const pid=i===0?'0':'p'+i;
  if(i<5){const im=$('im'+pid),z=1.02+.07*io(l/dur);im.style.transform=`scale(${z}) translate(${(-10+20*l/dur)*(i%2?1:-1)}px,${-6*l/dur}px)`;}
  if(i===0){const beat=k=>Math.sin(P(l,k,.35)*Math.PI);
-  tf('h0',{r:Math.sin(l*18)*3*(beat(.5)+beat(2.4))});
-  const b1=beat(.35)+beat(1.35)+beat(2.35)+beat(3.35);tf('h1',{sx:1+.05*b1,sy:1-.03*b1});tf('h2',{sx:1+.04*(beat(.6)+beat(1.6)+beat(2.6)),sy:1-.03*(beat(.6)+beat(1.6)+beat(2.6))});
-  const b3=beat(.85)+beat(1.85)+beat(2.85);tf('h3',{sx:1+.05*b3,sy:1-.03*b3,r:-3});}
- if(i>=1&&i<=4){const n=i;
-  stag('bd'+n,l,.15,-60,30);rise('sb'+n,l,.3,.45);rise('q'+n,l,.55);rise('an'+n,l,1.3);
-  reveal('bn'+n,l,2.5);
-  [0,1,2].forEach(j=>stag(`rw${n}_${j}`,l,3.3+j*.45,-120,40));
-  rise('tp'+n,l,5.1);}
- if(i===5){rise('f0',l,.15);[0,1,2].forEach(k=>stag('c'+k,l,.5+k*.45,-140,50));
-  const p=P(l,1.7,.8),e=out(p);tf('tutor',{o:cl(p*2),x:(1-e)*520,y:(1-e)*-120+Math.sin(Math.PI*p)*-60+Math.sin(t*3)*6,r:(1-e)*6});
-  const q=P(l,2.2,.4),s=Math.max(0,back(q));tf('cta',{o:cl(q*3),sx:s,sy:s});
+  const B=(s0,st,n)=>{let v=0;for(let k=0;k<n;k++)v+=beat(s0+k*st);return v;};
+  tf('h0',{r:Math.sin(l*18)*3*B(.5,1.9,4)});
+  const b1=B(.35,1,8);tf('h1',{sx:1+.05*b1,sy:1-.03*b1});const b2=B(.6,1,7);tf('h2',{sx:1+.04*b2,sy:1-.03*b2});
+  const b3=B(.85,1,7);tf('h3',{sx:1+.05*b3,sy:1-.03*b3,r:-3});}
+ if(i>=1&&i<=4){const n=i,c=SC[n-1];
+  stag('bd'+n,l,.3,-60,30);rise('sb'+n,l,.6,.45);
+  typ('q'+n,c.q,l,1.0,.09);typ('an'+n,c.a,l,2.4,.07);
+  reveal('bn'+n,l,6.3);
+  [0,1,2].forEach(j=>{const a=7.0+j*1.3;stag(`rw${n}_${j}`,l,a,-120,40);typ(`rv${n}_${j}`,c.rows[j][1],l,a+.4,.07);});
+  rise('tp'+n,l,10.9,.4);typ('tt'+n,c.tip,l,11.2,.06);}
+ if(i===5){rise('f0',l,.3);[0,1,2].forEach(k=>{stag('c'+k,l,.9+k*1.2,-140,50);typ('ct'+k,CT[k],l,1.2+k*1.2,.07);});
+  const p=P(l,3.6,1.2),e=out(p);tf('tutor',{o:cl(p*2),x:(1-e)*520,y:(1-e)*-120+Math.sin(Math.PI*p)*-60+Math.sin(t*3)*6,r:(1-e)*6});
+  const q=P(l,4.8,.4),s=Math.max(0,back(q));tf('cta',{o:cl(q*3),sx:s,sy:s});
   const n=Math.max(0,Math.floor((l-TY0)/TYSTEP)+1);let rem=n,out_='';TY.forEach((ln,k)=>{const part=ln.slice(0,Math.max(0,rem));rem-=ln.length;out_+=(k?'<br>':'')+(k==2?'<span style="font-size:32px">'+part+'</span>':part);});
   const total=TY.join('').length;$('ty').innerHTML=out_+(n<total&&n>0?'<span style="opacity:.6">|</span>':'');
-  rise('nt',l,3.6);rise('src',l,4.2);}
+  rise('nt',l,7.4);rise('src',l,8.4);}
 }
 window.DURATION=CUTS[CUTS.length-1];
-window.CUES=(()=>{const q=[],add=(t,k,g=1,o)=>q.push([+t.toFixed(3),k,g,o??null]);
- CUTS.slice(1,-1).forEach(c=>add(c-.3,'whoosh',.5,.55));
- add(0,'thud',.9);[.35,1.35,2.35,3.35].forEach((t,k)=>add(t,'pop',.4,250+k*30));[.85,1.85,2.85].forEach((t,k)=>add(t,'tick',.4,900+k*140));
- const st=(c,a,n,gap,f0=330)=>{for(let k=0;k<n;k++){add(c+a+k*gap,'whoosh',.25,.22);add(c+a+.18+k*gap,'pop',.42,f0+k*55);}};
- for(let n=1;n<=4;n++){const c=CUTS[n];add(c+.18,'pop',.42,420+n*20);add(c+.6,'whoosh',.22,.25);add(c+2.55,'thud',.6);add(c+2.6,'whoosh',.25,.3);st(c,3.3,3,.45,320+n*10);add(c+5.15,'tick',.3,1500+n*100);}
- let c=CUTS[5];add(c+.15,'pop',.42,440);st(c,.5,3,.45,340);add(c+1.7,'whoosh',.35,.45);add(c+2.2,'pop',.5,520);
- const nt=TY.join('').length;for(let k=0;k<nt;k+=3)add(c+TY0+k*TYSTEP,'tick',.28,1350+((k*97)%620));
- return q;})();
+window.CUES=(()=>{const q=[];CUTS.slice(1,-1).forEach(c=>q.push([+(c-.25).toFixed(3),'flip',.9,null]));return q;})();
 </script></body></html>

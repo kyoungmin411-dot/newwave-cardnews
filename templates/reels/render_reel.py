@@ -6,7 +6,7 @@
 장면 HTML 규약 (example_voucher.html 참고)
   window.render(t)  : t초 시점의 화면을 그린다 (CSS 애니메이션 쓰지 말고 t 로만 계산)
   window.DURATION   : 전체 길이(초)
-  window.CUES       : 효과음 [[초, 종류, 음량, 옵션], ...]  종류: whoosh(길이) pop(Hz) tick(Hz) thud riser(길이)  (ding 은 써도 소리가 나지 않는다)
+  window.CUES       : 효과음 [[초, 종류, 음량, 옵션], ...]  종류: flip(페이지 넘기기) whoosh(길이) pop(Hz) tick(Hz) thud riser(길이)  (ding 은 써도 소리가 나지 않는다)
   이미지 경로       : assets/... (저장소 assets 폴더가 연결된다)
 t=0 프레임이 그대로 썸네일이 되므로 첫 장면은 처음부터 글자가 다 보여야 한다.
 """
@@ -44,6 +44,14 @@ def ding(f=1318):
     return sum(a * np.sin(2 * np.pi * f * m * x) * np.exp(-x * k) for m, a, k in [(1, 1, 5), (2.01, .4, 8), (3.02, .2, 12)]) / 1.6 * np.minimum(1, x * 400)
 
 
+def flip(_=None):
+    """페이지 넘기는 소리: 종이가 스치는 잡음 두 번(넘기는 소리 + 살짝 내려앉는 소리)"""
+    x = tt(.42); n = rng.standard_normal(len(x))
+    hp = n - np.convolve(n, np.ones(20) / 20, mode="same")
+    env = (1 - np.exp(-x * 400)) * np.exp(-x * 13) + .45 * np.where(x > .12, (1 - np.exp(-(x - .12) * 500)) * np.exp(-(x - .12) * 30), 0)
+    return hp * env * .55
+
+
 def thud(_=None):
     x = tt(.4)
     return np.sin(2 * np.pi * np.cumsum(55 + 110 * np.exp(-x * 25)) / SR) * np.exp(-x * 11) + rng.standard_normal(len(x)) * np.exp(-x * 60) * .35
@@ -53,7 +61,7 @@ def riser(d=1.5):
     x = tt(d); return np.sin(2 * np.pi * np.cumsum(220 + 660 * (x / d) ** 2) / SR) * (x / d) * np.minimum(1, (d - x) * 30)
 
 
-SOUNDS = dict(whoosh=whoosh, pop=pop, tick=tick, ding=ding, thud=thud, riser=riser)
+SOUNDS = dict(flip=flip, whoosh=whoosh, pop=pop, tick=tick, ding=ding, thud=thud, riser=riser)
 
 
 def write_audio(cues, dur, path):
