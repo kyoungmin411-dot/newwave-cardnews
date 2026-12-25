@@ -384,7 +384,8 @@
    "source_url": "https://elaw.klri.re.kr/kor_service/lawViewMultiContent.do?hseq=64613",
    "caption": "drafts/2026-12-25/reels/caption.txt",
    "category": "practical",
-   "target": "hq"
+   "target": "hq",
+   "note": "사진형 카드뉴스 컨셉 릴스(Pexels 사진 5장, 사진 원본 미커밋). 경민 요청으로 숫자 카운트 제거 후 재제작"
   }
  ],
  "cycle": {

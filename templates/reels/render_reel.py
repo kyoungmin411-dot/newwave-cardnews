@@ -79,6 +79,9 @@ def main(scene, outdir, name):
     tmp = tempfile.mkdtemp(prefix="reel_")
     shutil.copy(scene, tmp + "/scene.html")
     os.symlink(ROOT + "/assets", tmp + "/assets")
+    ph = os.path.join(os.path.dirname(os.path.abspath(scene)), "..", "photos")  # 사진형 릴스: drafts/날짜/photos (커밋하지 않음)
+    if os.path.isdir(ph):
+        os.symlink(os.path.abspath(ph), tmp + "/photos")
     silent, wav = tmp + "/silent.mp4", tmp + "/sfx.wav"
     mp4 = os.path.join(outdir, name + ".mp4")
     with sync_playwright() as p:

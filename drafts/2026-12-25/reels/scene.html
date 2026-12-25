@@ -1,20 +1,22 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
-body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:'Noto Sans CJK KR','Noto Sans KR',sans-serif;color:#fff;background:#1a1f2b}
+body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:'Noto Sans CJK KR','Noto Sans KR',sans-serif;color:#1a1f2b;background:#ffc93c}
 #stage{position:relative;width:1080px;height:1920px;overflow:hidden}
 .a{position:absolute;white-space:nowrap;line-height:1.25}
+.n{white-space:normal;word-break:keep-all}
 .c{left:80px;width:860px;text-align:center}
 .scene{position:absolute;inset:0;display:none}
-.y{color:#ffc93c}.b{font-weight:900;letter-spacing:-2px}.m{font-weight:700}
+.y{color:#ffc93c}.nv{color:#243c83}.b{font-weight:900;letter-spacing:-2px}.m{font-weight:700}
 svg{overflow:visible}
 </style></head><body><div id="stage">
 <svg id="bg" width="1080" height="1920" style="position:absolute"></svg>
 <div id="s0" class="scene"></div><div id="s1" class="scene"></div><div id="s2" class="scene"></div>
 <div id="s3" class="scene"></div><div id="s4" class="scene"></div><div id="s5" class="scene"></div>
-<div id="brand" class="a m" style="left:80px;top:268px;font-size:20px;letter-spacing:3px"><span style="display:inline-block;width:12px;height:12px;background:#ffc93c;margin-right:10px"></span>NEWWAVE CONSULTING</div>
+<div id="brand" class="a m" style="right:40px;top:272px;padding:8px 18px;border-radius:8px;background:#243c83;color:#fff;font-size:18px;letter-spacing:3px">NEWWAVE CONSULTING</div>
 <div id="wipe" style="position:absolute;top:-100px;width:1500px;height:2120px;background:#ffc93c;transform:skewX(-12deg)"></div>
 </div><script>
+const VIG="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGwAAAA4CAYAAAAYeR0sAAAFG0lEQVR42u2c7ZLbIAxFBSbtzL7/9F3bNdA/cYoVfYKdJraZ8UCy2d2EkwtClhS+vr5+ga3NAJCJHo8zABRiXIhxAYBKPK5ozF1A9FILRC9dEY1j81z7eCLGEzGeACAR47YXm/aCeofRQpJAZQYcBaow4KoCDojHXmAYFiigAgMqMuAoUJMCLqFx8ABrQc0ENAusPYDBjgqDFwPjFIavIAHjQG0BTIJWFWje5bAyqvIui9EBTVoWR4CtwCW0R80A8O2ANSugrOrqhTUKrBeaVWUSuHSfP6rH120Zp/vkfCuwehS2x/6lwaqO/UuDtveyyMHi5vMGADkBwO9OYBaFadBqh8JeBUyDFYywJIXl+7jtRQFgYBy0LEAbVdgW6rIYHNoetpXKrArLCFxCWwmeyxUwi7r2PH+NqmsvYF6VLSA857GMlsLEfLEzAJQEAH+cy+Ee6rIcmD2wJKOjBxp1gKZUlhG4tp+Iz98+nyyGWbqD+jZaiL37196WYY/C9rQYswANq6ydj6TMVe1RmLaHWYBVpysKFGVtAQwcS6OmtHj/PLinroTmJElfXKywUWCjhoYF2AgsCZoFWGkAFQOwCfXDc5GMJn3v+cvyJrd07lpbVfY7DzhpacTQ6uD1OLBxZr3XnLeeuzzGxSsb/nJoe1tt+sKY+LUDFufghmRU1lbqshoX79IqAY8DFpjPE1Hfs+yHFlgmIGUB1jxoaHwCKAkeBy46lnbrZ8d3Ex5LYt7R2NCWwU9rHLhWCXvtxSEZDsFbHJKx6Q4fCovb71pgi9p6LVfxAJ+MMLIAo2cpPEprPws2+S2A2iuj57MGTIJRGMdk6TDfj9gwOA5aUNxloZnnQPFIApDiuPl4ZlgeaNKyV5CyClJZXJy/xXifSroFYj0Ew4mgUVZhQXAqghuQG+vJpRUFvx5l4WkAzwhJsyYrAa0abzM9MUnKhHsUVC9wbHyJ9cIO46fXROIXyhY+r6t1AeMgFg4YKDcKJVeK5NY5KyTLGU7ziKz+ZhS+Cda7ul6QZ1werXOkiiQalXK1/7cHrn4WhYMcGH52te2byCIKrhLLyVz7vWvyfXOk+RNXMQpUZscImHBicMG4amkieWISiSCTaMib0q6r8SuX91ox0QBFIlroArgfIHW+I6OsaIx21WBeypKhRON8Px5z0T5WQB4FXurS51BNuEhMlE8bQDIRASWWwzV1i6GeBJY1l8ySGNjG5sfUAJHCtGITrqWdzs8IrQfWRAEhoK2ex8Ao5+PUGfGDodUDgmtNcK7iAJeGJAFk05QswEYjfgIRfHMEn6MnUcKbrD5JwNIGnnXt1rcWl1cPaP15gFmT01cKAylE2BHxA0o8evnQe2mhE5a3bkdCNTxWAJcMdUsynCV/qjABJFws+rvF1ksupp58sWkQ2JPKElNcJTiS3AIRS8eFaRVDLPorsle2Lm0UN1SXtCTesMK28Hvlpj9aftgeCeqe4iqPJTFs9CazEVpFoVxHzMC0LoceYLcEAD+MsGb05ubBVNEj5zh71aXuXUs1HEph1D+fmTEXk48Tss9SRWCkSJhLYZZvDAVqZupUYGhnqtMxWjdRBfbT4sOCf/WRpiZPbHKkIU1XJZxuc35VHOyn4iWeGiW10K5aU+O1pjwKu3HAJkN9pIzAXdXcxg/LZmDxDm35I9/O+n5XvcT+eolWaKslEZp853YJpC5Pfb+rIunOFUmXN39rgFw1f9+85q8E7qqq/QZVtf8Cl8sxte7tLY4AAAAASUVORK5CYII=";
 const CUTS=[0,4,11,18,25,32,39];
-const BG=['#ffc93c','#1a1f2b','#243c83','#1a1f2b','#243c83','#1a1f2b'];
+const BG=['#ffc93c','#f3f5fb','#f3f5fb','#f3f5fb','#f3f5fb','#1a1f2b'];
 const cl=x=>Math.max(0,Math.min(1,x)),P=(t,a,d)=>cl((t-a)/d);
 const out=x=>1-Math.pow(1-x,3),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const back=x=>{const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
@@ -39,109 +41,90 @@ const card=(id,top,txt,sz=40,h=118,ck=true)=>el('a m',id,`left:90px;top:${top}px
 const drawck=(id,t,a)=>{const e=$('ck_'+id);if(e)e.style.strokeDashoffset=52-52*P(t,a,.3);};
 
 
-/* ---------- scene 0: 훅 */
-let h=el('a b','h0','left:230px;top:330px;width:620px;height:110px;border-radius:55px;background:#1a1f2b;color:#fff;text-align:center;font-size:58px;line-height:104px;letter-spacing:0','가맹본부 <span class="y">필독</span>')
-+el('a b c','h1','top:470px;font-size:250px;color:#1a1f2b;letter-spacing:-10px','7가지')
-+el('a b c','h2','top:800px;font-size:92px;color:#1a1f2b;letter-spacing:-4px','법이 정한 본부 의무')
-+el('a b','h3','left:110px;top:990px;width:860px;height:260px;border-radius:34px;background:#e5391f;color:#fff;text-align:center;box-shadow:0 22px 0 #1a1f2b','<div style="font-size:92px;line-height:130px;padding-top:10px">우리 본부는?</div><div style="font-size:40px;line-height:60px;letter-spacing:0">몇 개나 지키고 있는지 점검</div>')
-+el('a m c','h4','top:1320px;font-size:38px;color:#1a1f2b','가맹본부 준수사항 · 가맹사업법 제5조');
+const hl=(s,c='nv')=>s.replace(/\{\{(.+?)\}\}/g,`<span class="${c}">$1</span>`);
+const SRC='출처 가맹사업법 제5조';
+const pill=(txt,sz,left,top,extra='')=>`<div class="a m" style="left:${left}px;top:${top}px;padding:4px 12px;border-radius:8px;background:rgba(26,31,43,.92);color:#fff;font-size:${sz}px;${extra}">${txt}</div>`;
+function photo(id,f,pos,src=true){
+ return `<div id="ph${id}" class="a" style="left:0;top:0;width:1080px;height:560px;overflow:hidden"><img id="im${id}" src="photos/${f}" style="position:absolute;left:0;top:0;width:1080px;height:560px;object-fit:cover;object-position:${pos}"><div style="position:absolute;left:0;top:0;width:1080px;height:560px;background:url(${VIG}) 0 0/100% 100%"></div>`
+ +pill('참고 이미지',15,40,512)+(src?pill(SRC,20,1040-232,506,'right:auto'):'')+'</div>';
+}
+/* ---------- scene 0: 훅 (t=0 프레임이 썸네일, 노란 배경) */
+let h=photo('0','hook.jpg','50% 50%',false)
++el('a b','h0','left:300px;top:610px;width:480px;height:96px;border-radius:48px;background:#1a1f2b;color:#fff;text-align:center;font-size:54px;line-height:92px;letter-spacing:0','가맹본부 <span class="y">필독</span>')
++el('a b c','h1','top:735px;font-size:130px;color:#1a1f2b;letter-spacing:-5px','법이 정한')
++el('a b c','h2','top:895px;font-size:122px;color:#1a1f2b;letter-spacing:-5px','본부 의무 <span style="color:#243c83">7가지</span>')
++el('a b','h3','left:140px;top:1090px;width:800px;height:210px;border-radius:30px;background:#e5391f;color:#fff;text-align:center;box-shadow:0 18px 0 #1a1f2b','<div style="font-size:88px;line-height:200px">점검해 봤어?</div>')
++el('a m c','h4','top:1370px;font-size:38px;color:#1a1f2b','가맹사업법 제5조 · 가맹본부 준수사항');
 $('s0').innerHTML=h;
 
-/* ---------- scene 1: 1~3번 */
-h=el('a b c','e0','top:330px;font-size:96px','먼저 <span class="y">준비·품질</span>')
-+el('a b c','num','top:470px;font-size:190px;color:#ffc93c;font-variant-numeric:tabular-nums;letter-spacing:-6px')
-+card('k0',720,'1 · 사업구상',44,130)
-+card('k1',870,'2 · 품질관리·판매기법 개발 노력',40,130)
-+card('k2',1020,'3 · 합리적 가격으로 설비·상품 공급',38,130)
-+el('a c','e3','top:1210px;font-size:30px;color:#b8bfd0','※ 법 조문에 적힌 순서대로 정리했어요');
-$('s1').innerHTML=h;
+/* ---------- scene 1~4: 사진형 카드 (사진 위, 번호 원 → 질문 → 답 → 띠 → 표 3줄 → 꿀팁) */
+const SC=[
+ {f:'p1.jpg',pos:'50% 45%',no:'01',sub:'준비·품질',q:'본부가 먼저 갖출 건?',a:'사업구상, 품질관리와 판매기법 개발 노력, 합리적인 가격으로 설비·상품을 공급하는 것이에요.',band:'준비 → 품질 → {{공급}}',rows:[['1번','사업구상'],['2번','품질·판매기법 개발 노력'],['3번','합리적 가격의 설비·상품']],tip:'조문 순서대로 정리했어요'},
+ {f:'p2.jpg',pos:'50% 50%',no:'02',sub:'교육·지원',q:'점주 교육과 지원은?',a:'점주와 직원을 교육·훈련하고, 경영·영업활동을 지속적으로 조언하고 지원해요.',band:'교육 + {{지속적인 지원}}',rows:[['4번','점주·직원 교육·훈련'],['5번','경영·영업 조언과 지원'],['확인','계약서 교육·경영지도 항목']],tip:'교육·지원 내용은 계약서에서 확인해요'},
+ {f:'p3.jpg',pos:'50% 50%',no:'03',sub:'영업지역',q:'영업지역은 어떻게?',a:'계약 기간 중에는 영업지역 안에 직영점이나 유사 업종 가맹점을 만들 수 없어요.',band:'{{설치 금지}} · 계약 기간 중',rows:[['6번','영업지역 안 설치 금지'],['대상','직영점·유사 업종 가맹점'],['기간','가맹계약 기간 중']],tip:'영업지역 범위는 계약서에서 확인해요'},
+ {f:'p4.jpg',pos:'50% 50%',no:'04',sub:'분쟁 해결',q:'분쟁이 생기면?',a:'점주와 다툼이 생기면 대화와 협상으로 풀기 위해 노력해야 해요.',band:'먼저 {{대화와 협상}}',rows:[['7번','대화·협상으로 해결 노력'],['상대','가맹점사업자'],['근거','가맹사업법 제5조']],tip:'본부 준수사항 7가지 중 마지막이에요'}];
+SC.forEach((c,k)=>{const n=k+1;
+ let x=photo('p'+n,c.f,c.pos)
+ +el('a b','bd','left:56px;top:600px;width:76px;height:76px;border-radius:38px;background:#243c83;color:#fff;text-align:center;font-size:34px;line-height:76px;letter-spacing:0'.replace('id="bd"',''),c.no).replace('id="bd"',`id="bd${n}"`)
+ +el('a b nv',`sb${n}`,'left:150px;top:612px;font-size:40px',c.sub)
+ +el('a b',`q${n}`,'left:56px;top:700px;font-size:96px;letter-spacing:-4px',c.q)
+ +el('a m n',`an${n}`,'left:56px;top:835px;width:968px;font-size:44px;line-height:1.4',c.a)
+ +el('a b',`bn${n}`,'left:56px;top:1045px;width:968px;height:100px;border-radius:18px;background:#243c83;color:#fff;text-align:center;font-size:50px;line-height:100px;letter-spacing:-1px;transform-origin:0 50%',hl(c.band,'y'));
+ c.rows.forEach((r,j)=>{x+=el('a',`rw${n}_${j}`,`left:56px;top:${1170+j*64}px;width:968px;height:64px;border:2px solid #d9def0;box-sizing:border-box;background:#fff;overflow:hidden`,
+  `<div class="a b nv" style="left:0;top:0;width:260px;height:60px;background:#e8ecf8;font-size:40px;line-height:60px;padding-left:26px;box-sizing:border-box;letter-spacing:0">${r[0]}</div><div class="a b" style="left:286px;top:0;font-size:40px;line-height:60px;letter-spacing:-1px">${r[1]}</div>`);});
+ x+=el('a m',`tp${n}`,'left:56px;top:1388px;font-size:38px;color:#243c83',`<span class="b" style="background:#ffc93c;color:#1a1f2b;padding:2px 14px;border-radius:8px;margin-right:14px;font-size:32px">꿀팁</span>${c.tip}`);
+ $('s'+n).innerHTML=x;});
 
-/* ---------- scene 2: 4~5번 */
-h=el('a b c','g0','top:330px;font-size:96px','사람과 <span class="y">지원</span>')
-+el('a b c','num','top:470px;font-size:190px;color:#ffc93c;font-variant-numeric:tabular-nums;letter-spacing:-6px')
-+card('k0',720,'4 · 점주와 직원 교육·훈련',42,140)
-+card('k1',885,'5 · 경영·영업 조언과 지원',42,140)
-+el('a m c','g2','top:1080px;font-size:42px','조언과 지원은 <span class="y">지속적으로</span>')
-+el('a','track','left:110px;top:1190px;width:800px;height:36px;border-radius:18px;background:rgba(255,255,255,.16)','<div id="fill" style="height:36px;border-radius:18px;background:#ffc93c"></div>')
-+el('a','knob','left:80px;top:1180px;width:56px;height:56px;border-radius:28px;background:#fff;border:10px solid #ffc93c;box-sizing:border-box')
-+el('a c','g3','top:1290px;font-size:30px;color:#d5dcf2','※ 교육·지원의 구체 내용은 계약서·정보공개서에서 확인');
-$('s2').innerHTML=h;
-
-/* ---------- scene 3: 6번 */
-h=el('a b c','r0','top:330px;font-size:96px','영업지역은 <span class="y">지키기</span>')
-+el('a b c','num','top:470px;font-size:190px;color:#ffc93c;font-variant-numeric:tabular-nums;letter-spacing:-6px')
-+card('k0',720,'계약 기간 중',46,130)
-+card('k1',870,'내 영업지역 안에',46,130)
-+card('k2',1020,'직영점·유사업종 가맹점 금지',40,130)
-+el('a c','r3','top:1210px;font-size:30px;color:#b8bfd0','※ 영업지역 범위는 계약서에서 확인');
-$('s3').innerHTML=h;
-
-/* ---------- scene 4: 7번 + 7칸 체크 */
-h=el('a b c','w0','top:330px;font-size:96px','마지막은 <span class="y">대화</span>')
-+el('a b c','num','top:470px;font-size:190px;color:#ffc93c;font-variant-numeric:tabular-nums;letter-spacing:-6px');
-for(let k=0;k<7;k++){const row=k<4?0:1,col=row?k-4:k,x=row?(1080-3*200-2*20)/2+col*220:(1080-4*200-3*20)/2+col*220;
- h+=el('a b',`o${k}`,`left:${x}px;top:${row?930:710}px;width:200px;height:190px;border-radius:40px;background:#ffc93c;color:#243c83;text-align:center;font-size:110px;line-height:190px;letter-spacing:0`,k+1);}
-h+=card('k0',1170,'7 · 분쟁은 대화와 협상으로',42,130,false)
-+el('a c','w3','top:1330px;font-size:30px;color:#d5dcf2','※ 시행일·개정 여부는 게시 전 확인 필요');
-$('s4').innerHTML=h;
-
-/* ---------- scene 5: CTA */
-h=el('a b c','f0','top:340px;font-size:92px','본부 점검 <span class="y">순서</span>');
-['7가지 중 빈 곳 표시하기','교육·지원 내용 계약서 확인','점주 분쟁은 대화부터'].forEach((x,i)=>{h+=el('a m',`c${i}`,`left:90px;top:${500+i*140}px;width:840px;height:118px;border-radius:24px;background:rgba(255,255,255,.12);font-size:40px`,`<div class="a b y" style="left:34px;top:24px;font-size:56px">${i+1}</div><div class="a" style="left:116px;top:34px">${x}</div>`)});
-h+=el('a','tutor','left:520px;top:925px;width:440px','<img src="assets/tutor/pose6.png" style="width:440px;display:block;-webkit-mask-image:linear-gradient(#000 72%,transparent)">')
-+el('a m','cta','left:80px;top:1000px;width:440px;height:270px;border-radius:28px;background:#ffc93c;color:#1a1f2b','<div id="ty" class="a" style="left:34px;top:30px;font-size:36px;line-height:1.5;font-weight:900"></div>')
-+el('a','src','left:80px;top:1310px;width:440px;font-size:20px;line-height:1.6;color:#d5dcf2','출처: 국가법령정보 가맹사업법 제5조<br>(확인 2026.12.25)<br>※ 순서는 뉴웨이브 제안');
+/* ---------- scene 5: 마지막 장 (사진 없이 단색 판, 튜터는 오른쪽 아래) */
+h=el('a b c','f0','top:330px;font-size:96px;color:#fff','본부 <span class="y">체크포인트</span>');
+['7가지 중 빈 곳 표시하기','교육·지원 내용 계약서 확인','점주 분쟁은 대화부터'].forEach((x,i)=>{h+=el('a m',`c${i}`,`left:90px;top:${500+i*140}px;width:840px;height:118px;border-radius:24px;background:rgba(255,255,255,.12);font-size:40px;color:#fff`,`<div class="a b y" style="left:34px;top:24px;font-size:56px">${i+1}</div><div class="a" style="left:116px;top:34px">${x}</div>`)});
+h+=el('a','tutor','left:540px;top:945px;width:440px','<img src="assets/tutor/pose12.png" style="width:440px;display:block;-webkit-mask-image:linear-gradient(#000 72%,transparent)">')
++el('a m','cta','left:80px;top:970px;width:440px;height:240px;border-radius:28px;background:#ffc93c;color:#1a1f2b','<div id="ty" class="a" style="left:34px;top:26px;font-size:36px;line-height:1.5;font-weight:900"></div>')
++el('a n','nt','left:80px;top:1240px;width:440px;font-size:30px;line-height:1.5;color:#d5dcf2','※ 체크포인트는 법 조문이 아닌 뉴웨이브컨설팅 제안이에요')
++el('a','src','left:80px;top:1400px;font-size:20px;line-height:1.5;color:#d5dcf2','출처 국가법령정보 가맹사업법 제5조 (확인 2026.12.25)');
 $('s5').innerHTML=h;
 const TY=['창업·가맹계약 상담은','뉴웨이브컨설팅','www.newwav.co.kr'],TYSTEP=.04,TY0=2.6;
 
-const fr=(id,t,a,n,suf,mx)=>{const p=io(P(t,a,1.0));$(id).textContent=Math.round(n*p)+suf;const w=Math.sin(P(t,a+1.1,.4)*Math.PI);tf(id,{o:cl(P(t,a-.1,.2)*4),sx:1+.14*w,sy:1-.09*w});};
+function reveal(id,t,a,d=.5){const q=P(t,a,d);if(q<=0){tf(id,{o:0,sx:.001});return;}tf(id,{o:cl(q*4),sx:Math.max(.001,out(q)+.03*Math.sin(Math.PI*q))});}
 window.render=function(t){
  let i=0;while(i<5&&t>=CUTS[i+1])i++;
  const l=t-CUTS[i],dur=CUTS[i+1]-CUTS[i];
  for(let k=0;k<6;k++)$('s'+k).style.display=k===i?'block':'none';
  document.body.style.background=BG[i];
- const col=i?'255,255,255':'26,31,43';let g='';
+ const col=i===5?'255,255,255':(i?'36,60,131':'26,31,43');let g='';
  for(let k=0;k<5;k++){const x=((k*311+t*-9)%1500+1500)%1500-200,y=(k*463)%1900,r=110+k%3*45;g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="rgba(${col},.07)" stroke-width="6"/>`;}
  for(let k=0;k<8;k++){const x=(k*233)%1080,y=((k*397-t*26)%2100+2100)%2100-90,s=40+(k%4)*18;g+=`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${k%2?s/2:6}" fill="none" stroke="rgba(${col},.11)" stroke-width="4" transform="rotate(${t*14+k*40} ${x+s/2} ${y+s/2})"/>`;}
  for(let k=0;k<9;k++){const x=(k*149+60)%1080,y=((k*331-t*78)%2100+2100)%2100-90,s=10+(k%3)*6;g+=`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="3" fill="rgba(${col},.17)"/>`;}
  $('bg').innerHTML=g;
  let wx=-2000;for(let k=1;k<6;k++){const p=P(t,CUTS[k]-.28,.56);if(p>0&&p<1)wx=1400-io(p)*3200;}
  $('wipe').style.left=wx+'px';$('wipe').style.background=t<CUTS[1]+.4?'#243c83':'#ffc93c';
- $('brand').style.color=i?'#fff':'#1a1f2b';$('brand').firstElementChild.style.background=i?'#ffc93c':'#1a1f2b';
- $('s'+i).style.transform=i?`scale(${1+.05*io(l/dur)})`:'none';$('s'+i).style.transformOrigin='540px 900px';
+ const br=$('brand');if(i===5){br.style.right='auto';br.style.left='80px';br.style.top='1345px';}else{br.style.left='auto';br.style.right='40px';br.style.top='272px';}
+ /* 사진 켄 번스(천천히 확대+살짝 이동), 글자는 고정 */
+ const pid=i===0?'0':'p'+i;
+ if(i<5){const im=$('im'+pid),z=1.02+.07*io(l/dur);im.style.transform=`scale(${z}) translate(${(-10+20*l/dur)*(i%2?1:-1)}px,${-6*l/dur}px)`;}
  if(i===0){const beat=k=>Math.sin(P(l,k,.35)*Math.PI);
   tf('h0',{r:Math.sin(l*18)*3*(beat(.5)+beat(2.4))});
-  const b1=beat(.35)+beat(1.35)+beat(2.35)+beat(3.35);tf('h1',{sx:1+.07*b1,sy:1-.04*b1});
+  const b1=beat(.35)+beat(1.35)+beat(2.35)+beat(3.35);tf('h1',{sx:1+.05*b1,sy:1-.03*b1});tf('h2',{sx:1+.04*(beat(.6)+beat(1.6)+beat(2.6)),sy:1-.03*(beat(.6)+beat(1.6)+beat(2.6))});
   const b3=beat(.85)+beat(1.85)+beat(2.85);tf('h3',{sx:1+.05*b3,sy:1-.03*b3,r:-3});}
- if(i===1){rise('e0',l,.15);fr('num',l,.6,3,'/7');
-  stag('k0',l,1.6);stag('k1',l,2.1);stag('k2',l,2.6);drawck('k0',l,1.95);drawck('k1',l,2.45);drawck('k2',l,2.95);rise('e3',l,4.4);}
- if(i===2){rise('g0',l,.15);fr('num',l,.6,5,'/7');
-  stag('k0',l,1.6);stag('k1',l,2.1);drawck('k0',l,1.95);drawck('k1',l,2.45);
-  rise('g2',l,3.2);const p=1-Math.pow(1-P(l,3.6,2.4),5);$('fill').style.width=p*800+'px';tf('knob',{x:p*800});rise('g3',l,5.6);}
- if(i===3){rise('r0',l,.15);fr('num',l,.6,6,'/7');
-  stag('k0',l,1.6);stag('k1',l,2.1);stag('k2',l,2.6);drawck('k0',l,1.95);drawck('k1',l,2.45);drawck('k2',l,2.95);rise('r3',l,4.4);}
- if(i===4){rise('w0',l,.15);
-  for(let k=0;k<7;k++)stag('o'+k,l,.6+k*.32,0,70);
-  const n=Math.min(7,Math.max(0,Math.floor((l-.9)/.32)+1));$('num').textContent=n+'/7';tf('num',{o:cl(P(l,.5,.2)*4),sx:1+.1*(n==7?Math.sin(P(l,2.9,.4)*Math.PI):0)});
-  stag('k0',l,3.4,-140,50);rise('w3',l,5.0);}
+ if(i>=1&&i<=4){const n=i;
+  stag('bd'+n,l,.15,-60,30);rise('sb'+n,l,.3,.45);rise('q'+n,l,.55);rise('an'+n,l,1.3);
+  reveal('bn'+n,l,2.5);
+  [0,1,2].forEach(j=>stag(`rw${n}_${j}`,l,3.3+j*.45,-120,40));
+  rise('tp'+n,l,5.1);}
  if(i===5){rise('f0',l,.15);[0,1,2].forEach(k=>stag('c'+k,l,.5+k*.45,-140,50));
   const p=P(l,1.7,.8),e=out(p);tf('tutor',{o:cl(p*2),x:(1-e)*520,y:(1-e)*-120+Math.sin(Math.PI*p)*-60+Math.sin(t*3)*6,r:(1-e)*6});
   const q=P(l,2.2,.4),s=Math.max(0,back(q));tf('cta',{o:cl(q*3),sx:s,sy:s});
   const n=Math.max(0,Math.floor((l-TY0)/TYSTEP)+1);let rem=n,out_='';TY.forEach((ln,k)=>{const part=ln.slice(0,Math.max(0,rem));rem-=ln.length;out_+=(k?'<br>':'')+(k==2?'<span style="font-size:32px">'+part+'</span>':part);});
   const total=TY.join('').length;$('ty').innerHTML=out_+(n<total&&n>0?'<span style="opacity:.6">|</span>':'');
-  rise('src',l,4.0);}
+  rise('nt',l,3.6);rise('src',l,4.2);}
 }
 window.DURATION=CUTS[CUTS.length-1];
 window.CUES=(()=>{const q=[],add=(t,k,g=1,o)=>q.push([+t.toFixed(3),k,g,o??null]);
  CUTS.slice(1,-1).forEach(c=>add(c-.3,'whoosh',.5,.55));
  add(0,'thud',.9);[.35,1.35,2.35,3.35].forEach((t,k)=>add(t,'pop',.4,250+k*30));[.85,1.85,2.85].forEach((t,k)=>add(t,'tick',.4,900+k*140));
  const st=(c,a,n,gap,f0=330)=>{for(let k=0;k<n;k++){add(c+a+k*gap,'whoosh',.25,.22);add(c+a+.18+k*gap,'pop',.42,f0+k*55);}};
- const cnt=(c,n)=>{for(let k=0;k<n;k++)add(c+.6+k*(1/n),'tick',.2,1400+k*120);};
- let c=CUTS[1];add(c+.15,'pop',.42,440);cnt(c,6);add(c+1.75,'thud',.5);st(c,1.6,3,.5);add(c+2.0,'tick',.4,1500);add(c+2.5,'tick',.4,1700);add(c+3.0,'tick',.4,1900);
- c=CUTS[2];add(c+.15,'pop',.42,460);cnt(c,8);add(c+1.75,'thud',.5);st(c,1.6,2,.5,300);add(c+3.6,'riser',.16,1.4);for(let k=0;k<14;k++)add(c+3.6+k*.17,'tick',.18,1300+k*90);add(c+6.0,'thud',.6);
- c=CUTS[3];add(c+.15,'pop',.42,420);cnt(c,8);add(c+1.75,'thud',.6);st(c,1.6,3,.5,360);
- c=CUTS[4];add(c+.15,'pop',.42,440);for(let k=0;k<7;k++){add(c+.6+k*.32,'whoosh',.2,.2);add(c+.78+k*.32,'pop',.4,360+k*40);}add(c+2.9,'thud',.8);add(c+3.4,'whoosh',.25,.22);add(c+3.58,'pop',.42,340);
- c=CUTS[5];add(c+.15,'pop',.42,440);st(c,.5,3,.45,340);add(c+1.7,'whoosh',.35,.45);add(c+2.2,'pop',.5,520);
+ for(let n=1;n<=4;n++){const c=CUTS[n];add(c+.18,'pop',.42,420+n*20);add(c+.6,'whoosh',.22,.25);add(c+2.55,'thud',.6);add(c+2.6,'whoosh',.25,.3);st(c,3.3,3,.45,320+n*10);add(c+5.15,'tick',.3,1500+n*100);}
+ let c=CUTS[5];add(c+.15,'pop',.42,440);st(c,.5,3,.45,340);add(c+1.7,'whoosh',.35,.45);add(c+2.2,'pop',.5,520);
  const nt=TY.join('').length;for(let k=0;k<nt;k+=3)add(c+TY0+k*TYSTEP,'tick',.28,1350+((k*97)%620));
  return q;})();
 </script></body></html>
