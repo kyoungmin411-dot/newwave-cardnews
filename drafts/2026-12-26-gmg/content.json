@@ -1,0 +1,30 @@
+{
+ "date": "2026-12-26",
+ "code": "1226",
+ "source": "로톡 법률가이드 2026.01.30",
+ "audience": "owner",
+ "cards": [
+  {"layout": "cover", "pose": 1, "audience": "owner", "kicker": "예비창업자 필독",
+   "title": "가맹금,\n어떤 돈까지\n{{포함될까?}}", "title_size": 104,
+   "bubble": "계약서에 적힌 돈,\n같이 살펴봐요!", "sub": "가맹사업법\n{{가맹금}}의 뜻"},
+  {"layout": "points", "label": "DEFINITION",
+   "title": "가맹금은\n{{이런 돈}}", "title_size": 92,
+   "items": [["1", "본부에 내는 돈이에요"], ["2", "영업표지 사용·지원·교육의 대가"], ["3", "이름·지급 방식은 달라도 같아요"]]},
+  {"layout": "points", "label": "DIFFERENCE",
+   "title": "차액가맹금은\n{{무엇일까?}}", "title_size": 92,
+   "items": [["1", "본부가 공급하는 물품 대금 중"], ["2", "적정 도매가격을 넘는 부분"], ["3", "이 차액도 가맹금에 포함돼요"]]},
+  {"layout": "points", "label": "FAIR PRICE",
+   "title": "{{적정 도매가격}}은?", "title_size": 92,
+   "items": [["1", "도매가격이 없으면 정상 거래가"], ["2", "본부가 다른 곳에서 사 왔다면"], ["3", "그 구입가격이 기준이에요"]]},
+  {"layout": "points", "label": "DISCLOSURE",
+   "title": "정보공개서\n{{여기를 봐요}}", "title_size": 92,
+   "items": [["1", "가맹점당 평균 차액가맹금 금액"], ["2", "가맹점당 매출 대비 비율"], ["3", "직전 사업연도 기준이에요"]]},
+  {"layout": "points", "label": "CONTRACT",
+   "title": "계약서에는\n{{이게 적혀요}}", "title_size": 92,
+   "items": [["1", "가맹금 등 지급에 관한 사항"], ["2", "가맹금 반환 조건에 관한 사항"], ["3", "예치가맹금 관련 사항"]]},
+  {"layout": "checklist", "pose": 6, "audience": "owner", "label": "NEWWAVE CHECK POINT",
+   "title": "계약 전\n{{이 순서로}}", "title_size": 96,
+   "items": ["내야 하는 돈 항목을 모두 적어 보기", "정보공개서 차액가맹금 항목 보기", "항목별 해당 여부는 전문가와 확인"],
+   "footnote": "※ 체크포인트는 법령 내용이 아닌\n뉴웨이브컨설팅 제안입니다."}
+ ]
+}
