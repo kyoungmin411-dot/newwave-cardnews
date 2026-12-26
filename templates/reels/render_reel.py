@@ -6,7 +6,7 @@
 장면 HTML 규약 (example_voucher.html 참고)
   window.render(t)  : t초 시점의 화면을 그린다 (CSS 애니메이션 쓰지 말고 t 로만 계산)
   window.DURATION   : 전체 길이(초)
-  window.CUES       : 효과음 [[초, 종류, 음량, 옵션], ...]  종류: flip(페이지 넘기기) whoosh(길이) pop(Hz) tick(Hz) thud riser(길이)  (ding 은 써도 소리가 나지 않는다)
+  window.CUES       : 효과음 [[초, 종류, 음량, 옵션], ...]  종류: swipe(카드 긁기) receipt(영수증 출력) door(미닫이문) knock(망치 톡톡) flip(페이지 넘기기) whoosh(길이) pop(Hz) tick(Hz) thud riser(길이)  (ding 은 써도 소리가 나지 않는다)
   이미지 경로       : assets/... (저장소 assets 폴더가 연결된다)
 t=0 프레임이 그대로 썸네일이 되므로 첫 장면은 처음부터 글자가 다 보여야 한다.
 """
@@ -61,7 +61,37 @@ def riser(d=1.5):
     x = tt(d); return np.sin(2 * np.pi * np.cumsum(220 + 660 * (x / d) ** 2) / SR) * (x / d) * np.minimum(1, (d - x) * 30)
 
 
-SOUNDS = dict(flip=flip, whoosh=whoosh, pop=pop, tick=tick, ding=ding, thud=thud, riser=riser)
+def swipe(d=.3):
+    """카드 긁는 소리: 짧고 밝게 스치는 잡음"""
+    x = tt(d); n = rng.standard_normal(len(x)); hp = n - np.convolve(n, np.ones(7) / 7, mode="same")
+    return hp * np.sin(np.pi * x / d) ** 1.5 * (.6 + .4 * x / d) * .5
+
+
+def receipt(d=1.2):
+    """영수증 출력 소리: 작게 드르륵 끊어지는 잡음"""
+    x = tt(d); n = rng.standard_normal(len(x)); lp = np.convolve(n, np.ones(9) / 9, mode="same")
+    return lp * (np.sin(2 * np.pi * 21 * x) > -.1) * np.minimum(1, x * 40) * np.minimum(1, (d - x) * 25) * .8
+
+
+def door(d=.5):
+    """미닫이문 소리: 낮게 구르는 잡음 + 끝에 살짝 닫히는 소리"""
+    x = tt(d); n = rng.standard_normal(len(x)); lp = np.convolve(n, np.ones(60) / 60, mode="same") * 5
+    y = lp * np.sin(np.pi * x / d) * .5
+    k = x > d - .09
+    y[k] += np.sin(2 * np.pi * 130 * (x[k] - d + .09)) * np.exp(-(x[k] - d + .09) * 45) * .6
+    return y
+
+
+def knock(f=230):
+    """나무에 망치질하는 소리: 톡톡 두 번"""
+    x = tt(.5); y = np.zeros_like(x)
+    for a, g in ((0, 1), (.19, .8)):
+        u = np.maximum(0, x - a)
+        y += (x >= a) * g * (np.sin(2 * np.pi * f * u) * np.exp(-u * 38) + .4 * np.sin(2 * np.pi * f * 2.7 * u) * np.exp(-u * 70))
+    return y
+
+
+SOUNDS = dict(swipe=swipe, receipt=receipt, door=door, knock=knock, flip=flip, whoosh=whoosh, pop=pop, tick=tick, ding=ding, thud=thud, riser=riser)
 
 
 def write_audio(cues, dur, path):

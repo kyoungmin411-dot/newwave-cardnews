@@ -1,0 +1,125 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"></head><body><div id="stage"></div><script>
+/* ===== 공통 모션 키트 (2026-12-21 역동 모션) ===== */
+const cl=x=>Math.max(0,Math.min(1,x)),P=(t,a,d)=>cl((t-a)/d);
+const out=x=>1-Math.pow(1-x,3),out4=x=>1-Math.pow(1-x,4),inn=x=>x*x*x,io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+const comma=n=>Math.round(n).toLocaleString('en-US');
+const el=(cls,id,style,html='')=>`<div class="${cls}" id="${id}" style="${style}">${html}</div>`;
+function set(id,v={}){const e=$(id);if(!e)return;const op=v.o===undefined?1:v.o,x=v.x||0,y=v.y||0,r=v.r||0,b=v.b||0;
+ const sx=v.s!==undefined?v.s:(v.sx===undefined?1:v.sx),sy=v.s!==undefined?v.s:(v.sy===undefined?1:v.sy);
+ e.style.opacity=op;e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
+ e.style.filter=b>.4?`blur(${b.toFixed(1)}px)`:'none';}
+/* 스태거 한 개: 호(arc) 경로 + 이즈 아웃 + 블러 풀림 + 불투명도 */
+function enter(id,t,a,v={}){const dx=v.dx===undefined?0:v.dx,dy=v.dy===undefined?70:v.dy,arc=v.arc===undefined?50:v.arc,d=v.d||.6;
+ const p=P(t,a,d),e=out(p),len=Math.hypot(dx,dy)||1,bu=Math.sin(Math.PI*e)*arc;
+ set(id,{o:cl(p*2.2),x:(1-e)*dx+(-dy/len)*bu,y:(1-e)*dy+(dx/len)*bu,r:(v.r||0)*(1-e),b:(1-e)*(v.blur===undefined?9:v.blur),s:v.pop?(.8+.2*e):1});}
+function stag(ids,t,a,gap,v={}){ids.forEach((id,i)=>enter(id,t,a+i*gap,v));}
+/* 예비동작→튀기→스프링 안착 (+찌그러짐/늘어남). times 안의 가장 최근 시각 기준 */
+function punch(id,t,times,amp=.28,base={}){let a=null;for(const x of [].concat(times))if(t>=x)a=x;
+ let s=1,sx=1,sy=1;if(a!==null){const u=t-a;
+  if(u<.12){const k=u/.12;s=1-.1*k;sx=1+.05*k;sy=1-.05*k;}
+  else if(u<.26){const k=out((u-.12)/.14);s=.9+(1+amp-.9)*k;sx=.93;sy=1.07;}
+  else{const w=u-.26;s=1+amp*Math.exp(-6*w)*Math.cos(12*w);const q=Math.exp(-9*w);sx=1+.07*q;sy=1-.07*q;}}
+ set(id,Object.assign({},base,{sx:s*sx,sy:s*sy}));}
+function typed(id,txt,t,a,cps=25){const n=Math.max(0,Math.min(txt.length,Math.floor((t-a)*cps)+(t>=a?1:0)));
+ $(id).innerHTML=txt.slice(0,n).replace(/ /g,'&nbsp;')+(t>=a&&(n<txt.length||Math.floor(t*3)%2===0)?'<span style="color:#ffc93c">|</span>':'');return n;}
+function typein(id,l,a,cps=24){const e=$(id);if(!e._c){e._c=[];const w=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{const q=document.createElement('span');q.textContent=ch;e._c.push(q);f.appendChild(q);});c.replaceWith(f);}else w(c);});w(e);}
+ const n=Math.floor((l-a)*cps)+(l>=a?1:0);e.style.opacity=1;e._c.forEach((q,i)=>{q.style.opacity=i<n?1:0;q.style.boxShadow=(i===n-1&&n<e._c.length)?'5px 0 0 #ffc93c':'none';});}
+function bgdraw(k,l,col){let g='';/* 벽돌·타일 3겹 패럴랙스 */
+ for(let j=0;j<4;j++){const x=(j*310+20)%1080,y=((j*560-l*9)%2400+2400)%2400-240;g+=`<path d="M${x} ${y}h260v90h-260zM${x+130} ${y+90}h260v90h-260z" fill="none" stroke="${col}" stroke-opacity=".08" stroke-width="5"/>`;}
+ for(let j=0;j<5;j++){const x=(j*283+70)%1080,y=((j*467-l*28)%2200+2200)%2200-100;g+=`<rect x="${x}" y="${y}" width="66" height="66" rx="8" fill="none" stroke="${col}" stroke-opacity=".13" stroke-width="4" transform="rotate(45 ${x+33} ${y+33})"/>`;}
+ for(let j=0;j<6;j++){const x=(j*211+50)%1080,y=((j*353-l*75)%2100+2100)%2100-80;g+=`<rect x="${x}" y="${y}" width="16" height="16" rx="4" fill="${col}" fill-opacity=".16"/>`;}
+ $('g'+k).innerHTML=g;}
+
+const S=[],CUTS=[0],TD=.6;
+const css=`body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:'Noto Sans CJK KR','Noto Sans KR',sans-serif;color:#fff;background:#1a1f2b}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.a{position:absolute;white-space:nowrap;line-height:1.25}.c{left:80px;width:860px;text-align:center}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;display:none}.in{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.y{color:#ffc93c}.b{font-weight:900;letter-spacing:-2px}.m{font-weight:700}svg{overflow:visible}`;
+function boot(){document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');
+ let h='',c=0;S.forEach((s,i)=>{c+=s.dur;CUTS.push(+c.toFixed(3));
+  h+=`<div id="s${i}" class="scene" style="background:${s.bg}"><svg id="g${i}" class="a" style="left:0;top:0" width="1080" height="1920"></svg><div id="in${i}" class="in">${s.html}
+  <div class="a m" id="br${i}" style="left:80px;top:268px;font-size:18px;letter-spacing:3px;color:${s.dark?'#1a1f2b':'#fff'}"><span style="display:inline-block;width:12px;height:12px;background:${s.dark?'#1a1f2b':'#ffc93c'};margin-right:14px"></span>NEWWAVE CONSULTING</div></div></div>`;});
+ $('stage').innerHTML=h;window.DURATION=c;}
+function draw(k,l,pv){const s=S[k];s.fn(l);if(!pv)bgdraw(k,l,s.dark?'#1a1f2b':'#ffffff');
+ if(!s.noDrift)$('in'+k).style.transform=`scale(${(1+Math.max(0,Math.min(l,7)-.6)*.0072).toFixed(4)})`;}
+window.render=function(t){let i=0;while(i<S.length-1&&t>=CUTS[i+1])i++;
+ const l=t-CUTS[i],tr=i>0&&l<TD,pr=i-1;
+ S.forEach((s,k)=>{const e=$('s'+k);e.style.display=(k===i||(tr&&k===pr))?'block':'none';e.style.transform='none';e.style.clipPath='none';e.style.opacity=1;e.style.zIndex=1;});
+ draw(i,l);if(tr)draw(pr,S[pr].dur+l,1);
+ if(tr){const p=P(l,0,TD),k=S[i].tr,e=$('s'+i),o=$('s'+pr);
+  if(k[0]==='iris'){e.style.zIndex=2;e.style.clipPath=`circle(${(io(p)*2500).toFixed(0)}px at ${k[1]}px ${k[2]}px)`;}
+  else if(k[0]==='push'){e.style.zIndex=2;e.style.transform=`translateX(${((1-io(p))*1080).toFixed(0)}px)`;o.style.transform=`translateX(${(-io(p)*300).toFixed(0)}px)`;}
+  else if(k[0]==='up'){e.style.zIndex=2;e.style.transform=`translateY(${((1-io(p))*1920).toFixed(0)}px)`;o.style.transform=`translateY(${(-io(p)*380).toFixed(0)}px)`;}
+  else if(k[0]==='door'){e.style.zIndex=2;const q=((1-io(p))*540).toFixed(0);e.style.clipPath=`inset(0 ${q}px 0 ${q}px)`;}
+  else if(k[0]==='down'){e.style.zIndex=2;e.style.transform=`translateY(${(-(1-io(p))*1920).toFixed(0)}px)`;o.style.transform=`translateY(${(io(p)*380).toFixed(0)}px)`;}
+  else if(k[0]==='zoom'){o.style.zIndex=2;const q=inn(p);o.style.transform=`scale(${(1+q*1.6).toFixed(3)})`;o.style.opacity=(1-q).toFixed(3);e.style.transform=`scale(${(.82+.18*out(p)).toFixed(3)})`;}}
+};
+const CQ=[];const add=(t,k,g=1,o)=>CQ.push([+t.toFixed(3),k,g,o===undefined?null:o]);window.CUES=CQ;
+const NAVY='#243c83',DARK='#1a1f2b',YEL='#ffc93c',RED='#ff6b4a',SOFT='#d5dcf2';
+const card=(id,top,h,html,bg='rgba(255,255,255,.1)')=>el('a',id,`left:90px;top:${top}px;width:840px;height:${h}px;border-radius:30px;background:${bg};overflow:hidden`,html);
+/* 마지막 장: 점검 3가지 + 상담 + 튜터 */
+function lastScene(k,o){let h=el('a b c','t'+k,'top:345px;font-size:92px',o.title);
+ o.items.forEach((x,i)=>{h+=card('c'+i,490+i*140,118,`<div class="a b y" style="left:34px;top:22px;font-size:60px">${i+1}</div><div class="a m" style="left:112px;top:32px;font-size:42px;letter-spacing:-1px">${x}</div>`);});
+ h+=el('a','boxc','left:90px;top:930px;width:840px;height:200px;border-radius:30px;background:'+YEL+';color:'+DARK,`<div style="padding:24px 40px"><div class="b" style="font-size:42px;line-height:1.3">${o.cta}</div><div id="ty2" class="b" style="font-size:66px;line-height:1.35;height:90px"></div></div>`)
+ +el('a','src','left:90px;top:1165px;width:570px;white-space:normal;word-break:keep-all;color:#d5dcf2',`<div style="font-size:28px;line-height:1.45">${o.note}</div><div style="font-size:20px;line-height:1.5;margin-top:14px;color:#b8bfd0">${o.src}</div>`)
+ +`<img id="tut" class="a" src="assets/tutor/pose${o.pose}.png" style="left:470px;top:1292px;width:640px">`;
+ S.push({dur:9,bg:o.bg,tr:o.tr,html:h,fn(l){enter('t'+k,l,.3,{dy:-50,arc:30});stag(['c0','c1','c2'],l,.7,.55,{dx:o.dx||-420,dy:0,arc:60});
+  const q=P(l,2.9,.5);set('boxc',{o:cl(q*3),s:Math.max(0,back(q))});typed('ty2','www.newwav.co.kr',l,3.3,25);
+  enter('src',l,4.1,{dy:20,arc:0,blur:4});enter('tut',l,2.6,{dx:260,dy:120,arc:70,d:.8,blur:0});
+  if(l>3.4)set('tut',{y:Math.sin((l-3.4)*2)*8});}});}
+
+/* 0 후킹: 페인트 롤러가 밑줄을 칠한다 */
+S.push({dur:4,bg:YEL,dark:1,html:el('a m','h0','left:190px;top:330px;width:640px;height:104px;border-radius:52px;background:'+DARK+';color:#fff;text-align:center;font-size:48px;line-height:100px','가맹점 리뉴얼')
+ +el('a b c','h1','top:475px;font-size:108px;color:'+DARK,'매장 공사비,')+el('a b c','h2','top:615px;font-size:108px;color:'+DARK,'전부 점주 몫?')
+ +el('a b c','h3','top:785px;font-size:225px;letter-spacing:-10px;color:'+DARK,'20~40%')
+ +'<svg id="rl" class="a" style="left:0;top:0" width="1080" height="1920"></svg>'
+ +el('a b c','h4','top:1240px;font-size:64px;color:'+DARK,'본부가 이만큼 나눠 내요')+el('a m c','h5','top:1340px;font-size:38px;color:'+DARK,'본부가 권유·요구한 공사 · 가맹사업법 제12조의2'),
+ fn(l){punch('h3',l,[2.1],.1);const x=130+740*io(P(l,.4,1.6)),y=1130;
+  $('rl').innerHTML=`<rect x="120" y="${y-28}" width="${Math.max(0,x-120)}" height="56" rx="10" fill="${NAVY}"/><rect x="${x-26}" y="${y-52}" width="52" height="104" rx="14" fill="#fff" stroke="${DARK}" stroke-width="8"/><path d="M${x} ${y-52}v-22h58v60" fill="none" stroke="${DARK}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;}});
+/* 1 도넛 두 개 */
+S.push({dur:7.5,bg:NAVY,tr:['door'],html:el('a b c','t1','top:345px;font-size:92px','본부는 <span class="y">얼마나 낼까?</span>')
+ +'<svg id="dn" class="a" style="left:0;top:0" width="1080" height="1920"></svg>'
+ +el('a b','d0','left:90px;top:745px;width:400px;text-align:center;font-size:150px;letter-spacing:-12px','<span>20<span style="font-size:90px;margin-left:14px">%</span></span>')+el('a b','d1','left:530px;top:745px;width:400px;text-align:center;font-size:150px;letter-spacing:-12px;color:'+YEL,'<span>40<span style="font-size:90px;margin-left:14px">%</span></span>')
+ +el('a b','x0','left:90px;top:1085px;width:400px;text-align:center;font-size:48px;line-height:1.35','확장·이전<br>없는 공사')+el('a b','x1','left:530px;top:1085px;width:400px;text-align:center;font-size:48px;line-height:1.35','확장·이전<br>하는 공사')
+ +el('a m c','nt1','top:1290px;font-size:38px;color:'+SOFT,'간판 교체비 + 인테리어 공사비 기준'),
+ fn(l){enter('t1',l,.3,{dy:-60,arc:40});const C=2*Math.PI*185;let g='';[[290,.2,1,'#fff'],[730,.4,1.9,YEL]].forEach(a=>{const q=out(P(l,a[2]-.3,.4)),f=io(P(l,a[2],.9))*a[1];
+   g+=`<circle cx="${a[0]}" cy="840" r="${185*q}" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="38"/><circle cx="${a[0]}" cy="840" r="185" fill="none" stroke="${a[3]}" stroke-width="38" stroke-dasharray="${C*f} ${C}" transform="rotate(-90 ${a[0]} 840)"/>`;});$('dn').innerHTML=g;
+  punch('d0',l,[1.75],.12,{o:cl(P(l,1.7,.2))});punch('d1',l,[2.65],.16,{o:cl(P(l,2.6,.2))});enter('x0',l,1.2,{dy:40,arc:10});enter('x1',l,2.1,{dy:40,arc:10});typein('nt1',l,3.4);}});
+/* 2 포함/제외 */
+{const G=[['간판<br>교체비',1],['인테리어<br>공사비',1],['장비·집기<br>교체비',0],['점주가 따로<br>추가한 공사',0]];
+ let h=el('a b c','t2','top:345px;font-size:92px;','어떤 비용이 <span class="y">들어가?</span>');
+ G.forEach((x,i)=>{const a=x[1];h+=el('a','g2'+i,`left:${90+(i%2)*430}px;top:${500+(i>>1)*400}px;width:410px;height:370px;border-radius:32px;background:${a?YEL:'rgba(255,255,255,.12)'};color:${a?DARK:'#fff'}`,
+  `<svg class="a" style="left:155px;top:36px" width="100" height="100"><circle cx="50" cy="50" r="50" fill="${a?DARK:RED}"/><path d="${a?'M27 52l16 17 31-36':'M32 32l36 36M68 32l-36 36'}" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="a b" style="left:0;top:160px;width:410px;text-align:center;font-size:56px;line-height:1.25">${x[0]}</div><div class="a m" style="left:0;top:308px;width:410px;text-align:center;font-size:38px">${a?'포함돼요':'빠져요'}</div>`);});
+ h+=el('a m c','nt2','top:1315px;font-size:36px;color:'+SOFT,'※ 추가 공사는 브랜드 통일성과 무관한 경우');
+ S.push({dur:7.5,bg:DARK,tr:['up'],html:h,fn(l){enter('t2',l,.3,{dx:200,dy:0,arc:50});
+  [0,1,2,3].forEach(i=>{const q=P(l,.8+i*.5,.55),e=$('g2'+i);e.style.opacity=cl(q*3);e.style.transform=`perspective(1400px) rotateY(${((1-back(q))*80).toFixed(1)}deg)`;});typein('nt2',l,3.3);}});}
+/* 3 예시 계산: 카운트업 없이 막대가 실제 비율대로 갈라진다 */
+{const B=[['확장·이전 없음 (20%)',.2,'1,000만','4,000만',.8,510],['확장·이전 있음 (40%)',.4,'2,000만','3,000만',2.3,890]];
+ let h=el('a b c','t3','top:345px;font-size:84px;color:'+DARK,'공사비 5,000만 원이면');
+ B.forEach((a,i)=>{const y=a[5];h+=el('a m','a'+i,`left:90px;top:${y}px;font-size:46px;color:${DARK}`,a[0])+el('a','b'+i,`left:90px;top:${y+75}px;width:840px;height:110px`,`<div class="a" id="w${i}" style="left:0;top:0;width:840px;height:110px;border-radius:22px;background:${DARK}"></div><div class="a" id="v${i}" style="left:0;top:0;width:0;height:110px;border-radius:22px;background:${NAVY}"></div>`)
+  +el('a b','l'+i,`left:90px;top:${y+200}px;font-size:66px;letter-spacing:-3px;color:${NAVY}`,'<span style="font-size:42px">본부</span> '+a[2])+el('a b','r'+i,`left:530px;top:${y+200}px;width:400px;text-align:right;font-size:66px;letter-spacing:-3px;color:${DARK}`,'<span style="font-size:42px">점주</span> '+a[3]);});
+ h+=el('a m c','nt3','top:1265px;font-size:38px;color:'+DARK,'이해를 돕기 위한 예시예요')+el('a m c','nt3b','top:1320px;font-size:38px;color:'+DARK,'전액이 간판·인테리어 비용일 때');
+ S.push({dur:7.5,bg:YEL,dark:1,tr:['door'],html:h,fn(l){enter('t3',l,.3,{dy:-60,arc:40});
+  B.forEach((a,i)=>{const t=a[4];enter('a'+i,l,t-.15,{dx:-160,dy:0,arc:20});const w=io(P(l,t+.1,.5)),q=back(P(l,t+.65,.5))*(l>t+.65?1:0),hq=a[1]*832*q;
+   $('v'+i).style.width=Math.max(0,hq)+'px';const L=hq>0?hq+8*Math.min(1,q):0;$('w'+i).style.left=L+'px';$('w'+i).style.width=Math.max(0,840*w-L)+'px';
+   enter('l'+i,l,t+.8,{dy:40,arc:10});enter('r'+i,l,t+1,{dy:40,arc:10});});
+  typein('nt3',l,4.0);typein('nt3b',l,4.6);}});}
+/* 4 예외 */
+{const E=[['본부가 안 내도 되는 경우 1','본부의 권유나 요구 없이<br>점주가 스스로 한 공사',RED],['본부가 안 내도 되는 경우 2','점주 책임으로 위생·안전 문제가<br>생겨 어쩔 수 없이 한 공사',RED],['꼭 기억해요','본부는 정당한 사유 없이<br>공사를 강요할 수 없어요',YEL]];
+ let h=el('a b c','t4','top:345px;font-size:92px','이건 <span class="y">꼭 확인!</span>');
+ E.forEach((x,i)=>{h+=card('e'+i,490+i*272,248,`<div class="a" id="ab${i}" style="left:0;top:0;width:18px;height:248px;background:${x[2]}"></div><div class="a m" style="left:58px;top:30px;font-size:38px;color:${i<2?'#ffb3a1':YEL}">${x[0]}</div><div class="a b" id="et${i}" style="left:58px;top:92px;font-size:50px;line-height:1.35;letter-spacing:-1px">${x[1]}</div>`);});
+ h+=el('a m c','nt4','top:1330px;font-size:34px;color:'+SOFT,'정당한 사유: 객관적 노후화, 위생·안전 결함 등');
+ S.push({dur:9.5,bg:NAVY,tr:['zoom'],html:h,fn(l){enter('t4',l,.3,{dy:-60,arc:40});stag(['e0','e1','e2'],l,.8,1.4,{dx:420,dy:0,arc:80});
+  E.forEach((x,i)=>{typein('et'+i,l,1.2+i*1.4,25);$('ab'+i).style.width=(18+26*Math.sin(P(l,1.2+i*1.4,.5)*Math.PI))+'px';});enter('nt4',l,5.3,{dy:20,arc:0,blur:4});}});}
+/* 5 마무리 */
+lastScene(5,{bg:DARK,tr:['door'],pose:7,dx:420,title:'공사 전 <span class="y">체크 3가지</span>',items:['본부의 요구는 문서로 남기기','공사 계약서·영수증 모으기','본부 부담분은 서면으로 청구'],cta:'가맹계약 상담은 뉴웨이브컨설팅',
+ note:'※ 변호사 해설 기준, 본부는 청구받고 90일 안에 줘야 해요. 체크 항목은 뉴웨이브컨설팅 제안이에요.',src:'출처: 찾기쉬운 생활법령정보(2026.10.15 기준)<br>로톡 법률가이드 2026.10.28'});
+boot();
+/* 효과음: 페이지 전환은 미닫이문 소리 5번, 핵심은 망치 톡톡 1번 */
+for(let i=1;i<S.length;i++)add(CUTS[i]+.02,'door',.75,[.5,.46,.54,.48,.52][i-1]);
+add(CUTS[1]+2.65,'knock',.6,230);
+
+</script></body></html>
