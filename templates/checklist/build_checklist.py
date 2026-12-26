@@ -25,8 +25,12 @@ out = []
 for dt, items in bydate.items():
     m, dd = dt[5:].split("-")
     out.append('<section class="day"><h2>%d월 %d일</h2>' % (int(m), int(dd)))
+    seen = {}
     for r in items:
         i = "%s-%s" % (r["date"], r["fmt"])
+        seen[i] = seen.get(i, 0) + 1
+        if seen[i] > 1:  # 같은 날 같은 형식이 여러 편이면 두 번째부터 -2, -3 (첫 번째 이름은 그대로)
+            i += "-%d" % seen[i]
         out.append('<label class="item" for="c%s"><input type="checkbox" id="c%s" data-id="%s" data-done="%d"><span class="box"></span><span class="body"><span class="tags"><b class="f %s">%s</b><i>%s</i><i>%s</i></span><span class="title">%s</span></span></label>'
                    % (i, i, i, 1 if r["done"] else 0, r["fmt"], FM[r["fmt"]], CAT.get(r["cat"], r["cat"]), TG.get(r["tgt"], r["tgt"]), html.escape(r["title"])))
     out.append("</section>")
