@@ -339,7 +339,7 @@
    "source_url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/647/4-2-1-5/parsed/content.view.html",
    "caption": "drafts/2026-12-21/reels/contract/caption.txt",
    "account": "getthebagworld",
-   "note": "모션그래픽 릴스(39.8초). 예외 사유는 생활법령 요약 기준, 시행령 원문 대조 필요",
+   "note": "모션그래픽 릴스(39.8초). 예외 사유는 생활법령 요약 기준, 시행령 원문 대조 필요 / 게시했다가 내림. 2026-12-26 노란 첫 장면으로 다시 만듦(이 버전은 쓰지 않음)",
    "category": "practical",
    "target": "hq"
   },
@@ -402,6 +402,18 @@
    "category": "practical",
    "target": "hq",
    "note": "사진형 카드뉴스 컨셉 릴스(Pexels 사진 5장, 사진 원본 미커밋). 경민 요청으로 숫자 카운트 제거 후 재제작"
+  },
+  {
+   "date": "2026-12-26",
+   "format": "reels",
+   "topic": "가맹계약 해지 절차: 유예 2개월 이상·서면 2회 이상, 위반 시 무효 (가맹사업법 제14조) - 노란 첫 장면 재제작",
+   "source": "국가법령정보센터(확인 2026.12.21), 찾기쉬운 생활법령정보(재확인 2026.12.26)",
+   "source_url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/647/4-2-1-5/parsed/content.view.html",
+   "caption": "drafts/2026-12-26/reels/contract/caption.txt",
+   "account": "getthebagworld",
+   "note": "12/21 릴스 재제작(39.8초). 경민 직접 요청이라 cycle.next_index 는 올리지 않음",
+   "category": "practical",
+   "target": "hq"
   }
  ],
  "cycle": {
@@ -416,12 +428,5 @@
   "next_index": 3,
   "start_date": "2026-12-23"
  },
- "todo": [
-  {
-   "added": "2026-12-22",
-   "what": "2026-12-21 가맹계약 해지 절차 릴스(drafts/2026-12-21/reels/contract)를 첫 장면 노란 배경으로 다시 만들기",
-   "when": "경민이 정확한 일정을 알려주면 그날 릴스 차례에 진행. 그때까지는 만들지 않는다",
-   "note": "기존 릴스는 게시했다가 내림(그리드에서 튐). 소재는 이미 쓴 것이지만 재제작 대상"
-  }
- ]
+ "todo": []
 }
