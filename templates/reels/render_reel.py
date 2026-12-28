@@ -6,7 +6,7 @@
 장면 HTML 규약 (example_voucher.html 참고)
   window.render(t)  : t초 시점의 화면을 그린다 (CSS 애니메이션 쓰지 말고 t 로만 계산)
   window.DURATION   : 전체 길이(초)
-  window.CUES       : 효과음 [[초, 종류, 음량, 옵션], ...]  종류: swish(부드러운 전환, 길이) page(부드러운 종이 넘김) wood(나무 실로폰, Hz) tap(톡, Hz) knock(망치 톡톡, Hz) flip(페이지 넘기기) whoosh(길이) pop(Hz) tick(Hz) thud riser(길이)  (ding 은 써도 소리가 나지 않는다)
+  window.CUES       : 효과음 [[초, 종류, 음량, 옵션], ...]  종류: glide(미끄러지는 전환, 길이) pluck(짧은 칼림바, Hz) swish(부드러운 전환, 길이) page(부드러운 종이 넘김) wood(나무 실로폰, Hz) tap(톡, Hz) knock(망치 톡톡, Hz) flip(페이지 넘기기) whoosh(길이) pop(Hz) tick(Hz) thud riser(길이)  (ding 은 써도 소리가 나지 않는다)
   이미지 경로       : assets/... (저장소 assets 폴더가 연결된다)
 t=0 프레임이 그대로 썸네일이 되므로 첫 장면은 처음부터 글자가 다 보여야 한다.
 """
@@ -100,7 +100,19 @@ def knock(f=230):
     return y
 
 
-SOUNDS = dict(swish=swish, page=page, wood=wood, tap=tap, knock=knock, flip=flip, whoosh=whoosh, pop=pop, tick=tick, ding=ding, thud=thud, riser=riser)
+def glide(d=.5):
+    """미끄러지는 전환음: 잡음 없이 낮은 음이 살짝 올라갔다 사라진다"""
+    x = tt(d); ph = 2 * np.pi * np.cumsum(210 + 190 * (x / d) ** 1.5) / SR
+    return (np.sin(ph) + .25 * np.sin(2 * ph)) * np.sin(np.pi * x / d) ** 2 * .7
+
+
+def pluck(f=330):
+    """칼림바를 손끝으로 짧게 튕기는 둥근 소리 (울림을 짧게 끊어 벨처럼 들리지 않는다)"""
+    x = tt(.32)
+    return (np.sin(2 * np.pi * f * x) * np.exp(-x * 15) + .3 * np.sin(4 * np.pi * f * x) * np.exp(-x * 28)) * np.minimum(1, x * 300) * np.minimum(1, (.32 - x) * 25) * .85
+
+
+SOUNDS = dict(glide=glide, pluck=pluck, swish=swish, page=page, wood=wood, tap=tap, knock=knock, flip=flip, whoosh=whoosh, pop=pop, tick=tick, ding=ding, thud=thud, riser=riser)
 
 
 def write_audio(cues, dur, path):
@@ -132,7 +144,7 @@ def main(scene, outdir, name):
     silent, wav = tmp + "/silent.mp4", tmp + "/sfx.wav"
     mp4 = os.path.join(outdir, name + ".mp4")
     with sync_playwright() as p:
-        b = p.chromium.launch(args=["--allow-file-access-from-files"])
+        b = p.chromium.launch(args=["--allow-file-access-from-files", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
         pg = b.new_page(viewport={"width": 1080, "height": 1920})
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
