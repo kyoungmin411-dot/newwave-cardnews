@@ -93,6 +93,8 @@ git -c push.negotiate=true push origin main
 - 캡션은 `drafts/<날짜>/caption.txt`(카드), `drafts/<날짜>/reels/caption.txt`(릴스).
 - `state/used.json` 의 `pending` 에 콘텐츠별로 기록(date, format: cardnews|reels, topic, source, source_url, caption 경로).
 - 경민이 "올렸어"라고 하면 해당 항목을 `pending` 에서 `posted` 로 옮기고 푸시한다.
+- **체크리스트 페이지의 체크 = 게시 완료**(경민 요청, 2026-12-28). "올렸어"라는 말이 없어도 페이지에서 체크했으면 게시한 것이다. 페이지를 다시 만들기 전에 아티팩트 저장 공간의 `checks` 컬렉션을 읽어(db_list) `{"항목 id": true/false}` 파일로 저장하고 `python3 templates/checklist/sync_checks.py <파일>` 로 `state/used.json` 에 먼저 반영한다.
+- 항목마다 붙은 `id` 는 바꾸지 않는다. 저장 공간의 체크를 지우거나 덮어쓰지 않는다.
 
 ## 6. 경민에게 전달
 - 카드 JPG 전부, 릴스 MP4, 릴스 썸네일을 SendUserFile 로 보낸다.

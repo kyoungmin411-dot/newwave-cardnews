@@ -9,7 +9,8 @@
       "instagram_media_id": "17917077372475440",
       "note": "카드 7장 + 영상 1개 캐러셀. 영상은 9:16 릴스로 따로 게시 예정(직접 업로드)",
       "category": "caution",
-      "target": "owner"
+      "target": "owner",
+      "id": "2026-12-06-cardnews"
     },
     {
       "date": "2026-12-08",
@@ -19,7 +20,8 @@
       "instagram_media_id": "18153964504558148",
       "note": "카드 7장 캐러셀",
       "category": "caution",
-      "target": "owner"
+      "target": "owner",
+      "id": "2026-12-08-cardnews"
     },
     {
       "date": "2026-12-10",
@@ -30,7 +32,8 @@
       "instagram_media_id": null,
       "note": "카드 7장 캐러셀. 경민이 아이폰에서 직접 게시(2026-12-10 본인 확인), 게시 ID 미기록",
       "category": "caution",
-      "target": "hq"
+      "target": "hq",
+      "id": "2026-12-10-cardnews"
     },
     {
       "date": "2026-12-10",
@@ -42,7 +45,8 @@
       "instagram_media_id": null,
       "note": "모션그래픽 릴스(39초). 경민이 직접 게시(2026-12-10 본인 확인)",
       "category": "benefit",
-      "target": "owner"
+      "target": "owner",
+      "id": "2026-12-10-reels"
     },
     {
       "date": "2026-12-11",
@@ -55,7 +59,8 @@
       "instagram_media_id": null,
       "note": "모션그래픽 릴스(38.6초). 경민이 직접 게시(2026-12-11 본인 확인)",
       "category": "caution",
-      "target": "owner"
+      "target": "owner",
+      "id": "2026-12-11-reels"
     },
     {
       "date": "2026-12-11",
@@ -68,7 +73,8 @@
       "instagram_media_id": null,
       "note": "카드 8장 캐러셀. 경민이 직접 게시(2026-12-11 본인 확인)",
       "category": "caution",
-      "target": "hq"
+      "target": "hq",
+      "id": "2026-12-11-cardnews"
     },
     {
       "date": "2026-12-12",
@@ -81,7 +87,8 @@
       "note": "경민이 본문을 직접 붙여 제공. 모션그래픽 릴스 39초. 카드뉴스는 기사 1건만 받아 이번엔 미제작 / 경민이 직접 게시(2026-12-12 본인 확인)",
       "instagram_media_id": null,
       "category": "benefit",
-      "target": "owner"
+      "target": "owner",
+      "id": "2026-12-12-reels"
     },
     {
       "date": "2026-12-13",
@@ -94,7 +101,8 @@
       "instagram_media_id": null,
       "note": "카드 7장 캐러셀. 경민이 직접 게시(2026-12-13 본인 확인)",
       "category": "caution",
-      "target": "owner"
+      "target": "owner",
+      "id": "2026-12-13-cardnews"
     },
     {
       "date": "2026-12-13",
@@ -107,7 +115,8 @@
       "instagram_media_id": null,
       "note": "모션그래픽 릴스(45초). 경민이 직접 게시(2026-12-13 본인 확인)",
       "category": "caution",
-      "target": "owner"
+      "target": "owner",
+      "id": "2026-12-13-reels"
     },
     {
       "date": "2026-12-15",
@@ -120,7 +129,8 @@
       "target": "hq",
       "account": "getthebagworld",
       "instagram_media_id": null,
-      "note": "경민이 직접 게시(2026-12-17 본인 확인)"
+      "note": "경민이 직접 게시(2026-12-17 본인 확인)",
+      "id": "2026-12-15-cardnews"
     },
     {
       "date": "2026-12-15",
@@ -133,7 +143,8 @@
       "target": "founder",
       "account": "getthebagworld",
       "instagram_media_id": null,
-      "note": "경민이 직접 게시(2026-12-17 본인 확인)"
+      "note": "경민이 직접 게시(2026-12-17 본인 확인)",
+      "id": "2026-12-15-reels"
     },
     {
       "date": "2026-12-16",
@@ -146,7 +157,8 @@
       "category": "practical",
       "target": "hq",
       "instagram_media_id": null,
-      "note": "경민이 직접 게시(2026-12-17 본인 확인)"
+      "note": "경민이 직접 게시(2026-12-17 본인 확인)",
+      "id": "2026-12-16-reels"
     },
     {
       "date": "2026-12-14",
@@ -159,7 +171,8 @@
       "target": "founder",
       "account": "getthebagworld",
       "instagram_media_id": null,
-      "note": "경민이 직접 게시(2026-12-18 본인 확인)"
+      "note": "경민이 직접 게시(2026-12-18 본인 확인)",
+      "id": "2026-12-14-cardnews"
     },
     {
       "date": "2026-12-14",
@@ -172,7 +185,8 @@
       "target": "owner",
       "account": "getthebagworld",
       "instagram_media_id": null,
-      "note": "경민이 직접 게시(2026-12-18 본인 확인)"
+      "note": "경민이 직접 게시(2026-12-18 본인 확인)",
+      "id": "2026-12-14-reels"
     },
     {
       "date": "2026-12-17",
@@ -184,7 +198,8 @@
       "account": "getthebagworld",
       "category": "benefit",
       "target": "hq",
-      "note": "경민이 게시 확인(2026-12-22)"
+      "note": "경민이 게시 확인(2026-12-22)",
+      "id": "2026-12-17-cardnews"
     },
     {
       "date": "2026-12-17",
@@ -196,7 +211,8 @@
       "account": "getthebagworld",
       "category": "benefit",
       "target": "owner",
-      "note": "경민이 게시 확인(2026-12-22)"
+      "note": "경민이 게시 확인(2026-12-22)",
+      "id": "2026-12-17-reels"
     },
     {
       "date": "2026-12-18",
@@ -208,7 +224,8 @@
       "account": "getthebagworld",
       "category": "practical",
       "target": "hq",
-      "note": "경민이 게시 확인(2026-12-22)"
+      "note": "경민이 게시 확인(2026-12-22)",
+      "id": "2026-12-18-cardnews"
     },
     {
       "date": "2026-12-18",
@@ -220,7 +237,8 @@
       "account": "getthebagworld",
       "category": "benefit",
       "target": "owner",
-      "note": "12/10 게시분(마감 12/18)의 연장 후속 / 경민이 게시 확인(2026-12-22)"
+      "note": "12/10 게시분(마감 12/18)의 연장 후속 / 경민이 게시 확인(2026-12-22)",
+      "id": "2026-12-18-reels"
     },
     {
       "date": "2026-12-19",
@@ -231,7 +249,125 @@
       "caption": "drafts/2026-12-19/reels/caption.txt",
       "category": "benefit",
       "target": "founder",
-      "note": "모션그래픽 릴스(39초). 신청 일정 미정(공고 전) / 경민이 게시 확인(2026-12-22)"
+      "note": "모션그래픽 릴스(39초). 신청 일정 미정(공고 전) / 경민이 게시 확인(2026-12-22)",
+      "id": "2026-12-19-reels"
+    },
+    {
+      "date": "2026-12-16",
+      "format": "cardnews",
+      "topic": "가맹점사업자 준수사항 12가지 (가맹사업법 제6조)",
+      "source": "법제처 생활법령정보 2026.12.16 확인",
+      "source_url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1888/2-1-2-2/parsed/content.view.html",
+      "caption": "drafts/2026-12-16/caption.txt",
+      "account": "getthebagworld",
+      "category": "practical",
+      "target": "founder",
+      "note": "경민이 게시 확인(2026-12-28), https://www.instagram.com/p/DhZZ0LNo-D8/",
+      "id": "2026-12-16-cardnews"
+    },
+    {
+      "date": "2026-12-19",
+      "format": "cardnews",
+      "topic": "2027 소상공인 신설·확대 지원 (건강돌봄지원 1,330억, 청년 정책보험 300억, 융자 4조 5,500억, 희망리턴 3,153억)",
+      "source": "지디넷코리아 2026.12.03, 뉴스토마토 2026.09.01",
+      "source_url": "https://zdnet.co.kr/view?no=20261203162038",
+      "caption": "drafts/2026-12-19/caption.txt",
+      "category": "benefit",
+      "target": "owner",
+      "note": "신청 일정 미정(공고 전) / 경민이 게시 확인(2026-12-28), https://www.instagram.com/p/DhPYJego1cX/",
+      "id": "2026-12-19-cardnews"
+    },
+    {
+      "date": "2026-12-20",
+      "format": "reels",
+      "topic": "2027.1월 국민연금 보험료율 9.5→10%, 2033년 13% (월 300만 원 기준 지역가입자 연 18만 원↑)",
+      "source": "파이낸셜뉴스 2026.12.13, 국민연금공단 안내",
+      "source_url": "https://www.fnnews.com/news/202612132134488981",
+      "caption": "drafts/2026-12-20/reels/caption.txt",
+      "category": "caution",
+      "target": "owner",
+      "account": "getthebagworld",
+      "instagram_media_id": null,
+      "note": "모션그래픽 릴스 41초 / 경민이 게시 확인(2026-12-28), https://www.instagram.com/p/DhPXoylKj59/",
+      "id": "2026-12-20-reels"
+    },
+    {
+      "date": "2026-12-21",
+      "format": "reels",
+      "topic": "2027 중소기업 수출지원사업 통합공고 17개·7천억 원대 (소상공인 특화 2개: 글로벌 소상공인 육성 95억, 해외 온라인 플랫폼 판로지원 100억)",
+      "source": "중소벤처기업부 통합공고(기업마당 2026.12.11), 동행일보 2026.12.10",
+      "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128349",
+      "caption": "drafts/2026-12-21/reels/export/caption.txt",
+      "account": "getthebagworld",
+      "note": "모션그래픽 릴스(40.4초). 오늘만 카드뉴스 없이 릴스 2편. 소상공인 2개 사업 접수일 확인 필요 / 경민이 게시 확인(2026-12-28), https://www.instagram.com/p/DhPbzqOKknE/",
+      "category": "benefit",
+      "target": "founder",
+      "id": "2026-12-21-reels"
+    },
+    {
+      "date": "2026-12-22",
+      "format": "cardnews",
+      "topic": "가맹점 영업지역 보호 (가맹사업법 제12조의4: 계약서 기재·동일업종 출점 금지·갱신 시 합의)",
+      "source": "로톡 법률가이드 2026.08.24 (수정 09.16), 확인 2026.12.22",
+      "source_url": "https://www.lawtalk.co.kr/posts/179347",
+      "caption": "drafts/2026-12-22/caption.txt",
+      "category": "practical",
+      "target": "owner",
+      "account": "getthebagworld",
+      "instagram_media_id": null,
+      "note": "카드 7장. 해설 기준(법령 원문 확인 필요) / 경민이 게시 확인(2026-12-28), https://www.instagram.com/p/DhPaXG7I_po/",
+      "id": "2026-12-22-cardnews"
+    },
+    {
+      "date": "2026-12-22",
+      "format": "reels",
+      "topic": "가맹금 반환 요구: 정보공개서 14일 규칙 위반, 계약일부터 4개월, 서면 요구 후 1개월 이내 반환 (가맹사업법 제10조)",
+      "source": "찾기쉬운 생활법령정보 '가맹금의 반환', 로톡 법률가이드 2026.08.24 (수정 09.16), 확인 2026.12.22",
+      "source_url": "https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?csmSeq=647&ccfNo=2&cciNo=2&cnpClsNo=4",
+      "caption": "drafts/2026-12-22/reels/caption.txt",
+      "category": "practical",
+      "target": "founder",
+      "account": "getthebagworld",
+      "instagram_media_id": null,
+      "note": "모션그래픽 릴스 39초. 14일 기산점 출처마다 달라 확인 필요 / 경민이 게시 확인(2026-12-28), https://www.instagram.com/p/DhPZbBsqgYo/",
+      "id": "2026-12-22-reels"
+    },
+    {
+      "date": "2026-12-23",
+      "format": "reels",
+      "category": "practical",
+      "target": "founder",
+      "topic": "예치가맹금: 계약서 예치 조항, 본부 지급요청 시점(영업개시·계약 2개월), 10일 지급, 지급보류 3가지, 반환 30일/10일 (가맹사업법 제6조의5)",
+      "source": "찾기쉬운 생활법령정보 '예치가맹금의 지급'·가맹계약서 필수 기재사항 (확인 2026.12.23)",
+      "source_url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/647/3-1-3-4/parsed/content.view.html",
+      "caption": "drafts/2026-12-23/reels/caption.txt",
+      "id": "2026-12-23-reels",
+      "note": "경민이 게시 확인(2026-12-28), https://www.instagram.com/p/DhT_YIxqHYB/"
+    },
+    {
+      "date": "2026-12-25",
+      "format": "reels",
+      "topic": "가맹본부 준수사항 7가지 (가맹사업법 제5조: 사업구상·품질·합리적 공급·교육·조언지원·영업지역 보호·분쟁 대화)",
+      "source": "국가법령정보(klri 조문 원문) 확인 2026.12.25",
+      "source_url": "https://elaw.klri.re.kr/kor_service/lawViewMultiContent.do?hseq=64613",
+      "caption": "drafts/2026-12-25/reels/caption.txt",
+      "category": "practical",
+      "target": "hq",
+      "note": "사진형 카드뉴스 컨셉 릴스(Pexels 사진 5장, 사진 원본 미커밋). 경민 요청으로 숫자 카운트 제거 후 재제작 / 경민이 게시 확인(2026-12-28), https://www.instagram.com/p/DhZatbKKDT8/",
+      "id": "2026-12-25-reels"
+    },
+    {
+      "date": "2026-12-26",
+      "format": "reels",
+      "topic": "가맹계약 해지 절차: 유예 2개월 이상·서면 2회 이상, 위반 시 무효 (가맹사업법 제14조) - 노란 첫 장면 재제작",
+      "source": "국가법령정보센터(확인 2026.12.21), 찾기쉬운 생활법령정보(재확인 2026.12.26)",
+      "source_url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/647/4-2-1-5/parsed/content.view.html",
+      "caption": "drafts/2026-12-26/reels/contract/caption.txt",
+      "account": "getthebagworld",
+      "note": "12/21 릴스 재제작(45초, 효과음 6번·카운팅 제거·타이핑 추가). 경민 직접 요청이라 cycle.next_index 는 올리지 않음 / 경민이 게시 확인(2026-12-28), https://www.instagram.com/p/DhZ6MRfqyf3/",
+      "category": "practical",
+      "target": "hq",
+      "id": "2026-12-26-reels"
     }
   ],
   "carryover": [
@@ -271,29 +407,6 @@
   ],
   "pending": [
     {
-      "date": "2026-12-16",
-      "format": "cardnews",
-      "topic": "가맹점사업자 준수사항 12가지 (가맹사업법 제6조)",
-      "source": "법제처 생활법령정보 2026.12.16 확인",
-      "source_url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1888/2-1-2-2/parsed/content.view.html",
-      "caption": "drafts/2026-12-16/caption.txt",
-      "account": "getthebagworld",
-      "category": "practical",
-      "target": "founder",
-      "note": "미게시(2026-12-17 본인 확인)"
-    },
-    {
-      "date": "2026-12-19",
-      "format": "cardnews",
-      "topic": "2027 소상공인 신설·확대 지원 (건강돌봄지원 1,330억, 청년 정책보험 300억, 융자 4조 5,500억, 희망리턴 3,153억)",
-      "source": "지디넷코리아 2026.12.03, 뉴스토마토 2026.09.01",
-      "source_url": "https://zdnet.co.kr/view?no=20261203162038",
-      "caption": "drafts/2026-12-19/caption.txt",
-      "category": "benefit",
-      "target": "owner",
-      "note": "신청 일정 미정(공고 전)"
-    },
-    {
       "date": "2026-12-20",
       "format": "cardnews",
       "topic": "새 정보공개서 2028.1.1 시행: 요약본·5개 장 개편·신규 항목·분기별 변경등록",
@@ -304,32 +417,8 @@
       "target": "hq",
       "account": "getthebagworld",
       "instagram_media_id": null,
-      "note": "카드 7장. 법무법인 해설 단일 출처, 공정위 고시 원문 확인 필요"
-    },
-    {
-      "date": "2026-12-20",
-      "format": "reels",
-      "topic": "2027.1월 국민연금 보험료율 9.5→10%, 2033년 13% (월 300만 원 기준 지역가입자 연 18만 원↑)",
-      "source": "파이낸셜뉴스 2026.12.13, 국민연금공단 안내",
-      "source_url": "https://www.fnnews.com/news/202612132134488981",
-      "caption": "drafts/2026-12-20/reels/caption.txt",
-      "category": "caution",
-      "target": "owner",
-      "account": "getthebagworld",
-      "instagram_media_id": null,
-      "note": "모션그래픽 릴스 41초"
-    },
-    {
-      "date": "2026-12-21",
-      "format": "reels",
-      "topic": "2027 중소기업 수출지원사업 통합공고 17개·7천억 원대 (소상공인 특화 2개: 글로벌 소상공인 육성 95억, 해외 온라인 플랫폼 판로지원 100억)",
-      "source": "중소벤처기업부 통합공고(기업마당 2026.12.11), 동행일보 2026.12.10",
-      "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128349",
-      "caption": "drafts/2026-12-21/reels/export/caption.txt",
-      "account": "getthebagworld",
-      "note": "모션그래픽 릴스(40.4초). 오늘만 카드뉴스 없이 릴스 2편. 소상공인 2개 사업 접수일 확인 필요",
-      "category": "benefit",
-      "target": "founder"
+      "note": "카드 7장. 법무법인 해설 단일 출처, 공정위 고시 원문 확인 필요",
+      "id": "2026-12-20-cardnews"
     },
     {
       "date": "2026-12-21",
@@ -341,43 +430,8 @@
       "account": "getthebagworld",
       "note": "모션그래픽 릴스(39.8초). 예외 사유는 생활법령 요약 기준, 시행령 원문 대조 필요 / 게시했다가 내림. 2026-12-26 노란 첫 장면으로 다시 만듦(이 버전은 쓰지 않음)",
       "category": "practical",
-      "target": "hq"
-    },
-    {
-      "date": "2026-12-22",
-      "format": "cardnews",
-      "topic": "가맹점 영업지역 보호 (가맹사업법 제12조의4: 계약서 기재·동일업종 출점 금지·갱신 시 합의)",
-      "source": "로톡 법률가이드 2026.08.24 (수정 09.16), 확인 2026.12.22",
-      "source_url": "https://www.lawtalk.co.kr/posts/179347",
-      "caption": "drafts/2026-12-22/caption.txt",
-      "category": "practical",
-      "target": "owner",
-      "account": "getthebagworld",
-      "instagram_media_id": null,
-      "note": "카드 7장. 해설 기준(법령 원문 확인 필요)"
-    },
-    {
-      "date": "2026-12-22",
-      "format": "reels",
-      "topic": "가맹금 반환 요구: 정보공개서 14일 규칙 위반, 계약일부터 4개월, 서면 요구 후 1개월 이내 반환 (가맹사업법 제10조)",
-      "source": "찾기쉬운 생활법령정보 '가맹금의 반환', 로톡 법률가이드 2026.08.24 (수정 09.16), 확인 2026.12.22",
-      "source_url": "https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?csmSeq=647&ccfNo=2&cciNo=2&cnpClsNo=4",
-      "caption": "drafts/2026-12-22/reels/caption.txt",
-      "category": "practical",
-      "target": "founder",
-      "account": "getthebagworld",
-      "instagram_media_id": null,
-      "note": "모션그래픽 릴스 39초. 14일 기산점 출처마다 달라 확인 필요"
-    },
-    {
-      "date": "2026-12-23",
-      "format": "reels",
-      "category": "practical",
-      "target": "founder",
-      "topic": "예치가맹금: 계약서 예치 조항, 본부 지급요청 시점(영업개시·계약 2개월), 10일 지급, 지급보류 3가지, 반환 30일/10일 (가맹사업법 제6조의5)",
-      "source": "찾기쉬운 생활법령정보 '예치가맹금의 지급'·가맹계약서 필수 기재사항 (확인 2026.12.23)",
-      "source_url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/647/3-1-3-4/parsed/content.view.html",
-      "caption": "drafts/2026-12-23/reels/caption.txt"
+      "target": "hq",
+      "id": "2026-12-21-reels-2"
     },
     {
       "date": "2026-12-24",
@@ -390,30 +444,8 @@
       "category": "benefit",
       "target": "owner",
       "instagram_media_id": null,
-      "note": "실사 사진형 카드 7장(12/24 하루 예외 양식). 시행일은 대부분 내년 1월, 정확한 일자 확인 필요. 올해 판매액 6조1,000억 원 기준일(월) 확인 필요"
-    },
-    {
-      "date": "2026-12-25",
-      "format": "reels",
-      "topic": "가맹본부 준수사항 7가지 (가맹사업법 제5조: 사업구상·품질·합리적 공급·교육·조언지원·영업지역 보호·분쟁 대화)",
-      "source": "국가법령정보(klri 조문 원문) 확인 2026.12.25",
-      "source_url": "https://elaw.klri.re.kr/kor_service/lawViewMultiContent.do?hseq=64613",
-      "caption": "drafts/2026-12-25/reels/caption.txt",
-      "category": "practical",
-      "target": "hq",
-      "note": "사진형 카드뉴스 컨셉 릴스(Pexels 사진 5장, 사진 원본 미커밋). 경민 요청으로 숫자 카운트 제거 후 재제작"
-    },
-    {
-      "date": "2026-12-26",
-      "format": "reels",
-      "topic": "가맹계약 해지 절차: 유예 2개월 이상·서면 2회 이상, 위반 시 무효 (가맹사업법 제14조) - 노란 첫 장면 재제작",
-      "source": "국가법령정보센터(확인 2026.12.21), 찾기쉬운 생활법령정보(재확인 2026.12.26)",
-      "source_url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/647/4-2-1-5/parsed/content.view.html",
-      "caption": "drafts/2026-12-26/reels/contract/caption.txt",
-      "account": "getthebagworld",
-      "note": "12/21 릴스 재제작(45초, 효과음 6번·카운팅 제거·타이핑 추가). 경민 직접 요청이라 cycle.next_index 는 올리지 않음",
-      "category": "practical",
-      "target": "hq"
+      "note": "실사 사진형 카드 7장(12/24 하루 예외 양식). 시행일은 대부분 내년 1월, 정확한 일자 확인 필요. 올해 판매액 6조1,000억 원 기준일(월) 확인 필요",
+      "id": "2026-12-24-cardnews"
     },
     {
       "date": "2026-12-26",
@@ -425,7 +457,8 @@
       "account": "getthebagworld",
       "note": "45초. 소리 swish+wood·tap 18번, 카운트업 1곳. 공포 여부 확인 필요. 경민 추가 요청이라 cycle 은 올리지 않음",
       "category": "benefit",
-      "target": "owner"
+      "target": "owner",
+      "id": "2026-12-26-reels-2"
     },
     {
       "date": "2026-12-26",
@@ -437,7 +470,8 @@
       "account": "getthebagworld",
       "note": "45초. 소리 page+knock·tap·pop 17번, 카운트업 없음. 90일 지급은 변호사 해설 기준, 2026.12.31 개정법 시행 후 재확인. 경민 추가 요청이라 cycle 은 올리지 않음",
       "category": "practical",
-      "target": "owner"
+      "target": "owner",
+      "id": "2026-12-26-reels-3"
     },
     {
       "date": "2026-12-27",
@@ -448,7 +482,8 @@
       "source": "중소벤처기업부 2027년 중소기업 정책자금 운용계획 보도(머니투데이·뉴시스·MTN 보도 2026.12.22)",
       "source_url": "https://www.mt.co.kr/economy/2026/12/22/2026122217333969343",
       "caption": "drafts/2026-12-27/caption.txt",
-      "note": "가맹본부 해당 여부는 확인 필요(중소기업 대상 중진공 자금). 소진공 소상공인 정책자금(owner용)은 별도라 carryover 소재는 유지"
+      "note": "가맹본부 해당 여부는 확인 필요(중소기업 대상 중진공 자금). 소진공 소상공인 정책자금(owner용)은 별도라 carryover 소재는 유지",
+      "id": "2026-12-27-cardnews"
     },
     {
       "date": "2026-12-28",
@@ -461,7 +496,8 @@
       "caption": "drafts/2026-12-28/reels/caption.txt",
       "account": "getthebagworld",
       "instagram_media_id": null,
-      "note": "48.5초. 소리 glide+pluck·tap·thud 19번, 카운트업 없음, 3D 동전 더미 1장면. 1억 400만 원·업종 제외·인수창업은 세무 해설 기준, 권역 세부 구분은 시행령 확인 필요"
+      "note": "48.5초. 소리 glide+pluck·tap·thud 19번, 카운트업 없음, 3D 동전 더미 1장면. 1억 400만 원·업종 제외·인수창업은 세무 해설 기준, 권역 세부 구분은 시행령 확인 필요",
+      "id": "2026-12-28-reels"
     }
   ],
   "cycle": {
