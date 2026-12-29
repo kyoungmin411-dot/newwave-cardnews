@@ -6,7 +6,7 @@
 장면 HTML 규약 (example_voucher.html 참고)
   window.render(t)  : t초 시점의 화면을 그린다 (CSS 애니메이션 쓰지 말고 t 로만 계산)
   window.DURATION   : 전체 길이(초)
-  window.CUES       : 효과음 [[초, 종류, 음량, 옵션], ...]  종류: glide(미끄러지는 전환, 길이) pluck(짧은 칼림바, Hz) swish(부드러운 전환, 길이) page(부드러운 종이 넘김) wood(나무 실로폰, Hz) tap(톡, Hz) knock(망치 톡톡, Hz) flip(페이지 넘기기) whoosh(길이) pop(Hz) tick(Hz) thud riser(길이)  (ding 은 써도 소리가 나지 않는다)
+  window.CUES       : 효과음 [[초, 종류, 음량, 옵션], ...]  종류: roll(또르르 전환, Hz) cork(코르크, Hz) pat(종이 묶음, Hz) glide(미끄러지는 전환, 길이) pluck(짧은 칼림바, Hz) swish(부드러운 전환, 길이) page(부드러운 종이 넘김) wood(나무 실로폰, Hz) tap(톡, Hz) knock(망치 톡톡, Hz) flip(페이지 넘기기) whoosh(길이) pop(Hz) tick(Hz) thud riser(길이)  (ding 은 써도 소리가 나지 않는다)
   이미지 경로       : assets/... (저장소 assets 폴더가 연결된다)
 t=0 프레임이 그대로 썸네일이 되므로 첫 장면은 처음부터 글자가 다 보여야 한다.
 """
@@ -112,7 +112,31 @@ def pluck(f=330):
     return (np.sin(2 * np.pi * f * x) * np.exp(-x * 15) + .3 * np.sin(4 * np.pi * f * x) * np.exp(-x * 28)) * np.minimum(1, x * 300) * np.minimum(1, (.32 - x) * 25) * .85
 
 
-SOUNDS = dict(glide=glide, pluck=pluck, swish=swish, page=page, wood=wood, tap=tap, knock=knock, flip=flip, whoosh=whoosh, pop=pop, tick=tick, ding=ding, thud=thud, riser=riser)
+def roll(f=262):
+    """둥근 음 세 개가 또르르 구르는 전환음 (잡음 없음)"""
+    x = tt(.5); y = np.zeros_like(x)
+    for a, m, g in ((0, 1, .7), (.09, 1.25, .85), (.18, 1.5, 1)):
+        u = np.maximum(0, x - a)
+        y += (x >= a) * g * np.sin(2 * np.pi * f * m * u) * np.exp(-u * 17) * np.minimum(1, u * 250)
+    return y * np.minimum(1, (.5 - x) * 20) * .7
+
+
+def cork(f=300):
+    """코르크 마개가 빠지는 듯한 짧고 둥근 소리"""
+    x = tt(.18)
+    return np.sin(2 * np.pi * np.cumsum(f * (1 + .7 * np.minimum(1, x / .05))) / SR) * np.exp(-x * 26) * np.minimum(1, x * 350) * np.minimum(1, (.18 - x) * 40) * .9
+
+
+def pat(f=150):
+    """두툼한 종이 묶음이 내려앉는 소리: 낮은 음 + 고음을 걸러 낸 짧은 종이 소리"""
+    x = tt(.3); n = rng.standard_normal(len(x))
+    for k in (40, 30, 22):
+        n = np.convolve(n, np.ones(k) / k, mode="same")
+    n /= np.max(np.abs(n))
+    return (np.sin(2 * np.pi * np.cumsum(f * (1 + .6 * np.exp(-x * 40))) / SR) * np.exp(-x * 20) + .5 * n * np.exp(-x * 45)) * np.minimum(1, x * 400) * np.minimum(1, (.3 - x) * 30)
+
+
+SOUNDS = dict(roll=roll, cork=cork, pat=pat, glide=glide, pluck=pluck, swish=swish, page=page, wood=wood, tap=tap, knock=knock, flip=flip, whoosh=whoosh, pop=pop, tick=tick, ding=ding, thud=thud, riser=riser)
 
 
 def write_audio(cues, dur, path):
