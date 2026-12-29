@@ -538,6 +538,14 @@
       "format": "cardnews 또는 reels",
       "status": "candidate",
       "notified_date": null
+    },
+    {
+      "source_id": "2026-12-24-cardnews",
+      "topic": "2027 온누리상품권 소비혜택 확대 (전통시장 디지털 7→10%, 구매 5% 할인+환급 2~5%, 명절 최대 15%, 가맹점 환전한도 연 30억)",
+      "reason": "경민 요청(2026-12-29): 2027년 초 또는 상반기에 새로 제작해 다시 게시",
+      "format": "cardnews 또는 reels",
+      "status": "candidate",
+      "notified_date": null
     }
   ]
 }
