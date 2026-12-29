@@ -522,6 +522,22 @@
       "format": "cardnews 또는 reels",
       "status": "candidate",
       "notified_date": null
+    },
+    {
+      "source_id": "2026-12-20-cardnews",
+      "topic": "새 정보공개서 2028.1.1 시행: 요약본·5개 장 개편·신규 항목·분기별 변경등록",
+      "reason": "경민 요청(2026-12-29): 2027년 초 또는 상반기에 새로 제작해 다시 게시",
+      "format": "cardnews 또는 reels",
+      "status": "candidate",
+      "notified_date": null
+    },
+    {
+      "source_id": "2026-12-27-cardnews",
+      "topic": "2027 중소기업 정책자금 5조 2,506억(+18.5%), 중진공 접수 1월 4일 시작(서울·지방 4~5일, 경기·인천 6~7일, 이후 매월 초), 청년전용창업자금 2,000억→4,000억",
+      "reason": "경민 요청(2026-12-29): 2027년 초 또는 상반기에 새로 제작해 다시 게시",
+      "format": "cardnews 또는 reels",
+      "status": "candidate",
+      "notified_date": null
     }
   ]
 }
