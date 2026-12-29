@@ -513,5 +513,15 @@
     "start_date": "2026-12-23",
     "last_made_date": "2026-12-28"
   },
-  "todo": []
+  "todo": [],
+  "reminders": [
+    {
+      "source_id": "2026-12-28-reels",
+      "topic": "창업중소기업 세액감면: 청년·연 매출 1억 400만 원 이하 창업 소득세 5년간 50·75·100% 감면 (조세특례제한법 제6조, 2027.12.31까지 창업, 카페·주점 제외)",
+      "reason": "경민 요청(2026-12-29): 2027년 초 또는 상반기에 새로 제작해 다시 게시",
+      "format": "cardnews 또는 reels",
+      "status": "candidate",
+      "notified_date": null
+    }
+  ]
 }
