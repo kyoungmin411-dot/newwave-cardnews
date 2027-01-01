@@ -6,7 +6,7 @@
 장면 HTML 규약 (example_voucher.html 참고)
   window.render(t)  : t초 시점의 화면을 그린다 (CSS 애니메이션 쓰지 말고 t 로만 계산)
   window.DURATION   : 전체 길이(초)
-  window.CUES       : 효과음 [[초, 종류, 음량, 옵션], ...]  종류: roll(또르르 전환, Hz) cork(코르크, Hz) pat(종이 묶음, Hz) glide(미끄러지는 전환, 길이) pluck(짧은 칼림바, Hz) swish(부드러운 전환, 길이) page(부드러운 종이 넘김) wood(나무 실로폰, Hz) tap(톡, Hz) knock(망치 톡톡, Hz) flip(페이지 넘기기) whoosh(길이) pop(Hz) tick(Hz) thud riser(길이)  (ding 은 써도 소리가 나지 않는다)
+  window.CUES       : 효과음 [[초, 종류, 음량, 옵션], ...]  종류: stair(계단 오르는 두 음 전환, Hz) block(블록 놓는 소리, Hz) bead(주판알, Hz) roll(또르르 전환, Hz) cork(코르크, Hz) pat(종이 묶음, Hz) glide(미끄러지는 전환, 길이) pluck(짧은 칼림바, Hz) swish(부드러운 전환, 길이) page(부드러운 종이 넘김) wood(나무 실로폰, Hz) tap(톡, Hz) knock(망치 톡톡, Hz) flip(페이지 넘기기) whoosh(길이) pop(Hz) tick(Hz) thud riser(길이)  (ding 은 써도 소리가 나지 않는다)
   이미지 경로       : assets/... (저장소 assets 폴더가 연결된다)
 t=0 프레임이 그대로 썸네일이 되므로 첫 장면은 처음부터 글자가 다 보여야 한다.
 """
@@ -136,7 +136,28 @@ def pat(f=150):
     return (np.sin(2 * np.pi * np.cumsum(f * (1 + .6 * np.exp(-x * 40))) / SR) * np.exp(-x * 20) + .5 * n * np.exp(-x * 45)) * np.minimum(1, x * 400) * np.minimum(1, (.3 - x) * 30)
 
 
-SOUNDS = dict(roll=roll, cork=cork, pat=pat, glide=glide, pluck=pluck, swish=swish, page=page, wood=wood, tap=tap, knock=knock, flip=flip, whoosh=whoosh, pop=pop, tick=tick, ding=ding, thud=thud, riser=riser)
+def stair(f=294):
+    """계단을 한 칸 오르듯 둥근 음 두 개가 이어지는 전환음 (잡음 없음)"""
+    x = tt(.46); y = np.zeros_like(x)
+    for a, m, g in ((0, 1, .8), (.14, 1.335, 1)):
+        u = np.maximum(0, x - a)
+        y += (x >= a) * g * (np.sin(2 * np.pi * f * m * u) + .18 * np.sin(4 * np.pi * f * m * u)) * np.exp(-u * 13) * np.minimum(1, u * 140)
+    return y * np.minimum(1, (.46 - x) * 18) * .7
+
+
+def block(f=190):
+    """나무 블록을 내려놓는 낮고 둥근 소리"""
+    x = tt(.24)
+    return (np.sin(2 * np.pi * np.cumsum(f * (1 + .35 * np.exp(-x * 55))) / SR) * np.exp(-x * 24) + .3 * np.sin(2 * np.pi * f * 2.4 * x) * np.exp(-x * 55)) * np.minimum(1, x * 350) * np.minimum(1, (.24 - x) * 30)
+
+
+def bead(f=440):
+    """주판알을 하나 옮기는 짧은 소리"""
+    x = tt(.12)
+    return (np.sin(2 * np.pi * f * x) * np.exp(-x * 42) + .25 * np.sin(2 * np.pi * f * 2.7 * x) * np.exp(-x * 90)) * np.minimum(1, x * 400) * np.minimum(1, (.12 - x) * 50) * .9
+
+
+SOUNDS = dict(stair=stair, block=block, bead=bead, roll=roll, cork=cork, pat=pat, glide=glide, pluck=pluck, swish=swish, page=page, wood=wood, tap=tap, knock=knock, flip=flip, whoosh=whoosh, pop=pop, tick=tick, ding=ding, thud=thud, riser=riser)
 
 
 def write_audio(cues, dur, path):
