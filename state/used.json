@@ -482,9 +482,7 @@
       "format": "cardnews",
       "reason": "신청이 열려 있는 지원사업을 확인하지 못했고, 대체 소재(가맹점사업자단체 등록제·협의 의무, 개정 가맹사업법 2026.12.31 시행 추정)는 국가법령정보센터·생활법령정보 접속이 막혀 정본 확인 실패. 시행일은 법률신문 단독, 등록 수치는 입법예고안 기준이라 확인 필요. 다음 날 같은 형식(카드뉴스) 다시 제작, next_index 유지(3)",
       "candidate": "가맹점사업자단체 등록제·거래조건 협의(14일 내 협의 시작, 두 차례 이상) - 출처 법률신문 2026.09.19, 머니투데이 2026.08.25"
-    }
-  ],
-  "pending": [
+    },
     {
       "date": "2026-12-20",
       "format": "cardnews",
@@ -497,8 +495,11 @@
       "account": "getthebagworld",
       "instagram_media_id": null,
       "note": "카드 7장. 법무법인 해설 단일 출처, 공정위 고시 원문 확인 필요",
-      "id": "2026-12-20-cardnews"
-    },
+      "id": "2026-12-20-cardnews",
+      "reason": "게시하지 않음. 경민 요청(2027-01-02)으로 사진형 양식으로 새로 제작해 대체"
+    }
+  ],
+  "pending": [
     {
       "date": "2026-12-29",
       "format": "reels",
@@ -553,6 +554,19 @@
       "account": "getthebagworld",
       "note": "사진형 카드뉴스 8장. 100개 기준과 1.7배는 시행령 규정을 생활법령 페이지로 확인",
       "id": "2027-01-02-cardnews"
+    },
+    {
+      "date": "2027-01-02",
+      "format": "cardnews",
+      "category": "caution",
+      "target": "hq",
+      "topic": "새 정보공개서 2028.1.1 시행: 5개 장 개편·요약본·생존율·제휴계약·위약금·분기 변경등록 (사진형 재제작)",
+      "source": "법무법인 태평양 BKL 뉴스레터 2026.08.04, 헤럴드경제·전자신문 2026.07.28 (확인 2027.01.02)",
+      "source_url": "https://www.bkl.co.kr/law/insight/newsletter/6678",
+      "caption": "drafts/2027-01-02-b/caption.txt",
+      "account": "getthebagworld",
+      "note": "경민 요청 추가 제작(예약 순서 밖, cycle 변경 없음). 대체한 항목: 2026-12-20-cardnews",
+      "id": "2027-01-02-cardnews-2"
     }
   ],
   "cycle": {
@@ -581,9 +595,9 @@
     {
       "source_id": "2026-12-20-cardnews",
       "topic": "새 정보공개서 2028.1.1 시행: 요약본·5개 장 개편·신규 항목·분기별 변경등록",
-      "reason": "경민 요청(2026-12-29): 2027년 초 또는 상반기에 새로 제작해 다시 게시",
+      "reason": "경민 요청(2026-12-29): 2027년 초 또는 상반기에 새로 제작해 다시 게시 / 2027-01-02 처음 것을 게시하지 않고 새로 제작해 대체",
       "format": "cardnews 또는 reels",
-      "status": "candidate",
+      "status": "made",
       "notified_date": null
     },
     {
