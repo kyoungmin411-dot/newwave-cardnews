@@ -540,6 +540,18 @@
       "instagram_media_id": null,
       "note": "51초. 소리 stair+block·bead 18번, 3억 5,000만 원 카운트업 1곳, 3D 상가 건물(1층 = 1년, 2층·10층) 1장면. 기준 초과 시 5% 미적용과 관리비 요청권 미적용은 법률 해설 기준, 법 조문 원문은 직접 확인하지 못함",
       "id": "2027-01-01-reels"
+    },
+    {
+      "date": "2027-01-02",
+      "format": "cardnews",
+      "category": "practical",
+      "target": "hq",
+      "topic": "예상매출액 산정서: 제공 대상(중소기업 아님 또는 가맹점 100개 이상), 1년 범위 최고액 1.7배 이내, 근거 자료 비치·열람, 5년 보관 (가맹사업법 제9조)",
+      "source": "국가법령정보센터 가맹사업법 제9조(2026.10.2 시행본), 찾기쉬운 생활법령정보, 확인 2027.01.02",
+      "source_url": "https://law.go.kr/LSW/lsLawLinkInfo.do?lsJoLnkSeq=1000829268&chrClsCd=010202",
+      "caption": "drafts/2027-01-02/caption.txt",
+      "account": "getthebagworld",
+      "note": "사진형 카드뉴스 8장. 100개 기준과 1.7배는 시행령 규정을 생활법령 페이지로 확인"
     }
   ],
   "cycle": {
@@ -551,9 +563,9 @@
       "cardnews",
       "reels"
     ],
-    "next_index": 3,
+    "next_index": 4,
     "start_date": "2026-12-23",
-    "last_made_date": "2027-01-01"
+    "last_made_date": "2027-01-02"
   },
   "todo": [],
   "reminders": [
