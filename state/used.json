@@ -447,6 +447,19 @@
       "category": "practical",
       "target": "hq",
       "id": "2026-12-21-reels-2"
+    },
+    {
+      "date": "2027-01-02",
+      "format": "cardnews",
+      "category": "caution",
+      "target": "hq",
+      "topic": "새 정보공개서 2028.1.1 시행: 5개 장 개편·요약본·생존율·제휴계약·위약금·분기 변경등록 (사진형 재제작)",
+      "source": "법무법인 태평양 BKL 뉴스레터 2026.08.04, 헤럴드경제·전자신문 2026.07.28 (확인 2027.01.02)",
+      "source_url": "https://www.bkl.co.kr/law/insight/newsletter/6678",
+      "caption": "drafts/2027-01-02-b/caption.txt",
+      "account": "getthebagworld",
+      "note": "경민 요청 추가 제작(예약 순서 밖, cycle 변경 없음). 대체한 항목: 2026-12-20-cardnews / 체크리스트에서 게시 체크(2027-01-02 반영)",
+      "id": "2027-01-02-cardnews-2"
     }
   ],
   "carryover": [
@@ -554,19 +567,6 @@
       "account": "getthebagworld",
       "note": "사진형 카드뉴스 8장. 100개 기준과 1.7배는 시행령 규정을 생활법령 페이지로 확인",
       "id": "2027-01-02-cardnews"
-    },
-    {
-      "date": "2027-01-02",
-      "format": "cardnews",
-      "category": "caution",
-      "target": "hq",
-      "topic": "새 정보공개서 2028.1.1 시행: 5개 장 개편·요약본·생존율·제휴계약·위약금·분기 변경등록 (사진형 재제작)",
-      "source": "법무법인 태평양 BKL 뉴스레터 2026.08.04, 헤럴드경제·전자신문 2026.07.28 (확인 2027.01.02)",
-      "source_url": "https://www.bkl.co.kr/law/insight/newsletter/6678",
-      "caption": "drafts/2027-01-02-b/caption.txt",
-      "account": "getthebagworld",
-      "note": "경민 요청 추가 제작(예약 순서 밖, cycle 변경 없음). 대체한 항목: 2026-12-20-cardnews",
-      "id": "2027-01-02-cardnews-2"
     }
   ],
   "cycle": {
